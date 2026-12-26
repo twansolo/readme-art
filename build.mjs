@@ -11,3 +11,5 @@ await writeFile('schema.json',JSON.stringify(schema,null,2)+'\n');
 const pkg = JSON.parse(await readFile('package.json','utf8'));
 await build({entryPoints:['src/cli.ts'],bundle:true,platform:'node',format:'cjs',target:'node22',outfile:'dist/cli.cjs',banner:{js:'#!/usr/bin/env node'},define:{ART_CLI_VERSION:JSON.stringify(pkg.version)},legalComments:'eof'});
 await chmod('dist/cli.cjs',0o755);
+// Committed action bundle: independent of npm publication and runtime installs.
+await build({entryPoints:['src/action.ts'],bundle:true,platform:'node',format:'cjs',target:'node24',minify:true,outfile:'action/index.cjs',legalComments:'eof'});

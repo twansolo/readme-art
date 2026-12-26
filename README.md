@@ -41,7 +41,42 @@ offline renderer with an object such as
 `{"year":2025,"days":[["2025-01-01",5]]}`. Missing calendar data is marked,
 not invented. See `readme-art --help` for commands and flags.
 
-## Build from source (also works before registry publication)
+## GitHub Action
+
+Compile ART automatically in GitHub Actions without installing npm packages.
+The action bundles the reference compiler (Node 24 runner). It never calls
+GitHub or commits files itself. In a workflow after checkout:
+
+```yaml
+- uses: twansolo/readme-art@v1.0.0
+  id: art
+  with:
+    source: README.art
+    output: art-dist
+```
+
+| Input | Default | Purpose |
+| --- | --- | --- |
+| `source` | `README.art` | Workspace-relative ART file |
+| `mode` | `build` | Build or validate without writing generated files |
+| `output` | `art-dist` | Directory for README.md and art.svg |
+| `calendar` | empty | Optional calendar JSON path |
+| `hosted` | `false` | Use hosted artwork URLs in Markdown |
+| `overwrite` | `false` | Explicitly allow changed output replacement |
+
+Outputs: `changed` (true/false), `markdown`, `svg`, and `format`.
+Use the [validation workflow](examples/workflows/validate-art.yml) for
+read-only pull request checks. The [publication workflow](examples/workflows/publish-art.yml)
+is a separate, trusted main-branch workflow that explicitly replaces the root
+README.md and art.svg, then commits only generated files. Review existing
+README content first; branch protections may prevent bot pushes. Never grant
+write permissions to untrusted PR workflows. For production, pin actions to
+verified full commit SHAs.
+
+The action release version is independent of the ART format (0.1) and CLI
+(0.2.0). See the [action documentation](https://readme.commit.press/docs#actions).
+
+## Build from source
 
 ```sh
 git clone https://github.com/twansolo/readme-art.git

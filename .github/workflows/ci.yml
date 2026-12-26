@@ -7,10 +7,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: git diff --exit-code schema.json
+      - run: git diff --exit-code schema.json action/index.cjs
+      - name: Smoke-test local ART action
+        uses: ./
+        id: art
+        with:
+          source: examples/README.art
+          output: action-smoke
+      - name: Check action outputs
+        env:
+          CHANGED: ${{ steps.art.outputs.changed }}
+        run: |
+          test "$CHANGED" = true
+          test -s action-smoke/README.md
+          test -s action-smoke/art.svg

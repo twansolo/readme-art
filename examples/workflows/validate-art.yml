@@ -1,0 +1,19 @@
+name: Validate ART
+on:
+  pull_request:
+    paths:
+      - README.art
+      - .github/workflows/art-validate.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: twansolo/readme-art@v1.0.0
+        with:
+          mode: validate

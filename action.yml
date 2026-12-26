@@ -1,0 +1,37 @@
+name: 'ART README Compiler by CommitPress'
+description: 'Validate README.art and compile developer artwork into Markdown and SVG.'
+author: 'CommitPress'
+branding:
+  icon: 'image'
+  color: 'orange'
+inputs:
+  source:
+    description: 'Workspace-relative ART source file.'
+    default: 'README.art'
+  mode:
+    description: 'build or validate (validate writes no generated files).'
+    default: 'build'
+  output:
+    description: 'Workspace-relative output directory for README.md and art.svg.'
+    default: 'art-dist'
+  calendar:
+    description: 'Optional workspace-relative contribution calendar JSON file.'
+    default: ''
+  hosted:
+    description: 'Use public CommitPress artwork URLs in generated Markdown (true or false).'
+    default: 'false'
+  overwrite:
+    description: 'Allow replacement of different existing generated files (true or false).'
+    default: 'false'
+outputs:
+  changed:
+    description: 'true when generated files changed, otherwise false.'
+  markdown:
+    description: 'Workspace-relative README.md output path, empty in validate mode.'
+  svg:
+    description: 'Workspace-relative SVG output path, empty in validate mode.'
+  format:
+    description: 'ART format version.'
+runs:
+  using: 'node24'
+  main: 'action/index.cjs'
