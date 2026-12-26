@@ -1,0 +1,16 @@
+{
+  "name": "@commitpress/readme-art",
+  "version": "0.1.0",
+  "description": "ART markup specification and portable TypeScript reference compiler",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" }, "./schema.json": "./schema.json" },
+  "files": ["dist", "schema.json", "SPEC.md", "examples", "LICENSE"],
+  "scripts": { "build": "tsc -p tsconfig.json && node build.mjs", "test": "npm run build && node --test test/*.test.mjs", "prepack": "npm run build" },
+  "repository": {"type":"git","url":"https://github.com/twansolo/readme-art.git"},
+  "dependencies": {"yaml":"2.8.2"},
+  "devDependencies": {"esbuild":"0.25.12","typescript":"5.9.3"}
+}

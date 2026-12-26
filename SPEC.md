@@ -1,0 +1,73 @@
+# ART specification v0.1 (draft)
+
+ART is a declarative, portable profile document format for developer identity.
+It is not a replacement for Markdown, and GitHub does not natively render ART.
+A compiler produces standard README.md and SVG assets. This draft is subject to
+breaking changes until 1.0.
+
+## Encoding and grammar
+
+A file named README.art contains one UTF-8 YAML 1.2 mapping, up to 32 KiB.
+JSON is accepted as a YAML 1.2 subset. YAML duplicate keys, anchors, aliases,
+explicit tags and extra documents are rejected. No execution, template interpolation,
+remote imports or raw HTML are supported. Unknown fields are errors.
+The JSON Schema published alongside this specification describes the structural
+rules; the compiler additionally enforces semantic restrictions described here.
+
+Root:
+
+| Field | Required | Meaning |
+|---|---|---|
+| format | yes | Literal string `readme-art` (distinguishes legacy .art formats) |
+| version | yes | Quoted string `"0.1"` |
+| theme | yes | `paper`, `midnight`, or `terminal` |
+| identity | yes | GitHub handle, plus optional display name and title |
+| components | yes | Ordered list of 1–12 components |
+
+Identity: `github` is 1–39 ASCII letters, digits or hyphens, beginning and
+ending with a letter or digit; syntax validation does not establish account existence.
+Optional `name` (80 characters) and `title` (120 characters) are plain text.
+
+Components:
+
+- `{type: identity}`: displays the identity once at most.
+- `{type: text, text: "…"}`: plain single-line text (maximum 240 characters).
+- `{type: links, links: [{label: "…", url: "https://…"}]}`: 1–6 links.
+  Labels are at most 60 characters. URLs are at most 512 characters and must
+  be absolute HTTPS URLs without userinfo, whitespace, backslashes or angle brackets.
+- `{type: contribution-art, style: summit, palette: paper, year: live}`:
+  at most one. Year is the literal string `live` or integer 2007–9999;
+  `style` and `palette` are presentation hints. See schema for the complete list.
+
+All text fields are nonblank; ASCII control characters are forbidden. The
+reference compiler treats fields as data, escapes XML and Markdown, and never
+fetches network resources. Implementations MUST NOT execute content from ART files.
+
+## Rendering contract
+
+The compiler returns an ordered Markdown document and a self-contained SVG
+reference profile. Renderers may implement additional visual treatments;
+the reference SVG uses a weekly activity chart and the named profile theme
+rather than reproducing every style/palette hint. Missing contribution data
+is explicitly marked, never synthesized. Calendar data is passed separately
+by the caller as `{year, days: [["YYYY-MM-DD", count], ...]}` with unique dates
+in the selected year and nonnegative integers up to 1,000,000 per day (366
+maximum entries). A fixed-year document must match the calendar year. For a
+live document the caller supplies the current calendar; no fetch or clock is
+used inside the compiler.
+
+Default Markdown links the contribution component to `./art.svg`; save the
+SVG beside README.md. A host may instead supply an HTTPS asset resolver via
+`contributionAsset(component, identity)`, returning image URL, optional
+click-through HTTPS URL and alt text. It is trusted application code, not
+defined by the ART document. The CommitPress application uses this adapter to
+render its existing fifteen contribution-art styles. The default reference SVG
+is offline and does not depend on CommitPress.
+
+## Compatibility
+
+v0.1 readers reject unsupported versions and unknown components rather than
+silently dropping content. New releases document breaking changes. No native
+GitHub, npm registry, or file association registration is implied. A
+conforming reader may support alternative presentation but must preserve
+identity, text, link destinations and source ordering.

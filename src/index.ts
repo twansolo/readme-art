@@ -1,0 +1,11 @@
+export * from "./types.js";
+export {schema} from "./schema.js";
+export {parse,validate,serialize} from "./parser.js";
+export {renderMarkdown,renderSvg} from "./render.js";
+import {parse} from "./parser.js";
+import {renderMarkdown,renderSvg} from "./render.js";
+import type {CompileOptions} from "./types.js";
+export function compile(source:string,options:CompileOptions={}){
+ const document=parse(source);
+ return {document,markdown:renderMarkdown(document,options),svg:renderSvg(document,options)};
+}

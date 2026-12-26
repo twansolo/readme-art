@@ -1,0 +1,19 @@
+format: readme-art
+version: "0.1"
+theme: midnight
+identity:
+  github: octocat
+  name: Example Developer
+  title: Building in public
+components:
+  - type: identity
+  - type: contribution-art
+    style: summit
+    palette: midnight
+    year: live
+  - type: text
+    text: Building reliable software with thoughtful design.
+  - type: links
+    links:
+      - label: GitHub
+        url: https://github.com/octocat
