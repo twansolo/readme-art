@@ -8,7 +8,7 @@ const presets={
  minimal:{bg:"#f2f0eb",panel:"#ffffff",ink:"#202827",accent:"#24574b",secondary:"#97aaa1",font:"Arial,sans-serif",label:"DEVELOPER PROFILE"}
 };
 export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
- if(doc.version==="0.5")return renderCreatorSvg(doc,weeks);
+ if(doc.version==="0.5"||doc.version==="0.6")return renderCreatorSvg(doc,weeks);
  const experience=doc.experience!,p=presets[experience.preset],handle="@"+identityHandle(doc.identity),name=doc.identity.name??handle;
  const activity=doc.components.some(c=>c.type==="contribution-art");
  const stacked=experience.layout==="stacked",height=stacked?560:410,parts:string[]=[];
@@ -53,7 +53,7 @@ export function renderCreatorSvg(doc:Document,weeks:number[]|null):string {
  doc.components.forEach((component,i)=>{
   const x=38+(i%cols)*(width+gap),y=92+Math.floor(i/cols)*(cardH+gap),limit=Math.floor((width-36)/12);
   rect(x,y,width,cardH,p.panel,p.border,radius);rect(x+14,y+16,6,16,p.accent,"none",2);
-  text(x+30,y+30,component.type==="identity"?"PROFILE":component.type==="contribution-art"?"PUBLIC ACTIVITY":component.type==="text"?"ABOUT":"LINKS",13,p.accent,"700");
+  text(x+30,y+30,({identity:"PROFILE","contribution-art":"PUBLIC ACTIVITY",text:"ABOUT",links:"LINKS",banner:"BANNER",stack:"TECH STACK",badges:"PERSONAL BADGES",projects:"FEATURED PROJECTS",timeline:"TIMELINE",status:"PROJECT STATUS"})[component.type],13,p.accent,"700");
   line(x+16,y+44,x+width-16,y+44);
   if(component.type==="identity"){
    const name=doc.identity.name??"@"+identityHandle(doc.identity);let pos=y+80;
@@ -64,6 +64,20 @@ export function renderCreatorSvg(doc:Document,weeks:number[]|null):string {
    wrap(component.text,limit,7).forEach((l,j)=>text(x+18,y+72+j*20,l,16));
   }else if(component.type==="links"){
    component.links.forEach((l,j)=>text(x+18,y+72+j*25,"↗ "+wrap(l.label,limit-2,1)[0],16));
+  }else if(component.type==="banner"){
+   rect(x+18,y+60,width-36,142,p.bg,p.border,radius);
+   wrap(component.heading,Math.max(12,Math.floor((width-64)/16)),2).forEach((l,j)=>text(x+30,y+93+j*28,l,24,p.accent,"700"));
+   wrap(component.subtitle,Math.max(15,Math.floor((width-64)/11)),3).forEach((l,j)=>text(x+30,y+157+j*17,l,14));
+  }else if(component.type==="stack"||component.type==="badges"){
+   const n=component.type==="stack"?2:1,chipW=(width-48-(n-1)*8)/n;
+   component.items.forEach((v,j)=>{const xx=x+18+(j%n)*(chipW+8),yy=y+58+Math.floor(j/n)*24;rect(xx,yy,chipW,21,p.bg,p.border,Math.min(radius,10));text(xx+8,yy+15,wrap(v,Math.max(7,Math.floor((chipW-16)/9)),1)[0]??"",12,p.ink);});
+  }else if(component.type==="projects"||component.type==="timeline"){
+   component.items.forEach((v,j)=>{const yy=y+65+j*49;
+    if("repo" in v){text(x+18,yy,"↗ "+(wrap(v.name,limit-2,1)[0]??""),15,p.accent,"700");text(x+18,yy+18,wrap(v.provider.toUpperCase()+" · "+v.description,limit,1)[0]??"",12);}
+    else{text(x+18,yy,wrap(v.date+" "+v.title,limit,1)[0]??"",14,p.accent,"700");text(x+18,yy+18,wrap(v.description,limit,1)[0]??"",12);}
+   });
+  }else if(component.type==="status"){
+   component.items.forEach((v,j)=>{const yy=y+72+j*28;rect(x+18,yy-12,8,8,p.accent,"none",4);text(x+35,yy,wrap(v.label,Math.max(10,limit-12),1)[0]??"",14);text(x+width-102,yy,v.state.toUpperCase(),12,p.accent,"700");});
   }else if(weeks){
    const high=Math.max(1,...weeks),bar=(width-36)/53;
    weeks.forEach((n,j)=>{const h=Math.max(2,Math.sqrt(n/high)*100);rect(x+18+j*bar,y+165-h,Math.max(2,bar-1),h,n?p.accent:p.border);});

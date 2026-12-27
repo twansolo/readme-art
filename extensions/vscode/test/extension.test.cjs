@@ -79,3 +79,8 @@ test('Creator theme snippet validates, previews and completes nested keys',()=>{
  assert.ok(completions('experience:\n  custom:\n    ba',2,6).some(x=>x.label==='background'));
  assert.ok(completions('    font: mo',0,12).some(x=>x.label==='mono'));
 });
+test('widget snippet validates and previews and widget types complete',()=>{
+ const snippet=require('../snippets/art.json')['ART widgets profile'].body.join('\n').replace(/\$\{\d+:([^}]+)\}/g,'$1');
+ assert.deepEqual(diagnostics(snippet),[]);assert.match(compile(snippet).svg,/TECH STACK/);
+ assert.ok(completions('  - type: sta',0,13).some(x=>x.label==='stack'));
+});

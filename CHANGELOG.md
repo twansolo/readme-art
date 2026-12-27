@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Introduce ART 0.6 portable widgets: banner, stack, badges, projects, timeline and status.
+- Ordered visual cards with accessible Markdown and strict validation.
+- Community template and editor support; prior formats remain compatible.
+
 ## 0.5.0
 
 - ART 0.4 profile experiences: retro, terminal, deco, cyberpunk and minimal presets; dashboard and stacked layouts.

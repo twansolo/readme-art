@@ -22,7 +22,8 @@ function diagnostics(source){
 const root=schema.properties;
 const variants=root.components.items.oneOf;
 const componentProps=Object.assign({},...variants.map(v=>v.properties));
-const allProps={...root,...root.identity.properties,...root.experience.properties,...root.experience.properties.custom.properties,...componentProps,...componentProps.links.items.properties};
+const widgetFields=Object.assign({},...variants.map(v=>v.properties.items?.items?.properties??{}));
+const allProps={...root,...root.identity.properties,...root.experience.properties,...root.experience.properties.custom.properties,...componentProps,...componentProps.links.items.properties,...widgetFields};
 const values={};
 for(const [k,v] of Object.entries(allProps)){
  if(v.enum)values[k]=v.enum;
@@ -50,6 +51,7 @@ function completions(source,line,column){
    const type=/type:\s*["']?([\w-]+)/.exec(item)?.[1];
    props=variants.find(v=>v.properties.type.const===type)?.properties||componentProps;
    if(match[1].length>=6&&type==='links')props=componentProps.links.items.properties;
+   else if(match[1].length>=6&&props.items?.items?.properties)props=props.items.items.properties;
    if(/^\s*-\s*/.test(before)&&match[1].length<=2)props={type:componentProps.type};
   }
  }

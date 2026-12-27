@@ -127,5 +127,30 @@
       "    palette: terminal",
       "    year: live"
     ]
+  },
+  "ART widgets profile": {
+    "prefix": "art-widgets",
+    "description": "ART 0.6 portable widgets",
+    "body": [
+      "format: readme-art",
+      "version: \"0.6\"",
+      "theme: terminal",
+      "experience:",
+      "  preset: terminal",
+      "  layout: dashboard",
+      "identity:",
+      "  github: ${1:octocat}",
+      "components:",
+      "  - type: identity",
+      "  - type: banner",
+      "    heading: ${2:Building in public}",
+      "    subtitle: ${3:Thoughtful software}",
+      "  - type: stack",
+      "    items: [TypeScript, Go, Linux]",
+      "  - type: status",
+      "    items:",
+      "      - label: ${4:My project}",
+      "        state: active"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 import {parseDocument,visit,isAlias} from "yaml";
 import {schema,type Schema} from "./schema.js";
-import {ArtError,type Diagnostic,type Document} from "./types.js";
+import {WIDGET_TYPES,ArtError,type Diagnostic,type Document} from "./types.js";
 const own=(value:object,key:string)=>Object.prototype.hasOwnProperty.call(value,key);
 export function safeHttps(value:string):boolean {
  try {const url=new URL(value);return value.startsWith("https://") && url.protocol==="https:" && !!url.hostname && !url.username && !url.password && !/[\s\\<>]/.test(value);}catch{return false;}
@@ -32,12 +32,19 @@ export function validate(value:unknown):Document {
  if(errors.length)throw new ArtError(errors);
  const doc=value as Document;
  if(doc.version==="0.1"&&doc.identity.gitlab!==undefined)errors.push({path:"$.version",message:"GitLab identity requires ART 0.2"});
- if(doc.identity.repository!==undefined&&(!["0.3","0.4","0.5"].includes(doc.version)||[".",".."].includes(doc.identity.repository.split("/")[1])))errors.push({path:"$.identity.repository",message:"repository requires ART 0.3 and a valid owner/name"});
- if(doc.identity.gitlabRepository!==undefined&&!["0.3","0.4","0.5"].includes(doc.version))errors.push({path:"$.identity.gitlabRepository",message:"GitLab repository requires ART 0.3"});
- if(doc.experience&&(!["0.4","0.5"].includes(doc.version)||doc.identity.repository||doc.identity.gitlabRepository||!doc.components.some(c=>c.type==="identity")))errors.push({path:"$.experience",message:"profile experience requires ART 0.4 or 0.5 and a user identity"});
- if(doc.experience?.custom&&doc.version!=="0.5")errors.push({path:"$.experience.custom",message:"custom theme requires ART 0.5"});
+ if(doc.identity.repository!==undefined&&(!["0.3","0.4","0.5","0.6"].includes(doc.version)||[".",".."].includes(doc.identity.repository.split("/")[1])))errors.push({path:"$.identity.repository",message:"repository requires ART 0.3 and a valid owner/name"});
+ if(doc.identity.gitlabRepository!==undefined&&!["0.3","0.4","0.5","0.6"].includes(doc.version))errors.push({path:"$.identity.gitlabRepository",message:"GitLab repository requires ART 0.3"});
+ if(doc.experience&&(!["0.4","0.5","0.6"].includes(doc.version)||doc.identity.repository||doc.identity.gitlabRepository||!doc.components.some(c=>c.type==="identity")))errors.push({path:"$.experience",message:"profile experience requires ART 0.4 through 0.6 and a user identity"});
+ if(doc.experience?.custom&&!["0.5","0.6"].includes(doc.version))errors.push({path:"$.experience.custom",message:"custom theme requires ART 0.5"});
  if(doc.components.filter(c=>c.type==="identity").length>1||doc.components.filter(c=>c.type==="contribution-art").length>1)errors.push({path:"$.components",message:"at most one identity and one contribution-art component"});
  doc.components.forEach((c,i)=>{if(c.type==="links")c.links.forEach((l,j)=>{if(!safeHttps(l.url))errors.push({path:`$.components[${i}].links[${j}].url`,message:"expected absolute HTTPS URL without credentials"});});});
+ doc.components.forEach((c,i)=>{
+  if((WIDGET_TYPES as readonly string[]).includes(c.type)&&(!doc.experience||doc.version!=="0.6"))errors.push({path:`$.components[${i}]`,message:"widgets require an ART 0.6 personal profile experience"});
+  if(c.type==="projects")c.items.forEach((p,j)=>{
+   const segments=p.repo.split("/");
+   if(segments.some(x=>x==="."||x==="..")||(p.provider==="github"&&(segments.length!==2||!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(segments[0]))))errors.push({path:`$.components[${i}].items[${j}].repo`,message:"invalid GitHub or GitLab repository path"});
+  });
+ });
  if(errors.length)throw new ArtError(errors);
  return doc;
 }

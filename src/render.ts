@@ -10,9 +10,15 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
  const handle=repositoryHandle(identity)??"@"+identityHandle(identity);
  const sections=doc.components.map(c=>{
   switch(c.type){
-   case "identity":return (doc.version==="0.5"&&doc.experience?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+"# "+md(identity.name??handle)+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(repositoryHandle(identity)?(identityProvider(identity)==="gitlab"?"GitLab repository":"GitHub repository"):identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
+   case "identity":return (["0.5","0.6"].includes(doc.version)&&doc.experience?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+"# "+md(identity.name??handle)+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(repositoryHandle(identity)?(identityProvider(identity)==="gitlab"?"GitLab repository":"GitHub repository"):identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
    case "text":return md(c.text);
    case "links":return c.links.map(l=>"- ["+md(l.label)+"]("+url(l.url)+")").join("\n");
+   case "banner":return "## "+md(c.heading)+"\n\n"+md(c.subtitle);
+   case "stack":return "## Technology stack\n\n"+c.items.map(v=>md(v)).join(" · ");
+   case "badges":return "## Personal badges (self-described)\n\n"+c.items.map(v=>"- "+md(v)).join("\n");
+   case "projects":return "## Featured projects\n\n"+c.items.map(p=>"- ["+md(p.name)+"]("+url("https://"+(p.provider==="github"?"github.com":"gitlab.com")+"/"+p.repo)+") — "+md(p.description)).join("\n");
+   case "timeline":return "## Career & project timeline\n\n"+c.items.map(p=>"- **"+md(p.date)+" · "+md(p.title)+"** — "+md(p.description)).join("\n");
+   case "status":return "## Project status (self-reported)\n\n"+c.items.map(p=>"- "+md(p.label)+": "+md(p.state)).join("\n");
    case "contribution-art":{
     if(doc.experience&&!options.contributionAsset)return "";
     const asset=options.contributionAsset?.(c,identity)??{image:"./art.svg",alt:(repositoryHandle(identity)?"Default-branch commit artwork for ":"Contribution artwork for ")+handle};
@@ -21,7 +27,7 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
    }
   }
  });
- return (doc.experience&&doc.version!=="0.5"?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
+ return (doc.experience&&!["0.5","0.6"].includes(doc.version)?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
 }
 function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
  if(!calendar)return null;
@@ -48,7 +54,7 @@ export function renderSvg(input:Document,options:CompileOptions={}):string{
    lines(handle,16);
   }else if(c.type==="text"){lines(c.text);}
   else if(c.type==="links"){for(const l of c.links){lines(l.label+" · "+l.url,15);}}
-  else{
+  else if(c.type==="contribution-art"){
    const data=counts(options.calendar,c.year);
    text(32,(repositoryHandle(doc.identity)?"DEFAULT-BRANCH COMMITS · ":"CONTRIBUTIONS · ")+(c.year==="live"?(options.calendar?.year??"LIVE"):c.year),18,accent);y+=28;
    if(data){

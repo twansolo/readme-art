@@ -30,3 +30,7 @@ Choose GitHub repository or GitLab repository when creating a document, or use `
 ## ART 0.5 Creator themes
 
 Use the `art-creator` snippet for a customizable profile experience, or export a source from [Creator Studio](https://readme.commit.press/creator-studio). Edit the five hex colors, font, radius and component order. Existing ART 0.1–0.4 sources remain supported. Preview and compile without any network access.
+
+## ART 0.6 widgets
+
+Use the `art-widgets` snippet to create a portable profile with banners, stack, personal badges, featured repositories, timeline and project status cards. The editor validates and previews these widgets offline.

@@ -166,3 +166,7 @@ Use the [Experience Studio](https://readme.commit.press/experiences) or build so
 ## Creator Studio
 
 [Design reusable ART 0.5 themes](https://readme.commit.press/creator-studio) with custom colors, fonts, corner radius and ordered components. Export portable ART source; compile in the browser, CLI or VS Code. Community submissions are reviewed and licensed under MIT.
+
+## Widgets (ART 0.6)
+
+Build a profile with personal banners, technology stacks, self-described badges, featured GitHub/GitLab repositories, timelines and project status cards. Design them in [Creator Studio](https://readme.commit.press/creator-studio). All widgets compile offline to static SVG and accessible Markdown.

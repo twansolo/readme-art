@@ -98,3 +98,18 @@ experience:
 ```
 
 All seven custom properties are required when the mapping is present. Colors are exactly #RRGGBB hex values, font is mono, serif or sans, and radius is an integer from 0 to 24. Arbitrary CSS, HTML, remote fonts, images and scripts are not accepted. ART 0.4 does not accept the custom mapping. ART 0.5 visual cards follow the source component order (two columns for dashboard, one for stacked); the resulting SVG is a static image, while the generated Markdown retains all complete text and clickable links. Offline activity uses only supplied calendar data; hosted activity is a separate Markdown image. Older document rendering is unchanged. 
+
+## ART 0.6: Portable widgets
+
+Widgets are ordered components requiring a personal GitHub or GitLab profile with an experience. Existing 0.1 through 0.5 documents compile unchanged.
+
+| Type | Fields | Limits |
+|---|---|---|
+| banner | heading, subtitle | 36 and 120 characters |
+| stack | items (plain labels) | 1–8 labels, 36 characters each |
+| badges | items (plain labels) | 1–6 labels, 36 characters each; self-described, not verified achievements |
+| projects | items (name, provider, repo, description) | 1–3 items; GitHub owner/repo or GitLab namespace/project; name 36 and description 100 characters |
+| timeline | items (date, title, description) | 1–3 entries; YYYY-MM, title 36 and description 100 characters |
+| status | items (label, state) | 1–5 entries; active, maintained, planned, paused, archived; self-reported |
+
+No external media or custom code is executed or retrieved. The SVG is static; Markdown includes complete accessible text and links to specified public repository paths. Project visibility and ownership are not verified. Reusable community templates exclude project and link cards and reject URLs or HTML in remaining text. Guestbooks and live status integrations are not part of the portable format.
