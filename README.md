@@ -6,6 +6,7 @@ identity. Write a portable README.art, compile to GitHub-compatible Markdown
 and SVG, and retain ownership of your source.
 
 - [Developer docs](https://readme.commit.press/docs)
+- [GitHub Marketplace](https://github.com/marketplace/actions/art-readme-compiler-by-commitpress)
 - [ART v0.1 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
