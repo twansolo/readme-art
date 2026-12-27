@@ -1,4 +1,5 @@
-export const VERSION = "0.2" as const;
+export const VERSION = "0.3" as const;
+export const GITLAB_VERSION = "0.2" as const;
 export const LEGACY_VERSION = "0.1" as const;
 export const THEMES = ["paper","midnight","terminal"] as const;
 export const ART_STYLES = ["summit","architect","record","current","rhythm","circuit","constellation","orbit","loom","signal","terrain","horizon","matrix","blueprint","prism"] as const;
@@ -6,14 +7,14 @@ export const PALETTES = ["paper","midnight","alpine","atlantic","graphite","orch
 export type Theme = typeof THEMES[number];
 export type Style = typeof ART_STYLES[number];
 export type Palette = typeof PALETTES[number];
-export type Identity = ({github:string;gitlab?:never}|{gitlab:string;github?:never}) & {name?:string;title?:string};
-export const identityHandle=(identity:Identity)=>identity.gitlab??identity.github!;
+export type Identity = ({github:string;gitlab?:never;repository?:never}|{gitlab:string;github?:never;repository?:never}|{repository:string;github?:never;gitlab?:never}) & {name?:string;title?:string};
+export const identityHandle=(identity:Identity)=>identity.repository??identity.gitlab??identity.github!;
 export const identityProvider=(identity:Identity)=>identity.gitlab!==undefined?"gitlab":"github";
 export const profileUrl=(identity:Identity)=>"https://"+(identityProvider(identity)==="gitlab"?"gitlab.com":"github.com")+"/"+identityHandle(identity);
 export type Link = {label:string; url:string};
 export type Contribution = {type:"contribution-art"; style:Style; palette:Palette; year:"live"|number};
 export type Component = {type:"identity"} | {type:"text"; text:string} | {type:"links"; links:Link[]} | Contribution;
-export type Document = {format:"readme-art"; version:typeof VERSION|typeof LEGACY_VERSION; theme:Theme; identity:Identity; components:Component[]};
+export type Document = {format:"readme-art"; version:typeof VERSION|typeof GITLAB_VERSION|typeof LEGACY_VERSION; theme:Theme; identity:Identity; components:Component[]};
 export type Calendar = {year:number; days:readonly (readonly [string,number])[]};
 export type ContributionAsset = {image:string; href?:string; alt?:string};
 export type CompileOptions = {calendar?:Calendar; contributionAsset?:(component:Contribution,identity:Identity)=>ContributionAsset};

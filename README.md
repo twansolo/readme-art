@@ -3,11 +3,11 @@
 
 Open developer identity compiler
 
-[GitHub](https://github.com/twansolo)
+[GitHub repository](https://github.com/twansolo/readme-art)
 
-[![Contribution artwork for @twansolo](https://readme.commit.press/api/readme?user=twansolo&art=blueprint&palette=midnight)](https://readme.commit.press/share?user=twansolo&art=blueprint&palette=midnight&ref=readme)
+[![Default\-branch commit artwork for twansolo/readme\-art](https://readme.commit.press/api/repository?repo=twansolo%2Freadme-art&art=blueprint&palette=midnight)](https://github.com/twansolo/readme-art)
 
-Live public contribution artwork for project maintainer @twansolo, generated from the same ART format this repository implements\.
+Live artwork of the public default\-branch commits in this repository, compiled using the ART format it implements\.
 
 - [Design your README\.art](https://readme.commit.press/)
 - [Explore the template registry](https://readme.commit.press/templates)
@@ -20,14 +20,14 @@ identity. Write a portable README.art, compile to GitHub- and GitLab-compatible 
 and SVG, and retain ownership of your source.
 
 - [Developer docs](https://readme.commit.press/docs)
-- [ART v0.1 / v0.2 specification](SPEC.md)
+- [ART v0.1 / v0.2 / v0.3 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
 - [This repository's ART source](README.art)
 - [Offline reference SVG](art.svg)
 - [Readme studio](https://readme.commit.press/)
 
-The showcase above is compiled from our own root `README.art` using the local CLI. It displays the maintainer's public activity, not repository-only activity. To regenerate it, run `npm ci`, `npm run build`, then `node scripts/refresh-readme.mjs`. The CI check rejects stale generated output, while leaving the hand-written documentation intact.
+The showcase above is compiled from our own root `README.art` using the local CLI. It displays this repository's public default-branch commits, counted by committer date in UTC. To regenerate it, run `npm ci`, `npm run build`, then `node scripts/refresh-readme.mjs`. The CI check rejects stale generated output, while leaving the hand-written documentation intact.
 
 ## CLI quick start
 
@@ -103,7 +103,7 @@ npm test
 node dist/cli.cjs --help
 # Make the package available locally without publishing:
 npm pack
-npm install -g ./readme-art-0.3.0.tgz
+npm install -g ./readme-art-0.4.0.tgz
 ```
 
 ## TypeScript / JavaScript API
@@ -128,6 +128,24 @@ The Node package supports CJS/ESM and TypeScript declarations. The source
 distribution is separate from the commercial site.
 
 MIT licensed. Contributions and spec feedback welcome.
+
+## Repository artwork (ART 0.3)
+
+From the current source checkout (CLI 0.4.0 development):
+
+```sh
+npm ci
+npm run build
+node dist/cli.cjs init --repo twansolo/readme-art --theme midnight --style blueprint --out project.art
+node dist/cli.cjs build project.art --hosted
+```
+
+The hosted renderer uses public GitHub default-branch commit history, not user contributions.
+It follows reachable history, including merges, grouped by UTC committer date; history can change.
+The API rejects unavailable or oversized histories rather than showing partial counts.
+Use the [Repository Studio](https://readme.commit.press/repository) or pass a matching
+commit calendar with `--calendar` for offline builds. No token or private repository access is required.
+GitLab repository artwork is not yet supported; existing GitLab profiles are unchanged.
 
 ## GitLab support (ART 0.2)
 

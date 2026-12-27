@@ -6,14 +6,15 @@ const url=(v:string)=>{if(v==="./art.svg")return v;if(!safeHttps(v))throw new Ar
 const colors={paper:["#fff6e7","#1a2126","#ed390e"],midnight:["#11152b","#f7e8ca","#eb805b"],terminal:["#101b19","#ccecc1","#81e796"]};
 export function renderMarkdown(input:Document,options:CompileOptions={}):string {
  const doc=validate(input), identity=doc.identity;
+ const handle=identity.repository??"@"+identityHandle(identity);
  const sections=doc.components.map(c=>{
   switch(c.type){
-   case "identity":return "# "+md(identity.name??"@"+identityHandle(identity))+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
+   case "identity":return "# "+md(identity.name??handle)+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(identity.repository?"GitHub repository":identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
    case "text":return md(c.text);
    case "links":return c.links.map(l=>"- ["+md(l.label)+"]("+url(l.url)+")").join("\n");
    case "contribution-art":{
-    const asset=options.contributionAsset?.(c,identity)??{image:"./art.svg",alt:"Contribution artwork for @"+identityHandle(identity)};
-    const image="!["+md(asset.alt??"Contribution artwork for @"+identityHandle(identity))+"]("+url(asset.image)+")";
+    const asset=options.contributionAsset?.(c,identity)??{image:"./art.svg",alt:(identity.repository?"Default-branch commit artwork for ":"Contribution artwork for ")+handle};
+    const image="!["+md(asset.alt??(identity.repository?"Default-branch commit artwork for ":"Contribution artwork for ")+handle)+"]("+url(asset.image)+")";
     return asset.href?"["+image+"]("+url(asset.href)+")":image;
    }
   }
@@ -33,28 +34,29 @@ function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
 }
 export function renderSvg(input:Document,options:CompileOptions={}):string{
  const doc=validate(input),[bg,ink,accent]=colors[doc.theme];
+ const handle=doc.identity.repository??"@"+identityHandle(doc.identity);
  let y=44;const parts:string[]=[];
  const text=(x:number,v:string,size=20,color=ink)=>parts.push(`<text x="${x}" y="${y}" font-family="monospace" font-size="${size}" fill="${color}">${xml(v)}</text>`);
  const lines=(v:string,size=18)=>{const width=Math.floor(860/(size*.65));const chars=Array.from(v);for(let i=0;i<chars.length;i+=width){text(32,chars.slice(i,i+width).join(""),size);y+=size+8;}};
  for(const c of doc.components){
   if(c.type==="identity"){
-   lines(doc.identity.name??"@"+identityHandle(doc.identity),30);
+   lines(doc.identity.name??handle,30);
    if(doc.identity.title)lines(doc.identity.title,18);
-   lines("@"+identityHandle(doc.identity),16);
+   lines(handle,16);
   }else if(c.type==="text"){lines(c.text);}
   else if(c.type==="links"){for(const l of c.links){lines(l.label+" · "+l.url,15);}}
   else{
    const data=counts(options.calendar,c.year);
-   text(32,"CONTRIBUTIONS · "+(c.year==="live"?(options.calendar?.year??"LIVE"):c.year),18,accent);y+=28;
+   text(32,(doc.identity.repository?"DEFAULT-BRANCH COMMITS · ":"CONTRIBUTIONS · ")+(c.year==="live"?(options.calendar?.year??"LIVE"):c.year),18,accent);y+=28;
    if(data){
     const high=Math.max(1,...data);
     data.forEach((n,i)=>{const h=Math.max(2,Math.round(Math.sqrt(n/high)*104));parts.push(`<rect x="${32+i*17}" y="${y+104-h}" width="13" height="${h}" rx="2" fill="${accent}" opacity="${n?1:0.18}"/>`);});y+=128;
-    text(32,data.reduce((a,b)=>a+b,0)+" contributions",16);y+=26;
+    text(32,data.reduce((a,b)=>a+b,0)+(doc.identity.repository?" commits":" contributions"),16);y+=26;
    }else{lines("Calendar data not supplied",16);}
    text(32,"Reference chart · requested "+c.style+" / "+c.palette,14);y+=26;
   }
   y+=16;
  }
  const height=y+16;
- return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="${height}" viewBox="0 0 960 ${height}" role="img"><title>${xml(doc.identity.name??"@"+identityHandle(doc.identity))} — ART profile</title><rect width="960" height="${height}" fill="${bg}"/>${parts.join("")}</svg>\n`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="${height}" viewBox="0 0 960 ${height}" role="img"><title>${xml(doc.identity.name??handle)} — ART ${doc.identity.repository?"repository":"profile"}</title><rect width="960" height="${height}" fill="${bg}"/>${parts.join("")}</svg>\n`;
 }

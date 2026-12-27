@@ -1,4 +1,4 @@
-# ART specification v0.1 and v0.2 (draft)
+# ART specification v0.1, v0.2 and v0.3 (draft)
 
 ART is a declarative, portable profile document format for developer identity.
 It is not a replacement for Markdown, and neither GitHub nor GitLab natively renders ART.
@@ -19,14 +19,15 @@ Root:
 | Field | Required | Meaning |
 |---|---|---|
 | format | yes | Literal string `readme-art` (distinguishes legacy .art formats) |
-| version | yes | Quoted string `"0.1"` or `"0.2"` |
+| version | yes | Quoted string `"0.1"`, `"0.2"` or `"0.3"` |
 | theme | yes | `paper`, `midnight`, or `terminal` |
-| identity | yes | Exactly one GitHub or GitLab handle, plus optional display name and title |
+| identity | yes | Exactly one GitHub or GitLab handle or GitHub repository identifier, plus optional display name and title |
 | components | yes | Ordered list of 1–12 components |
 
 Identity: `github` is 1–39 ASCII letters, digits or hyphens, beginning and
 ending with a letter or digit; syntax validation does not establish account existence.
 ART 0.2 also accepts `gitlab` (GitLab.com username, 2–255 ASCII letters, digits, dots, underscores and hyphens, starting with a letter or digit and not ending in a dot). Use exactly one of `github` or `gitlab`. ART 0.1 remains GitHub-only. Reserved GitLab names and account existence are checked by GitLab, not the compiler.
+ART 0.3 also accepts `identity.repository: owner/name` instead of a user handle. Owner follows the GitHub username syntax; name is 1–100 ASCII letters, digits, dots, underscores or hyphens, excluding `.` and `..`. GitHub repository identity targets the repository URL, not the owner profile. Hosted data is default-branch reachable commits counted by UTC committer date, not account contributions. A supplied offline calendar must represent that same metric.
 Optional `name` (80 characters) and `title` (120 characters) are plain text.
 
 Components:

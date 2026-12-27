@@ -1,8 +1,8 @@
 format: readme-art
-version: "0.2"
+version: "0.3"
 theme: midnight
 identity:
-  github: twansolo
+  repository: twansolo/readme-art
   name: README.art
   title: Open developer identity compiler
 components:
@@ -12,7 +12,7 @@ components:
     palette: midnight
     year: live
   - type: text
-    text: Live public contribution artwork for project maintainer @twansolo, generated from the same ART format this repository implements.
+    text: Live artwork of the public default-branch commits in this repository, compiled using the ART format it implements.
   - type: links
     links:
       - label: Design your README.art
