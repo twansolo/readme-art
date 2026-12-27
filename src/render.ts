@@ -1,3 +1,4 @@
+import {renderExperienceSvg} from "./experience.js";
 import {safeHttps,validate} from "./parser.js";
 import {identityHandle,repositoryHandle,identityProvider,profileUrl,ArtError,type Calendar,type CompileOptions,type Document} from "./types.js";
 const xml=(v:string)=>v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]!));
@@ -13,13 +14,14 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
    case "text":return md(c.text);
    case "links":return c.links.map(l=>"- ["+md(l.label)+"]("+url(l.url)+")").join("\n");
    case "contribution-art":{
+    if(doc.experience&&!options.contributionAsset)return "";
     const asset=options.contributionAsset?.(c,identity)??{image:"./art.svg",alt:(repositoryHandle(identity)?"Default-branch commit artwork for ":"Contribution artwork for ")+handle};
     const image="!["+md(asset.alt??(repositoryHandle(identity)?"Default-branch commit artwork for ":"Contribution artwork for ")+handle)+"]("+url(asset.image)+")";
     return asset.href?"["+image+"]("+url(asset.href)+")":image;
    }
   }
  });
- return sections.join("\n\n")+"\n";
+ return (doc.experience?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
 }
 function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
  if(!calendar)return null;
@@ -34,6 +36,7 @@ function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
 }
 export function renderSvg(input:Document,options:CompileOptions={}):string{
  const doc=validate(input),[bg,ink,accent]=colors[doc.theme];
+ if(doc.experience){const component=doc.components.find(c=>c.type==="contribution-art");return renderExperienceSvg(doc,component?counts(options.calendar,component.year):null);}
  const handle=repositoryHandle(doc.identity)??"@"+identityHandle(doc.identity);
  let y=44;const parts:string[]=[];
  const text=(x:number,v:string,size=20,color=ink)=>parts.push(`<text x="${x}" y="${y}" font-family="monospace" font-size="${size}" fill="${color}">${xml(v)}</text>`);

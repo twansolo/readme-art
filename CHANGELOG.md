@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (development)
+
+- ART 0.4 profile experiences: retro, terminal, deco, cyberpunk and minimal presets; dashboard and stacked layouts.
+- Accessible Markdown plus self-contained SVG, optional live contribution art, backwards-compatible compilation.
+
 ## 0.4.0
 
 - ART 0.3 supports public GitHub and GitLab.com repository identities, repository-specific hosted artwork and offline commit calendars.

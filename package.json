@@ -1,6 +1,6 @@
 {
   "name": "readme-art",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "ART markup language compiler and developer identity CLI",
   "license": "MIT",
   "type": "module",

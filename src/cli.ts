@@ -2,7 +2,7 @@ import {readFile, writeFile, mkdir, lstat, realpath} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve, dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
-import {compile, parse, serialize, validate, VERSION, THEMES, ART_STYLES, PALETTES, ArtError, LEGACY_VERSION, GITLAB_VERSION, hostedAsset} from './index.js';
+import {compile, parse, serialize, validate, VERSION, THEMES, ART_STYLES, PALETTES, ArtError, LEGACY_VERSION, GITLAB_VERSION, REPOSITORY_VERSION, EXPERIENCE_THEMES, EXPERIENCE_LAYOUTS, hostedAsset} from './index.js';
 import {gitlabEvents} from './gitlab.js';
 import type {Calendar, CompileOptions, Document, Theme, Style, Palette} from './types.js';
 
@@ -13,7 +13,7 @@ Usage: readme-art <command> [options]
 
   init [--github <handle> | --gitlab <handle> | --repo <owner/name> | --gitlab-repo <group/project>] [--theme <theme>] [--style <style>]
        [--palette <palette>] [--year <live|year>] [--name <name>]
-       [--title <title>] [--out <file>] [--force]
+       [--title <title>] [--experience <preset>] [--layout <dashboard|stacked>] [--out <file>] [--force]
   gitlab-calendar [--instance <https-origin>] [--year <year>] [--out <file>] [--force]
        Uses GITLAB_TOKEN (read_user or api). Exports your authorized events, not commit counts.
   validate [file]
@@ -35,7 +35,7 @@ Docs: https://readme.commit.press/docs
 type Flag = {type:'string'|'boolean';short?:string};
 const str:Flag={type:'string'}, bool:Flag={type:'boolean'};
 const options = {
- init:{github:str,gitlab:str,repo:str,"gitlab-repo":str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
+ init:{github:str,gitlab:str,repo:str,"gitlab-repo":str,theme:str,style:str,palette:str,year:str,name:str,title:str,experience:str,layout:str,out:str,force:bool,help:bool},
  'gitlab-calendar':{instance:str,year:str,out:str,force:bool,help:bool},
  validate:{help:bool},
  build:{out:str,calendar:str,hosted:bool,force:bool,help:bool},
@@ -98,7 +98,9 @@ async function run(argv:string[]){
   const identity:Document['identity']=value('gitlab-repo')!==undefined?{gitlabRepository:value('gitlab-repo')!}:value('repo')!==undefined?{repository:value('repo')!}:value('gitlab')!==undefined?{gitlab:value('gitlab')!}:{github:value('github','octocat')!};
   if(value('name')!==undefined)identity.name=value('name');
   if(value('title')!==undefined)identity.title=value('title');
-  const doc:Document={format:'readme-art',version:identity.repository!==undefined||identity.gitlabRepository!==undefined?VERSION:identity.gitlab!==undefined?GITLAB_VERSION:LEGACY_VERSION,theme,identity,components:[
+  if(value('layout')&&!value('experience'))fail('--layout requires --experience');
+  const experience=value('experience')?{preset:select(value('experience')!,EXPERIENCE_THEMES,'experience'),layout:select(value('layout','dashboard')!,EXPERIENCE_LAYOUTS,'layout')}:undefined;
+  const doc:Document={format:'readme-art',version:experience?VERSION:identity.repository!==undefined||identity.gitlabRepository!==undefined?REPOSITORY_VERSION:identity.gitlab!==undefined?GITLAB_VERSION:LEGACY_VERSION,theme,...(experience?{experience}:{}),identity,components:[
    {type:'identity'},{type:'contribution-art',style:select(value('style','summit')!,ART_STYLES,'style') as Style,palette:select(value('palette',theme)!,PALETTES,'palette') as Palette,year:parseYear(value('year','live')!)}
   ]};
   const source=serialize(doc);

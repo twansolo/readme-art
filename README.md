@@ -20,7 +20,7 @@ identity. Write a portable README.art, compile to GitHub- and GitLab-compatible 
 and SVG, and retain ownership of your source.
 
 - [Developer docs](https://readme.commit.press/docs)
-- [ART v0.1 / v0.2 / v0.3 specification](SPEC.md)
+- [ART v0.1 / v0.2 / v0.3 / v0.4 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
 - [This repository's ART source](README.art)
@@ -103,7 +103,7 @@ npm test
 node dist/cli.cjs --help
 # Make the package available locally without publishing:
 npm pack
-npm install -g ./readme-art-0.4.0.tgz
+npm install -g ./readme-art-0.5.0.tgz
 ```
 
 ## TypeScript / JavaScript API
@@ -158,3 +158,7 @@ Use `identity.gitlab` and version `"0.2"` to target GitLab.com. Existing 0.1 Git
 Set `GITLAB_TOKEN` locally to a GitLab read_user token (never commit the token). Run `readme-art gitlab-calendar --year 2026 --out calendar.json` and then `readme-art build README.art --calendar calendar.json`. The export counts events, not commits; private activity may be included. Review aggregate counts before publishing; do not commit private calendar files. For a trusted self-managed instance, pass `--instance https://gitlab.example.com`. The token is sent only to that selected HTTPS origin.
 
 The CI/CD component source lives in `templates/art.yml`; publication to the GitLab Catalog requires a GitLab project and release.
+
+## Profile experiences (ART 0.4, CLI 0.5.0 development)
+
+Use the [Experience Studio](https://readme.commit.press/experiences) or build source with `node dist/cli.cjs init --github octocat --experience deco --layout dashboard`. Five native presets support GitHub and GitLab profiles. The compiler generates an accessible Markdown profile and a self-contained theme SVG. No arbitrary CSS or scripts run on either provider. The published CLI 0.4.0 does not yet support ART 0.4.

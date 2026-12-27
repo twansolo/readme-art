@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "README.art document v0.1, v0.2 or v0.3",
+  "title": "README.art document v0.1, v0.2, v0.3 or v0.4",
   "type": "object",
   "properties": {
     "format": {
@@ -10,7 +10,8 @@
       "enum": [
         "0.1",
         "0.2",
-        "0.3"
+        "0.3",
+        "0.4"
       ]
     },
     "theme": {
@@ -19,6 +20,31 @@
         "midnight",
         "terminal"
       ]
+    },
+    "experience": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "enum": [
+            "retro",
+            "terminal",
+            "deco",
+            "cyberpunk",
+            "minimal"
+          ]
+        },
+        "layout": {
+          "enum": [
+            "dashboard",
+            "stacked"
+          ]
+        }
+      },
+      "required": [
+        "preset",
+        "layout"
+      ],
+      "additionalProperties": false
     },
     "identity": {
       "type": "object",

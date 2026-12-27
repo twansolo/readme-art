@@ -1,4 +1,4 @@
-# ART specification v0.1, v0.2 and v0.3 (draft)
+# ART specification v0.1, v0.2, v0.3 and v0.4 (draft)
 
 ART is a declarative, portable profile document format for developer identity.
 It is not a replacement for Markdown, and neither GitHub nor GitLab natively renders ART.
@@ -19,9 +19,10 @@ Root:
 | Field | Required | Meaning |
 |---|---|---|
 | format | yes | Literal string `readme-art` (distinguishes legacy .art formats) |
-| version | yes | Quoted string `"0.1"`, `"0.2"` or `"0.3"` |
+| version | yes | Quoted string `"0.1"`, `"0.2"` `"0.3"` or `"0.4"` |
 | theme | yes | `paper`, `midnight`, or `terminal` |
 | identity | yes | Exactly one GitHub or GitLab handle or GitHub/GitLab repository identifier, plus optional display name and title |
+| experience | no | ART 0.4 user profile appearance: preset and layout |
 | components | yes | Ordered list of 1–12 components |
 
 Identity: `github` is 1–39 ASCII letters, digits or hyphens, beginning and
@@ -73,3 +74,7 @@ silently dropping content. New releases document breaking changes. No native
 GitHub or GitLab, npm registry, or file association registration is implied. A
 conforming reader may support alternative presentation but must preserve
 identity, text, link destinations and source ordering.
+
+## ART 0.4 profile experiences
+
+An optional `experience: {preset: terminal, layout: dashboard}` field is valid for ART 0.4 user identities (GitHub or GitLab), with an identity component. Presets are `retro`, `terminal`, `deco`, `cyberpunk` and `minimal`. Layout is `dashboard` or `stacked`. The compiler emits a self-contained themed SVG and ordinary Markdown with accessible text; hosted activity remains a separate image. No scripts, remote imports or CSS are emitted. An offline calendar is optional; absent data is marked rather than invented. Older documents remain valid.

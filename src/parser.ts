@@ -32,8 +32,9 @@ export function validate(value:unknown):Document {
  if(errors.length)throw new ArtError(errors);
  const doc=value as Document;
  if(doc.version==="0.1"&&doc.identity.gitlab!==undefined)errors.push({path:"$.version",message:"GitLab identity requires ART 0.2"});
- if(doc.identity.repository!==undefined&&(doc.version!=="0.3"||[".",".."].includes(doc.identity.repository.split("/")[1])))errors.push({path:"$.identity.repository",message:"repository requires ART 0.3 and a valid owner/name"});
- if(doc.identity.gitlabRepository!==undefined&&doc.version!=="0.3")errors.push({path:"$.identity.gitlabRepository",message:"GitLab repository requires ART 0.3"});
+ if(doc.identity.repository!==undefined&&(!["0.3","0.4"].includes(doc.version)||[".",".."].includes(doc.identity.repository.split("/")[1])))errors.push({path:"$.identity.repository",message:"repository requires ART 0.3 and a valid owner/name"});
+ if(doc.identity.gitlabRepository!==undefined&&!["0.3","0.4"].includes(doc.version))errors.push({path:"$.identity.gitlabRepository",message:"GitLab repository requires ART 0.3"});
+ if(doc.experience&&(doc.version!=="0.4"||doc.identity.repository||doc.identity.gitlabRepository||!doc.components.some(c=>c.type==="identity")))errors.push({path:"$.experience",message:"profile experience requires ART 0.4 and a user identity"});
  if(doc.components.filter(c=>c.type==="identity").length>1||doc.components.filter(c=>c.type==="contribution-art").length>1)errors.push({path:"$.components",message:"at most one identity and one contribution-art component"});
  doc.components.forEach((c,i)=>{if(c.type==="links")c.links.forEach((l,j)=>{if(!safeHttps(l.url))errors.push({path:`$.components[${i}].links[${j}].url`,message:"expected absolute HTTPS URL without credentials"});});});
  if(errors.length)throw new ArtError(errors);
