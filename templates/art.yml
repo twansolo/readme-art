@@ -10,8 +10,12 @@ spec:
   image: node:24
   stage: $[[ inputs.stage ]]
   script:
-    - npx --yes readme-art@0.3.0 validate README.art
-    - npx --yes readme-art@0.3.0 build README.art --out art-dist
+    - git clone --no-checkout https://github.com/twansolo/readme-art.git /tmp/art-compiler
+    - git -C /tmp/art-compiler checkout --detach ae319fb35d09c897f9abf6a878433501fe768fc5
+    - npm ci --prefix /tmp/art-compiler
+    - npm run build --prefix /tmp/art-compiler
+    - node /tmp/art-compiler/dist/cli.cjs validate README.art
+    - node /tmp/art-compiler/dist/cli.cjs build README.art --out art-dist
   artifacts:
     paths:
       - art-dist/README.md
