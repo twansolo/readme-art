@@ -4,6 +4,41 @@
   "license": "MIT",
   "templates": [
     {
+      "id": "community-field-notes",
+      "title": "Field Notes",
+      "category": "Profile",
+      "description": "A clean paper profile for documenting projects and sharing lessons learned.",
+      "author": "twansolo",
+      "license": "MIT",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "text",
+            "text": "Engineering field notes: what I build, learn and improve."
+          },
+          {
+            "type": "contribution-art",
+            "style": "blueprint",
+            "palette": "alpine",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Document the work. Improve the system. Share the lessons."
+          }
+        ]
+      }
+    },
+    {
       "id": "community-night-shift",
       "title": "Night Shift",
       "category": "Pattern",
