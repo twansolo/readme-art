@@ -12,9 +12,9 @@ and SVG, and retain ownership of your source.
 - [Example profile](examples/README.art)
 - [Readme studio](https://readme.commit.press/)
 
-## VS Code extension (v0.1.0)
+## VS Code extension
 
-Edit `.art` files with syntax highlighting, reference-compiler diagnostics, completions, a side-by-side offline preview, and protected Markdown/SVG export. See the [editor documentation](https://readme.commit.press/docs#editor) and [extension source](extensions/vscode/README.md). Search for **README.art** by CommitPress in VS Code's Extensions view, or run `code --install-extension commitpress.readme-art` once Marketplace verification is complete. For manual or offline installation, download the VSIX from the [extension release](https://github.com/twansolo/readme-art/releases/tag/vscode-v0.1.0) and run `code --install-extension readme-art-0.1.0.vsix`. Requires desktop VS Code 1.95+; the preview does not fetch contribution data.
+Edit `.art` files with syntax highlighting, reference-compiler diagnostics, completions, a side-by-side offline preview, and protected Markdown/SVG export. See the [editor documentation](https://readme.commit.press/docs#editor) and [extension source](extensions/vscode/README.md). Install [README.art by CommitPress from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=commitpress.readme-art), or run `code --install-extension commitpress.readme-art`. For manual or offline installation, download the VSIX from the [extension release](https://github.com/twansolo/readme-art/releases/tag/vscode-v0.1.1) and run `code --install-extension readme-art-0.1.1.vsix`. Requires desktop VS Code 1.95+; the preview does not fetch contribution data.
 
 ## CLI quick start
 
