@@ -1,0 +1,8 @@
+src/**
+test/**
+*.vsix
+.git/**
+.gitignore
+build.mjs
+dist/core.cjs
+dist/export.cjs

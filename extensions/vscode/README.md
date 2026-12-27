@@ -1,0 +1,20 @@
+# README.art for VS Code
+
+Edit developer identity documents with the ART v0.1 reference compiler, right inside VS Code. Open a `README.art` file to get syntax highlighting, compiler diagnostics in Problems, property/value suggestions and YAML snippets. Both YAML and JSON documents are validated; completions are optimized for block YAML and simple JSON editing.
+
+## Commands
+
+- **ART: New README.art** opens an editable example. Save it as README.art.
+- **ART: Validate** checks the active document.
+- **ART: Open Live Preview** opens the generated offline artwork and Markdown beside the source; edits refresh the preview.
+- **ART: Compile Markdown and SVG** exports README.md and art.svg to a directory you choose. Existing differing files are never overwritten. Identical files are left alone. Export requires a trusted workspace.
+
+The preview is offline, uses no scripts or network requests and does not fetch contribution history. The CLI and GitHub Action support hosted artwork and calendar data. No GitHub token or account is used by the extension.
+
+Requires VS Code 1.95 or newer (desktop or supported remote extension host; not vscode.dev). 
+
+- [ART documentation](https://readme.commit.press/docs)
+- [GitHub Action](https://github.com/marketplace/actions/art-readme-compiler-by-commitpress)
+- [Source and issues](https://github.com/twansolo/readme-art)
+
+MIT licensed.

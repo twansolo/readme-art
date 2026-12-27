@@ -1,0 +1,40 @@
+{
+  "name": "readme-art",
+  "displayName": "README.art",
+  "description": "Edit, validate, preview and compile ART developer identity documents.",
+  "publisher": "commitpress",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {"vscode": "^1.95.0"},
+  "categories": ["Programming Languages", "Other"],
+  "keywords": ["art", "readme", "yaml", "github", "svg"],
+  "repository": {"type": "git", "url": "https://github.com/twansolo/readme-art.git", "directory": "extensions/vscode"},
+  "homepage": "https://readme.commit.press/docs",
+  "bugs": {"url": "https://github.com/twansolo/readme-art/issues"},
+  "main": "./dist/extension.cjs",
+  "activationEvents": ["onLanguage:art"],
+  "extensionKind": ["workspace"],
+  "capabilities": {"untrustedWorkspaces": {"supported": true}, "virtualWorkspaces": {"supported": false}},
+  "contributes": {
+    "languages": [{"id": "art", "aliases": ["ART", "README.art"], "extensions": [".art"], "configuration": "./language-configuration.json"}],
+    "grammars": [{"language": "art", "scopeName": "source.art", "path": "./syntaxes/art.tmLanguage.json"}],
+    "snippets": [{"language": "art", "path": "./snippets/art.json"}],
+    "commands": [
+      {"command": "readmeArt.new", "title": "ART: New README.art"},
+      {"command": "readmeArt.validate", "title": "ART: Validate"},
+      {"command": "readmeArt.preview", "title": "ART: Open Live Preview", "icon": "$(open-preview)"},
+      {"command": "readmeArt.build", "title": "ART: Compile Markdown and SVG", "icon": "$(export)"}
+    ],
+    "menus": {
+      "editor/title": [
+        {"command": "readmeArt.preview", "when": "editorLangId == art", "group": "navigation"},
+        {"command": "readmeArt.build", "when": "editorLangId == art && isWorkspaceTrusted", "group": "navigation"}
+      ],
+      "commandPalette": [
+        {"command": "readmeArt.validate", "when": "editorLangId == art"},
+        {"command": "readmeArt.preview", "when": "editorLangId == art"},
+        {"command": "readmeArt.build", "when": "editorLangId == art && isWorkspaceTrusted"}
+      ]
+    }
+  }
+}

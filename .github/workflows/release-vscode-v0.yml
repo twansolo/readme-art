@@ -1,0 +1,56 @@
+name: Release ART VS Code extension v0.1.0
+on:
+  push:
+    branches: [main]
+    paths: [extensions/vscode/**, .github/workflows/release-vscode-v0.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vscode-v0.1.0
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node extensions/vscode/build.mjs && node --test extensions/vscode/test/*.test.cjs
+      - name: Package VSIX
+        working-directory: extensions/vscode
+        run: npm exec --yes --package @vscode/vsce@4.1.1 -- vsce package --no-dependencies --out readme-art-0.1.0.vsix
+      - run: sha256sum extensions/vscode/readme-art-0.1.0.vsix | sed 's|extensions/vscode/||' > extensions/vscode/readme-art-0.1.0.vsix.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-vsix
+          path: |
+            extensions/vscode/readme-art-0.1.0.vsix
+            extensions/vscode/readme-art-0.1.0.vsix.sha256
+  release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: art-vsix
+      - run: sha256sum -c readme-art-0.1.0.vsix.sha256
+      - name: Publish independent VSIX release
+        run: |
+          if gh release view vscode-v0.1.0 >/dev/null 2>&1; then
+            echo 'Release exists; use a new extension version for changes.'
+          else
+            gh release create vscode-v0.1.0 --target "$GITHUB_SHA" --title 'README.art VS Code extension v0.1.0' --notes 'First desktop VS Code extension: ART syntax, compiler diagnostics, completions, offline live preview and non-destructive export. Install the VSIX from this release. ART format v0.1. See https://readme.commit.press/docs#editor for documentation.' --latest=false readme-art-0.1.0.vsix readme-art-0.1.0.vsix.sha256
+          fi

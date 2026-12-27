@@ -15,6 +15,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: node extensions/vscode/build.mjs && node --test extensions/vscode/test/*.test.cjs
       - run: git diff --exit-code schema.json action/index.cjs
       - name: Smoke-test local ART action
         uses: ./

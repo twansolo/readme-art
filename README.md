@@ -12,6 +12,10 @@ and SVG, and retain ownership of your source.
 - [Example profile](examples/README.art)
 - [Readme studio](https://readme.commit.press/)
 
+## VS Code extension (v0.1.0)
+
+Edit `.art` files with syntax highlighting, reference-compiler diagnostics, completions, a side-by-side offline preview, and protected Markdown/SVG export. See the [editor documentation](https://readme.commit.press/docs#editor) and [extension source](extensions/vscode/README.md). Install the VSIX from the [extension release](https://github.com/twansolo/readme-art/releases/tag/vscode-v0.1.0). Requires desktop VS Code 1.95+; the preview does not fetch contribution data.
+
 ## CLI quick start
 
 Node 22 or newer. The CLI is distributed as the `readme-art` npm package
