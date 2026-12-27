@@ -29,6 +29,12 @@ and SVG, and retain ownership of your source.
 
 The showcase above is compiled from our own root `README.art` using the local CLI. It displays this repository's public default-branch commits, counted by committer date in UTC. To regenerate it, run `npm ci`, `npm run build`, then `node scripts/refresh-readme.mjs`. The CI check rejects stale generated output, while leaving the hand-written documentation intact.
 
+## First 100 Developers
+
+We're inviting developers to help shape CommitPress, the independent project behind README.art. Selected participants receive a free personalized print-ready PDF based on their public GitHub contributions. No purchase, review, or public sharing required.
+
+[Apply for the First 100 Developers collection](https://commit.press/first-100?ref=github&utm_source=github&utm_medium=referral&utm_campaign=first_100)
+
 ## CLI quick start
 
 Node 22 or newer. The CLI is distributed as the `readme-art` npm package
