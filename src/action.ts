@@ -1,7 +1,7 @@
 import {lstat,readFile,realpath,mkdir,writeFile,appendFile,rename,unlink} from 'node:fs/promises';
 import {resolve,join,relative,isAbsolute,sep,win32} from 'node:path';
 import {randomUUID} from 'node:crypto';
-import {compile,parse,VERSION,ArtError} from './index.js';
+import {compile,parse,VERSION,ArtError,hostedAsset} from './index.js';
 import type {Calendar,CompileOptions} from './types.js';
 
 const input=(key:string,def='')=>process.env['INPUT_'+key.toUpperCase()]??def;
@@ -36,14 +36,8 @@ async function cal(path:string):Promise<Calendar>{
 }
 async function emit(values:Record<string,string>){
  if(process.env.GITHUB_OUTPUT)await appendFile(process.env.GITHUB_OUTPUT,Object.entries(values).map(([k,v])=>k+'='+v+'\n').join(''));
- if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,'## ART compiler\n\n- Format: '+VERSION+'\n- '+(values.markdown?'Build complete; generated files '+(values.changed==='true'?'changed.':'unchanged.'):'Validation passed; no generated files written.')+'\n');
+ if(process.env.GITHUB_STEP_SUMMARY)await appendFile(process.env.GITHUB_STEP_SUMMARY,'## ART compiler\n\n- Format: '+values.format+'\n- '+(values.markdown?'Build complete; generated files '+(values.changed==='true'?'changed.':'unchanged.'):'Validation passed; no generated files written.')+'\n');
 }
-const hostedAsset:NonNullable<CompileOptions['contributionAsset']>=(component,identity)=>{
- const params=new URLSearchParams({user:identity.github,art:component.style,palette:component.palette});
- if(component.year!=='live')params.set('year',String(component.year));
- const base='https://readme.commit.press';
- return {image:base+'/api/readme?'+params,href:base+'/share?'+params+'&ref=readme',alt:'Contribution artwork for @'+identity.github};
-};
 async function run(){
  if(!process.env.GITHUB_WORKSPACE)throw Error('GITHUB_WORKSPACE is required; check out a repository first');
  const root=await realpath(process.env.GITHUB_WORKSPACE);
@@ -57,7 +51,7 @@ async function run(){
  if(hosted)options.contributionAsset=hostedAsset;
  if(mode==='validate'){
   if(calendarPath)compile(source,options);else parse(source);
-  await emit({changed:'false',markdown:'',svg:'',format:VERSION});console.log('ART validation passed');return;
+  await emit({changed:'false',markdown:'',svg:'',format:parse(source).version});console.log('ART validation passed');return;
  }
  const result=compile(source,options);
  const out=input('output','art-dist');
@@ -86,7 +80,7 @@ async function run(){
   try{await rename(tmp,f.path);}finally{await unlink(tmp).catch(()=>{});}
  }
  const changed=outputs.some(f=>f.changed);
- await emit({changed:String(changed),markdown:relative(root,outputs[0].path).split(sep).join('/'),svg:relative(root,outputs[1].path).split(sep).join('/'),format:VERSION});
+ await emit({changed:String(changed),markdown:relative(root,outputs[0].path).split(sep).join('/'),svg:relative(root,outputs[1].path).split(sep).join('/'),format:result.document.version});
  console.log(changed?'ART build complete':'ART build unchanged');
 }
 run().catch(e=>{

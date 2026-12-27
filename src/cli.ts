@@ -2,7 +2,7 @@ import {readFile, writeFile, mkdir, lstat, realpath} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {resolve, dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
-import {compile, parse, serialize, validate, VERSION, THEMES, ART_STYLES, PALETTES, ArtError} from './index.js';
+import {compile, parse, serialize, validate, VERSION, THEMES, ART_STYLES, PALETTES, ArtError, LEGACY_VERSION, hostedAsset} from './index.js';
 import type {Calendar, CompileOptions, Document, Theme, Style, Palette} from './types.js';
 
 declare const ART_CLI_VERSION: string;
@@ -10,7 +10,7 @@ const help = `readme-art ${ART_CLI_VERSION} | ART format ${VERSION}
 
 Usage: readme-art <command> [options]
 
-  init [--github <handle>] [--theme <theme>] [--style <style>]
+  init [--github <handle> | --gitlab <handle>] [--theme <theme>] [--style <style>]
        [--palette <palette>] [--year <live|year>] [--name <name>]
        [--title <title>] [--out <file>] [--force]
   validate [file]
@@ -32,7 +32,7 @@ Docs: https://readme.commit.press/docs
 type Flag = {type:'string'|'boolean';short?:string};
 const str:Flag={type:'string'}, bool:Flag={type:'boolean'};
 const options = {
- init:{github:str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
+ init:{github:str,gitlab:str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
  validate:{help:bool},
  build:{out:str,calendar:str,hosted:bool,force:bool,help:bool},
  preview:{calendar:str,port:str,help:bool}
@@ -67,12 +67,6 @@ async function calendarFrom(path:string|undefined):Promise<Calendar|undefined>{
  if(!data||typeof data!=='object'||!('year' in data)||!('days' in data)||!Number.isInteger(data.year)||!Array.isArray(data.days)||data.days.length>366||!data.days.every(d=>Array.isArray(d)&&d.length===2&&typeof d[0]==='string'&&Number.isSafeInteger(d[1])))fail('calendar must contain {year, days: [[date, count], ...]}');
  return data as Calendar;
 }
-const hostAsset:NonNullable<CompileOptions['contributionAsset']>=(component,identity)=>{
- const params=new URLSearchParams({user:identity.github,art:component.style,palette:component.palette});
- if(component.year!=='live')params.set('year',String(component.year));
- const base='https://readme.commit.press';
- return {image:base+'/api/readme?'+params,href:base+'/share?'+params+'&ref=readme',alt:'Contribution artwork for @'+identity.github};
-};
 const htmlEscape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 async function run(argv:string[]){
  const [cmd,...args]=argv;
@@ -88,10 +82,11 @@ async function run(argv:string[]){
  if(cmd==='init'){
   const target=resolve(value('out','README.art')!);
   const theme=select(value('theme','paper')!,THEMES,'theme') as Theme;
-  const identity:Document['identity']={github:value('github','octocat')!};
+  if(value('github')!==undefined&&value('gitlab')!==undefined)fail('choose either --github or --gitlab');
+  const identity:Document['identity']=value('gitlab')!==undefined?{gitlab:value('gitlab')!}:{github:value('github','octocat')!};
   if(value('name')!==undefined)identity.name=value('name');
   if(value('title')!==undefined)identity.title=value('title');
-  const doc:Document={format:'readme-art',version:VERSION,theme,identity,components:[
+  const doc:Document={format:'readme-art',version:identity.gitlab!==undefined?VERSION:LEGACY_VERSION,theme,identity,components:[
    {type:'identity'},{type:'contribution-art',style:select(value('style','summit')!,ART_STYLES,'style') as Style,palette:select(value('palette',theme)!,PALETTES,'palette') as Palette,year:parseYear(value('year','live')!)}
   ]};
   const source=serialize(doc);
@@ -103,7 +98,7 @@ async function run(argv:string[]){
  const source=await readSmall(input,32768);
  if(cmd==='validate'){parse(source);console.log('Valid ART '+VERSION+': '+input);return;}
  const compileOptions:CompileOptions={calendar:await calendarFrom(value('calendar'))};
- if(flags.hosted)compileOptions.contributionAsset=hostAsset;
+ if(flags.hosted)compileOptions.contributionAsset=hostedAsset;
  if(cmd==='build'){
   const result=compile(source,compileOptions);
   const dir=resolve(value('out','art-dist')!);

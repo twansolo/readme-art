@@ -1,0 +1,13 @@
+format: readme-art
+version: "0.2"
+theme: terminal
+identity:
+  gitlab: gitlab-example
+components:
+  - type: identity
+  - type: contribution-art
+    style: matrix
+    palette: terminal
+    year: live
+  - type: text
+    text: Building thoughtful software in public.

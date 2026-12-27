@@ -1,6 +1,6 @@
 {
   "name": "readme-art",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "ART markup language compiler and developer identity CLI",
   "license": "MIT",
   "type": "module",
@@ -54,6 +54,7 @@
   "keywords": [
     "readme",
     "github",
+    "gitlab",
     "developer-profile",
     "art",
     "markdown",

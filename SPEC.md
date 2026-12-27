@@ -1,7 +1,7 @@
-# ART specification v0.1 (draft)
+# ART specification v0.1 and v0.2 (draft)
 
 ART is a declarative, portable profile document format for developer identity.
-It is not a replacement for Markdown, and GitHub does not natively render ART.
+It is not a replacement for Markdown, and neither GitHub nor GitLab natively renders ART.
 A compiler produces standard README.md and SVG assets. This draft is subject to
 breaking changes until 1.0.
 
@@ -19,13 +19,14 @@ Root:
 | Field | Required | Meaning |
 |---|---|---|
 | format | yes | Literal string `readme-art` (distinguishes legacy .art formats) |
-| version | yes | Quoted string `"0.1"` |
+| version | yes | Quoted string `"0.1"` or `"0.2"` |
 | theme | yes | `paper`, `midnight`, or `terminal` |
-| identity | yes | GitHub handle, plus optional display name and title |
+| identity | yes | Exactly one GitHub or GitLab handle, plus optional display name and title |
 | components | yes | Ordered list of 1–12 components |
 
 Identity: `github` is 1–39 ASCII letters, digits or hyphens, beginning and
 ending with a letter or digit; syntax validation does not establish account existence.
+ART 0.2 also accepts `gitlab` (GitLab.com username, 2–255 ASCII letters, digits, dots, underscores and hyphens, starting with a letter or digit and not ending in a dot). Use exactly one of `github` or `gitlab`. ART 0.1 remains GitHub-only. Reserved GitLab names and account existence are checked by GitLab, not the compiler.
 Optional `name` (80 characters) and `title` (120 characters) are plain text.
 
 Components:
@@ -68,6 +69,6 @@ is offline and does not depend on CommitPress.
 
 v0.1 readers reject unsupported versions and unknown components rather than
 silently dropping content. New releases document breaking changes. No native
-GitHub, npm registry, or file association registration is implied. A
+GitHub or GitLab, npm registry, or file association registration is implied. A
 conforming reader may support alternative presentation but must preserve
 identity, text, link destinations and source ordering.

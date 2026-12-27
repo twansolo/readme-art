@@ -31,6 +31,7 @@ export function validate(value:unknown):Document {
  const errors:Diagnostic[]=[];check(schema,value,"$",errors);
  if(errors.length)throw new ArtError(errors);
  const doc=value as Document;
+ if(doc.version==="0.1"&&doc.identity.gitlab!==undefined)errors.push({path:"$.version",message:"GitLab identity requires ART 0.2"});
  if(doc.components.filter(c=>c.type==="identity").length>1||doc.components.filter(c=>c.type==="contribution-art").length>1)errors.push({path:"$.components",message:"at most one identity and one contribution-art component"});
  doc.components.forEach((c,i)=>{if(c.type==="links")c.links.forEach((l,j)=>{if(!safeHttps(l.url))errors.push({path:`$.components[${i}].links[${j}].url`,message:"expected absolute HTTPS URL without credentials"});});});
  if(errors.length)throw new ArtError(errors);

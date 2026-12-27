@@ -6,15 +6,10 @@ identity. Write a portable README.art, compile to GitHub-compatible Markdown
 and SVG, and retain ownership of your source.
 
 - [Developer docs](https://readme.commit.press/docs)
-- [GitHub Marketplace](https://github.com/marketplace/actions/art-readme-compiler-by-commitpress)
 - [ART v0.1 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
 - [Readme studio](https://readme.commit.press/)
-
-## VS Code extension
-
-Edit `.art` files with syntax highlighting, reference-compiler diagnostics, completions, a side-by-side offline preview, and protected Markdown/SVG export. See the [editor documentation](https://readme.commit.press/docs#editor) and [extension source](extensions/vscode/README.md). Install [README.art by CommitPress from the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=commitpress.readme-art), or run `code --install-extension commitpress.readme-art`. For manual or offline installation, download the VSIX from the [extension release](https://github.com/twansolo/readme-art/releases/tag/vscode-v0.1.1) and run `code --install-extension readme-art-0.1.1.vsix`. Requires desktop VS Code 1.95+; the preview does not fetch contribution data.
 
 ## CLI quick start
 
@@ -81,10 +76,6 @@ verified full commit SHAs.
 The action release version is independent of the ART format (0.1) and CLI
 (0.2.0). See the [action documentation](https://readme.commit.press/docs#actions).
 
-## Template registry
-
-Explore 16 curated templates at [readme.commit.press/templates](https://readme.commit.press/templates), or use the [versioned registry](registry/v1/index.json) directly. Every template is a complete ART v0.1 document. Install a personalized source locally, open it in the playground, or create a repository from the [profile starter](https://github.com/twansolo/readme-art-starter) or [minimal starter](https://github.com/twansolo/readme-art-minimal-starter). See the [registry contribution guide](registry/README.md).
-
 ## Build from source
 
 ```sh
@@ -120,3 +111,7 @@ The Node package supports CJS/ESM and TypeScript declarations. The source
 distribution is separate from the commercial site.
 
 MIT licensed. Contributions and spec feedback welcome.
+
+## GitLab support (ART 0.2)
+
+Use `identity.gitlab` and version `"0.2"` to target GitLab.com. Existing 0.1 GitHub sources remain valid. See [GitLab profile and CI examples](examples/gitlab/README.md). The GitLab public hosted artwork is current-year only; fixed years require offline calendar JSON.

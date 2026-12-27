@@ -36,3 +36,5 @@ node registry/publish-community.mjs
 ```
 
 Never manually edit the generated manifest. If publication fails, inspect the workflow and rerun on main after fixing the problem. All approved entries are validated as a set before the manifest changes.
+
+Registry v1 examples remain portable ART 0.1, using octocat. The website can personalize all approved templates into ART 0.2 GitLab identity documents without changing template IDs, authors or adoption statistics. GitHub remains the community submission and review host.

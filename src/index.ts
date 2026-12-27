@@ -1,4 +1,5 @@
 export * from "./types.js";
+export {hostedAsset} from "./hosted.js";
 export {schema} from "./schema.js";
 export {parse,validate,serialize} from "./parser.js";
 export {renderMarkdown,renderSvg} from "./render.js";

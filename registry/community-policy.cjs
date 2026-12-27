@@ -16,7 +16,7 @@ function validate(entry,compiler){
  const source=JSON.stringify(entry.document);
  if(typeof source!=='string'||new TextEncoder().encode(source).length>8192)throw Error('Document exceeds the 8 KiB community limit.');
  const result=compiler.compile(source),doc=result.document;
- if(doc.identity.github!=='octocat'||Object.keys(doc.identity).length!==1)throw Error('Use only the example identity: github: octocat. Remove personal names and titles.');
+ if(doc.version!=='0.1'||doc.identity.github!=='octocat'||Object.keys(doc.identity).length!==1)throw Error('Use only the example identity: github: octocat. Remove personal names and titles.');
  if(!doc.components.some(c=>c.type==='identity'))throw Error('Include one identity component.');
  if(doc.components.some(c=>c.type==='links'||(c.type==='text'&&!plain(c.text,240))))throw Error('Community templates cannot contain links, URLs, HTML or control characters.');
  return result;

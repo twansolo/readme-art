@@ -1,0 +1,17 @@
+# Set ART_COMPILER_REF to a full, reviewed source commit SHA from the docs.
+art:
+  image: node:24
+  stage: test
+  script:
+    - 'printf "%s" "$ART_COMPILER_REF" | grep -Eq "^[0-9a-f]{40}$"'
+    - git clone --no-checkout https://github.com/twansolo/readme-art.git /tmp/art-compiler
+    - git -C /tmp/art-compiler checkout --detach "$ART_COMPILER_REF"
+    - npm ci --prefix /tmp/art-compiler
+    - npm run build --prefix /tmp/art-compiler
+    - node /tmp/art-compiler/dist/cli.cjs validate README.art
+    - node /tmp/art-compiler/dist/cli.cjs build README.art --hosted --out art-dist --force
+  artifacts:
+    paths:
+      - art-dist/README.md
+      - art-dist/art.svg
+    expire_in: 1 week
