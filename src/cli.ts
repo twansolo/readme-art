@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {resolve, dirname, join} from 'node:path';
 import {parseArgs} from 'node:util';
 import {compile, parse, serialize, validate, VERSION, THEMES, ART_STYLES, PALETTES, ArtError, LEGACY_VERSION, hostedAsset} from './index.js';
+import {gitlabEvents} from './gitlab.js';
 import type {Calendar, CompileOptions, Document, Theme, Style, Palette} from './types.js';
 
 declare const ART_CLI_VERSION: string;
@@ -13,6 +14,8 @@ Usage: readme-art <command> [options]
   init [--github <handle> | --gitlab <handle>] [--theme <theme>] [--style <style>]
        [--palette <palette>] [--year <live|year>] [--name <name>]
        [--title <title>] [--out <file>] [--force]
+  gitlab-calendar [--instance <https-origin>] [--year <year>] [--out <file>] [--force]
+       Uses GITLAB_TOKEN (read_user or api). Exports your authorized events, not commit counts.
   validate [file]
   build [file] [--out <directory>] [--calendar <json>] [--hosted] [--force]
   preview [file] [--calendar <json>] [--port <number>]
@@ -33,6 +36,7 @@ type Flag = {type:'string'|'boolean';short?:string};
 const str:Flag={type:'string'}, bool:Flag={type:'boolean'};
 const options = {
  init:{github:str,gitlab:str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
+ 'gitlab-calendar':{instance:str,year:str,out:str,force:bool,help:bool},
  validate:{help:bool},
  build:{out:str,calendar:str,hosted:bool,force:bool,help:bool},
  preview:{calendar:str,port:str,help:bool}
@@ -79,6 +83,14 @@ async function run(argv:string[]){
  if(flags.help){console.log(help);return;}
  if(positionals.length>(cmd==='init'?0:1))fail('unexpected positional argument');
  const input=resolve(positionals[0]??'README.art');
+ if(cmd==='gitlab-calendar'){
+  if(positionals.length)fail('unexpected positional argument');
+  const year=parseYear(value('year',String(new Date().getUTCFullYear()))!);if(year==='live')fail('choose a numeric year');
+  const target=resolve(value('out','calendar.json')!);await safeTarget(target,!!flags.force);
+  const {username,calendar}=await gitlabEvents(value('instance','https://gitlab.com')!,process.env.GITLAB_TOKEN??'',year as number);
+  await mkdir(dirname(target),{recursive:true});await writeFile(target,JSON.stringify(calendar,null,2)+'\n',{mode:0o600,flag:flags.force?'w':'wx'});
+  console.log('Exported GitLab event calendar for '+username+' to '+target+'; review private activity before publishing.');return;
+ }
  if(cmd==='init'){
   const target=resolve(value('out','README.art')!);
   const theme=select(value('theme','paper')!,THEMES,'theme') as Theme;
@@ -96,7 +108,7 @@ async function run(argv:string[]){
   console.log('Created '+target);return;
  }
  const source=await readSmall(input,32768);
- if(cmd==='validate'){parse(source);console.log('Valid ART '+VERSION+': '+input);return;}
+ if(cmd==='validate'){const doc=parse(source);console.log('Valid ART '+doc.version+': '+input);return;}
  const compileOptions:CompileOptions={calendar:await calendarFrom(value('calendar'))};
  if(flags.hosted)compileOptions.contributionAsset=hostedAsset;
  if(cmd==='build'){

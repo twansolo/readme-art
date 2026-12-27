@@ -1,0 +1,34 @@
+name: Publish ART npm v0.3.0
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-npm-v0.3.yml]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: npm-v0.3.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm test
+      - run: test "$(node -p 'require("./package.json").version')" = 0.3.0
+      - run: |
+          if npm view readme-art@0.3.0 version | grep -Fx 0.3.0; then
+            echo 'Version already published'
+          else
+            npm publish --access public
+          fi

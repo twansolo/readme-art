@@ -1,0 +1,19 @@
+spec:
+  inputs:
+    stage:
+      default: test
+    job-name:
+      default: art
+      regex: '^[a-zA-Z0-9_-]+$'
+---
+"$[[ inputs.job-name ]]":
+  image: node:24
+  stage: $[[ inputs.stage ]]
+  script:
+    - npx --yes readme-art@0.3.0 validate README.art
+    - npx --yes readme-art@0.3.0 build README.art --out art-dist
+  artifacts:
+    paths:
+      - art-dist/README.md
+      - art-dist/art.svg
+    expire_in: 1 week

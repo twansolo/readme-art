@@ -53,3 +53,13 @@ test('export writes both outputs, is idempotent and never replaces existing file
  await assert.rejects(exportArt(dir,result),/not a regular file/);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+
+test('GitLab identity supports completion, snippet, diagnostics and preview',()=>{
+ const gl=source.replace('0.1','0.2').replace('github: octocat','gitlab: dev.name');
+ assert.deepEqual(diagnostics(gl),[]);
+ assert.match(compile(gl).markdown,/https:\/\/gitlab.com\/dev.name/);
+ assert.ok(completions('identity:\n  git',1,5).some(x=>x.label==='gitlab'));
+ assert.ok(completions('version: "',0,10).some(x=>x.insert==='"0.2"'));
+ assert.ok(require('../snippets/art.json')['ART GitLab profile'].body.includes('version: "0.2"'));
+ assert.ok(previewHtml(gl).includes('gitlab.com/dev.name'));
+});

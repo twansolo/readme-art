@@ -2,11 +2,11 @@
 **Markdown is for documentation. ART is for expression.**
 
 Open draft specification, TypeScript reference compiler, and CLI for developer
-identity. Write a portable README.art, compile to GitHub-compatible Markdown
+identity. Write a portable README.art, compile to GitHub- and GitLab-compatible Markdown
 and SVG, and retain ownership of your source.
 
 - [Developer docs](https://readme.commit.press/docs)
-- [ART v0.1 specification](SPEC.md)
+- [ART v0.1 / v0.2 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
 - [Readme studio](https://readme.commit.press/)
@@ -14,13 +14,13 @@ and SVG, and retain ownership of your source.
 ## CLI quick start
 
 Node 22 or newer. The CLI is distributed as the `readme-art` npm package
-(0.2.0 CLI release; ART document format remains 0.1).
+(0.3.0 CLI release; ART document formats 0.1 and 0.2).
 
 ```sh
-npx readme-art@0.2.0 init --github octocat --theme midnight --style blueprint
-npx readme-art@0.2.0 validate
-npx readme-art@0.2.0 build
-npx readme-art@0.2.0 preview
+npx readme-art@0.3.0 init --github octocat --theme midnight --style blueprint
+npx readme-art@0.3.0 validate
+npx readme-art@0.3.0 build
+npx readme-art@0.3.0 preview
 ```
 
 Open the URL printed by preview (defaults to http://127.0.0.1:4173);
@@ -31,7 +31,7 @@ No input or existing output is overwritten unless you request --force.
 
 For the existing hosted CommitPress styles use:
 ```sh
-npx readme-art@0.2.0 build --hosted --out hosted-dist
+npx readme-art@0.3.0 build --hosted --out hosted-dist
 ```
 This produces Markdown with a public, live (or fixed year) banner URL and
 the share link. The SVG is still the offline reference output. No network
@@ -73,8 +73,7 @@ README content first; branch protections may prevent bot pushes. Never grant
 write permissions to untrusted PR workflows. For production, pin actions to
 verified full commit SHAs.
 
-The action release version is independent of the ART format (0.1) and CLI
-(0.2.0). See the [action documentation](https://readme.commit.press/docs#actions).
+The tagged v1.0.0 action supports ART 0.1; newer compiler source supports ART 0.2. See the [action documentation](https://readme.commit.press/docs#actions).
 
 ## Build from source
 
@@ -86,7 +85,7 @@ npm test
 node dist/cli.cjs --help
 # Make the package available locally without publishing:
 npm pack
-npm install -g ./readme-art-0.2.0.tgz
+npm install -g ./readme-art-0.3.0.tgz
 ```
 
 ## TypeScript / JavaScript API
@@ -115,3 +114,9 @@ MIT licensed. Contributions and spec feedback welcome.
 ## GitLab support (ART 0.2)
 
 Use `identity.gitlab` and version `"0.2"` to target GitLab.com. Existing 0.1 GitHub sources remain valid. See [GitLab profile and CI examples](examples/gitlab/README.md). The GitLab public hosted artwork is current-year only; fixed years require offline calendar JSON.
+
+### Authenticated activity export
+
+Set `GITLAB_TOKEN` locally to a GitLab read_user token (never commit the token). Run `readme-art gitlab-calendar --year 2026 --out calendar.json` and then `readme-art build README.art --calendar calendar.json`. The export counts events, not commits; private activity may be included. Review aggregate counts before publishing; do not commit private calendar files. For a trusted self-managed instance, pass `--instance https://gitlab.example.com`. The token is sent only to that selected HTTPS origin.
+
+The CI/CD component source lives in `templates/art.yml`; publication to the GitLab Catalog requires a GitLab project and release.

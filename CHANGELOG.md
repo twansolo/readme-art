@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- ART 0.2 supports GitLab.com identities and portable GitLab profile Markdown.
+- GitLab CLI initialization, authenticated event export and local calendar compilation.
+- GitLab CI starter and component source; existing ART 0.1 files remain compatible.
+- VS Code v0.2.0 adds GitLab snippets, identity completion and new-profile platform selection.
+
 ## GitHub Action v1.0.0
 
 - Self-contained Node 24 action for build and validation, with no npm install or token.

@@ -1,6 +1,67 @@
 {
-  "ART profile": {"prefix": "art-profile", "description": "ART v0.1 profile", "body": ["format: readme-art","version: \"0.1\"","theme: ${1|paper,midnight,terminal|}","identity:","  github: ${2:octocat}","  name: ${3:Developer}","components:","  - type: identity","  - type: contribution-art","    style: ${4:blueprint}","    palette: ${5:midnight}","    year: live","  - type: text","    text: ${6:Building in public}"]},
-  "Contribution component": {"prefix": "art-contribution", "body": ["- type: contribution-art","  style: ${1:blueprint}","  palette: ${2:midnight}","  year: live"]},
-  "Text component": {"prefix":"art-text","body":["- type: text","  text: ${1:Hello world}"]},
-  "Links component": {"prefix":"art-links","body":["- type: links","  links:","    - label: ${1:GitHub}","      url: ${2:https://github.com/octocat}"]}
+  "ART profile": {
+    "prefix": "art-profile",
+    "description": "ART v0.1 profile",
+    "body": [
+      "format: readme-art",
+      "version: \"0.1\"",
+      "theme: ${1|paper,midnight,terminal|}",
+      "identity:",
+      "  github: ${2:octocat}",
+      "  name: ${3:Developer}",
+      "components:",
+      "  - type: identity",
+      "  - type: contribution-art",
+      "    style: ${4:blueprint}",
+      "    palette: ${5:midnight}",
+      "    year: live",
+      "  - type: text",
+      "    text: ${6:Building in public}"
+    ]
+  },
+  "Contribution component": {
+    "prefix": "art-contribution",
+    "body": [
+      "- type: contribution-art",
+      "  style: ${1:blueprint}",
+      "  palette: ${2:midnight}",
+      "  year: live"
+    ]
+  },
+  "Text component": {
+    "prefix": "art-text",
+    "body": [
+      "- type: text",
+      "  text: ${1:Hello world}"
+    ]
+  },
+  "Links component": {
+    "prefix": "art-links",
+    "body": [
+      "- type: links",
+      "  links:",
+      "    - label: ${1:GitHub}",
+      "      url: ${2:https://github.com/octocat}"
+    ]
+  },
+  "ART GitLab profile": {
+    "prefix": "art-gitlab",
+    "description": "ART v0.2 GitLab profile",
+    "body": [
+      "format: readme-art",
+      "version: \"0.2\"",
+      "theme: ${1|paper,midnight,terminal|}",
+      "identity:",
+      "  gitlab: ${2:your-handle}",
+      "  name: ${3:Developer}",
+      "components:",
+      "  - type: identity",
+      "  - type: contribution-art",
+      "    style: ${4:blueprint}",
+      "    palette: ${5:midnight}",
+      "    year: live",
+      "  - type: text",
+      "    text: ${6:Building in public}"
+    ]
+  }
 }
