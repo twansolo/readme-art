@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "README.art document v0.1, v0.2, v0.3 or v0.4",
+  "title": "README.art document v0.1, v0.2, v0.3, v0.4 or v0.5",
   "type": "object",
   "properties": {
     "format": {
@@ -11,7 +11,8 @@
         "0.1",
         "0.2",
         "0.3",
-        "0.4"
+        "0.4",
+        "0.5"
       ]
     },
     "theme": {
@@ -38,6 +39,63 @@
             "dashboard",
             "stacked"
           ]
+        },
+        "custom": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 7,
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "panel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 7,
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 7,
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 7,
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "border": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 7,
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "font": {
+              "enum": [
+                "mono",
+                "serif",
+                "sans"
+              ]
+            },
+            "radius": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            }
+          },
+          "required": [
+            "background",
+            "panel",
+            "text",
+            "accent",
+            "border",
+            "font",
+            "radius"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

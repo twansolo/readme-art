@@ -1,4 +1,4 @@
-import {ART_STYLES,PALETTES,THEMES,VERSION,REPOSITORY_VERSION,GITLAB_VERSION,LEGACY_VERSION,EXPERIENCE_THEMES,EXPERIENCE_LAYOUTS} from "./types.js";
+import {ART_STYLES,PALETTES,THEMES,VERSION,REPOSITORY_VERSION,GITLAB_VERSION,LEGACY_VERSION,EXPERIENCE_THEMES,EXPERIENCE_LAYOUTS,EXPERIENCE_VERSION,EXPERIENCE_FONTS} from "./types.js";
 type Schema = {type?:string; const?:unknown; enum?:readonly unknown[]; properties?:Record<string,Schema>; required?:string[]; additionalProperties?:boolean; items?:Schema; minItems?:number; maxItems?:number; minLength?:number; maxLength?:number; pattern?:string; minimum?:number; maximum?:number; oneOf?:Schema[]};
 const str=(maxLength:number,pattern?:string):Schema=>({type:"string",minLength:1,maxLength,...(pattern?{pattern}:{})});
 const obj=(properties:Record<string,Schema>, required:string[]):Schema=>({type:"object",properties,required,additionalProperties:false});
@@ -7,9 +7,9 @@ const identityFields={gitlabRepository:str(400,"^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99
 const item=(type:string,props:Record<string,Schema>={},required:string[]=[])=>obj({type:{const:type},...props},["type",...required]);
 export const schema = {
  $schema:"https://json-schema.org/draft/2020-12/schema",
- title:"README.art document v0.1, v0.2, v0.3 or v0.4",
+ title:"README.art document v0.1, v0.2, v0.3, v0.4 or v0.5",
  ...obj({
-  format:{const:"readme-art"},version:{enum:[LEGACY_VERSION,GITLAB_VERSION,REPOSITORY_VERSION,VERSION]},theme:{enum:THEMES},experience:obj({preset:{enum:EXPERIENCE_THEMES},layout:{enum:EXPERIENCE_LAYOUTS}},["preset","layout"]),
+  format:{const:"readme-art"},version:{enum:[LEGACY_VERSION,GITLAB_VERSION,REPOSITORY_VERSION,EXPERIENCE_VERSION,VERSION]},theme:{enum:THEMES},experience:obj({preset:{enum:EXPERIENCE_THEMES},layout:{enum:EXPERIENCE_LAYOUTS},custom:obj({background:str(7,"^#[0-9a-fA-F]{6}$"),panel:str(7,"^#[0-9a-fA-F]{6}$"),text:str(7,"^#[0-9a-fA-F]{6}$"),accent:str(7,"^#[0-9a-fA-F]{6}$"),border:str(7,"^#[0-9a-fA-F]{6}$"),font:{enum:EXPERIENCE_FONTS},radius:{type:"integer",minimum:0,maximum:24}},["background","panel","text","accent","border","font","radius"])},["preset","layout"]),
   identity:{...obj(identityFields,[]),oneOf:[obj({github:identityFields.github,name:identityFields.name,title:identityFields.title},["github"]),obj({gitlab:identityFields.gitlab,name:identityFields.name,title:identityFields.title},["gitlab"]),obj({repository:identityFields.repository,name:identityFields.name,title:identityFields.title},["repository"]),obj({gitlabRepository:identityFields.gitlabRepository,name:identityFields.name,title:identityFields.title},["gitlabRepository"])]},
   components:{type:"array",minItems:1,maxItems:12,items:{oneOf:[
    item("identity"),item("text",{text:plain},["text"]),

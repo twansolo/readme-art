@@ -8,11 +8,11 @@
     },
     {
       "name": "entity.name.tag.art",
-      "match": "(?<![\\w-])(?:format|version|theme|identity|github|gitlab|repository|gitlabRepository|name|title|components|type|style|palette|year|text|links|label|url)(?=\\s*:)"
+      "match": "(?<![\\w-])(?:format|version|theme|experience|preset|layout|custom|background|panel|accent|border|font|radius|identity|github|gitlab|repository|gitlabRepository|name|title|components|type|style|palette|year|text|links|label|url)(?=\\s*:)"
     },
     {
       "name": "entity.name.tag.art",
-      "match": "\"(?:format|version|theme|identity|github|gitlab|repository|gitlabRepository|name|title|components|type|style|palette|year|text|links|label|url)\"(?=\\s*:)"
+      "match": "\"(?:format|version|theme|experience|preset|layout|custom|background|panel|accent|border|font|radius|identity|github|gitlab|repository|gitlabRepository|name|title|components|type|style|palette|year|text|links|label|url)\"(?=\\s*:)"
     },
     {
       "name": "string.quoted.double.art",

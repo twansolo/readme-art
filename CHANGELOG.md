@@ -1,9 +1,15 @@
 # Changelog
 
-## 0.5.0 (development)
+## 0.5.0
 
 - ART 0.4 profile experiences: retro, terminal, deco, cyberpunk and minimal presets; dashboard and stacked layouts.
 - Accessible Markdown plus self-contained SVG, optional live contribution art, backwards-compatible compilation.
+
+### Creator Studio (ART 0.5)
+
+- Strict declarative custom themes with five hex colors, three safe font families and bounded corner radius.
+- Ordered visual component cards in dashboard or stacked layouts; native Markdown retains readable content.
+- Reviewed community templates may use profile experiences; prior formats remain compatible.
 
 ## 0.4.0
 

@@ -22,7 +22,7 @@ function diagnostics(source){
 const root=schema.properties;
 const variants=root.components.items.oneOf;
 const componentProps=Object.assign({},...variants.map(v=>v.properties));
-const allProps={...root,...root.identity.properties,...componentProps,...componentProps.links.items.properties};
+const allProps={...root,...root.identity.properties,...root.experience.properties,...root.experience.properties.custom.properties,...componentProps,...componentProps.links.items.properties};
 const values={};
 for(const [k,v] of Object.entries(allProps)){
  if(v.enum)values[k]=v.enum;
@@ -43,7 +43,8 @@ function completions(source,line,column){
  else if(match[1].length){
   const prior=lines.slice(0,line);
   const top=prior.findLast(l=>/^[\w-]+:/.test(l))||'';
-  if(top.startsWith('identity:'))props=root.identity.properties;
+  if(top.startsWith('experience:'))props=match[1].length>=4?root.experience.properties.custom.properties:root.experience.properties;
+  else if(top.startsWith('identity:'))props=root.identity.properties;
   else if(top.startsWith('components:')){
    const item=prior.findLast(l=>/^\s*-\s*type:/.test(l))||'';
    const type=/type:\s*["']?([\w-]+)/.exec(item)?.[1];

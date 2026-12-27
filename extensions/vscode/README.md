@@ -26,3 +26,7 @@ Use the `art-gitlab` snippet or choose GitLab when creating a document. GitLab i
 ## Repository artwork
 
 Choose GitHub repository or GitLab repository when creating a document, or use `art-repo` / `art-gitlab-repo`. Repository identities and nested GitLab namespaces are validated by ART 0.3. Preview and export remain offline.
+
+## ART 0.5 Creator themes
+
+Use the `art-creator` snippet for a customizable profile experience, or export a source from [Creator Studio](https://readme.commit.press/creator-studio). Edit the five hex colors, font, radius and component order. Existing ART 0.1–0.4 sources remain supported. Preview and compile without any network access.

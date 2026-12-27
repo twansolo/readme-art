@@ -73,3 +73,9 @@ test('repository snippets validate both platforms and nested GitLab namespaces',
  }
  assert.ok(require('../dist/core.cjs').diagnostics('format: readme-art\nversion: "0.2"\ntheme: midnight\nidentity:\n  gitlabRepository: group/project\ncomponents:\n  - type: identity').length)
 });
+test('Creator theme snippet validates, previews and completes nested keys',()=>{
+ const snippet=require('../snippets/art.json')['ART Creator theme'].body.join('\n').replace(/\$\{\d+:([^}]+)\}/g,'$1');
+ assert.deepEqual(diagnostics(snippet),[]);assert.match(compile(snippet).svg,/#8bff9f/);
+ assert.ok(completions('experience:\n  custom:\n    ba',2,6).some(x=>x.label==='background'));
+ assert.ok(completions('    font: mo',0,12).some(x=>x.label==='mono'));
+});

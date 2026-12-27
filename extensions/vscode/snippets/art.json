@@ -97,5 +97,35 @@
       "    palette: ${3:midnight}",
       "    year: live"
     ]
+  },
+  "ART Creator theme": {
+    "prefix": "art-creator",
+    "description": "ART 0.5 custom profile experience",
+    "body": [
+      "format: readme-art",
+      "version: \"0.5\"",
+      "theme: terminal",
+      "experience:",
+      "  preset: terminal",
+      "  layout: dashboard",
+      "  custom:",
+      "    background: \"#081410\"",
+      "    panel: \"#10251c\"",
+      "    text: \"#d5f8dc\"",
+      "    accent: \"#8bff9f\"",
+      "    border: \"#2e7c60\"",
+      "    font: mono",
+      "    radius: 12",
+      "identity:",
+      "  github: ${1:octocat}",
+      "components:",
+      "  - type: identity",
+      "  - type: text",
+      "    text: ${2:Building in public}",
+      "  - type: contribution-art",
+      "    style: matrix",
+      "    palette: terminal",
+      "    year: live"
+    ]
   }
 }

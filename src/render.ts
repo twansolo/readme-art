@@ -10,7 +10,7 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
  const handle=repositoryHandle(identity)??"@"+identityHandle(identity);
  const sections=doc.components.map(c=>{
   switch(c.type){
-   case "identity":return "# "+md(identity.name??handle)+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(repositoryHandle(identity)?(identityProvider(identity)==="gitlab"?"GitLab repository":"GitHub repository"):identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
+   case "identity":return (doc.version==="0.5"&&doc.experience?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+"# "+md(identity.name??handle)+(identity.title?"\n\n"+md(identity.title):"")+"\n\n["+(repositoryHandle(identity)?(identityProvider(identity)==="gitlab"?"GitLab repository":"GitHub repository"):identityProvider(identity)==="gitlab"?"GitLab":"GitHub")+"]("+profileUrl(identity)+")";
    case "text":return md(c.text);
    case "links":return c.links.map(l=>"- ["+md(l.label)+"]("+url(l.url)+")").join("\n");
    case "contribution-art":{
@@ -21,7 +21,7 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
    }
   }
  });
- return (doc.experience?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
+ return (doc.experience&&doc.version!=="0.5"?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
 }
 function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
  if(!calendar)return null;

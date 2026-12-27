@@ -159,6 +159,10 @@ Set `GITLAB_TOKEN` locally to a GitLab read_user token (never commit the token).
 
 The CI/CD component source lives in `templates/art.yml`; publication to the GitLab Catalog requires a GitLab project and release.
 
-## Profile experiences (ART 0.4, CLI 0.5.0 development)
+## Profile experiences (ART 0.4, CLI 0.5.0)
 
-Use the [Experience Studio](https://readme.commit.press/experiences) or build source with `node dist/cli.cjs init --github octocat --experience deco --layout dashboard`. Five native presets support GitHub and GitLab profiles. The compiler generates an accessible Markdown profile and a self-contained theme SVG. No arbitrary CSS or scripts run on either provider. The published CLI 0.4.0 does not yet support ART 0.4.
+Use the [Experience Studio](https://readme.commit.press/experiences) or build source with `node dist/cli.cjs init --github octocat --experience deco --layout dashboard`. Five native presets support GitHub and GitLab profiles. The compiler generates an accessible Markdown profile and a self-contained theme SVG. No arbitrary CSS or scripts run on either provider. CLI 0.5.0 supports ART 0.1 through 0.5.
+
+## Creator Studio
+
+[Design reusable ART 0.5 themes](https://readme.commit.press/creator-studio) with custom colors, fonts, corner radius and ordered components. Export portable ART source; compile in the browser, CLI or VS Code. Community submissions are reviewed and licensed under MIT.

@@ -16,7 +16,8 @@ function validate(entry,compiler){
  const source=JSON.stringify(entry.document);
  if(typeof source!=='string'||new TextEncoder().encode(source).length>8192)throw Error('Document exceeds the 8 KiB community limit.');
  const result=compiler.compile(source),doc=result.document;
- if(doc.version!=='0.1'||doc.identity.github!=='octocat'||Object.keys(doc.identity).length!==1)throw Error('Use only the example identity: github: octocat. Remove personal names and titles.');
+ if(!['0.1','0.4','0.5'].includes(doc.version)||doc.identity.github!=='octocat'||Object.keys(doc.identity).length!==1)throw Error('Use only the example identity: github: octocat. Remove personal names and titles.');
+ if(doc.version!=='0.1'&&!doc.experience)throw Error('Newer community templates must include a profile experience.');
  if(!doc.components.some(c=>c.type==='identity'))throw Error('Include one identity component.');
  if(doc.components.some(c=>c.type==='links'||(c.type==='text'&&!plain(c.text,240))))throw Error('Community templates cannot contain links, URLs, HTML or control characters.');
  return result;
@@ -25,7 +26,7 @@ function catalog(entries,compiler){
  const ids=new Set();
  if(!Array.isArray(entries)||entries.length>500)throw Error('Invalid community catalog size.');
  for(const entry of entries){validate(entry,compiler);if(ids.has(entry.id))throw Error('Duplicate template ID: '+entry.id);ids.add(entry.id);}
- return {registryVersion:'1.0.0',artVersion:'0.1',license:'MIT',templates:entries.slice().sort((a,b)=>a.id.localeCompare(b.id,'en'))};
+ return {registryVersion:'1.0.0',artVersion:entries.some(t=>t.document.version!=='0.1')?'0.5':'0.1',license:'MIT',templates:entries.slice().sort((a,b)=>a.id.localeCompare(b.id,'en'))};
 }
 const api={ID,USER,CATEGORIES,validate,catalog};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.ArtCommunity=api;

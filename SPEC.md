@@ -78,3 +78,23 @@ identity, text, link destinations and source ordering.
 ## ART 0.4 profile experiences
 
 An optional `experience: {preset: terminal, layout: dashboard}` field is valid for ART 0.4 user identities (GitHub or GitLab), with an identity component. Presets are `retro`, `terminal`, `deco`, `cyberpunk` and `minimal`. Layout is `dashboard` or `stacked`. The compiler emits a self-contained themed SVG and ordinary Markdown with accessible text; hosted activity remains a separate image. No scripts, remote imports or CSS are emitted. An offline calendar is optional; absent data is marked rather than invented. Older documents remain valid.
+
+## ART 0.5: Creator themes
+
+ART 0.5 profile experiences preserve the existing preset and layout and optionally include a strict `custom` mapping:
+
+```yaml
+experience:
+  preset: terminal
+  layout: dashboard
+  custom:
+    background: "#081410"
+    panel: "#10251c"
+    text: "#d5f8dc"
+    accent: "#8bff9f"
+    border: "#2e7c60"
+    font: mono
+    radius: 12
+```
+
+All seven custom properties are required when the mapping is present. Colors are exactly #RRGGBB hex values, font is mono, serif or sans, and radius is an integer from 0 to 24. Arbitrary CSS, HTML, remote fonts, images and scripts are not accepted. ART 0.4 does not accept the custom mapping. ART 0.5 visual cards follow the source component order (two columns for dashboard, one for stacked); the resulting SVG is a static image, while the generated Markdown retains all complete text and clickable links. Offline activity uses only supplied calendar data; hosted activity is a separate Markdown image. Older document rendering is unchanged. 

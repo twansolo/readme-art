@@ -8,6 +8,7 @@ const presets={
  minimal:{bg:"#f2f0eb",panel:"#ffffff",ink:"#202827",accent:"#24574b",secondary:"#97aaa1",font:"Arial,sans-serif",label:"DEVELOPER PROFILE"}
 };
 export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
+ if(doc.version==="0.5")return renderCreatorSvg(doc,weeks);
  const experience=doc.experience!,p=presets[experience.preset],handle="@"+identityHandle(doc.identity),name=doc.identity.name??handle;
  const activity=doc.components.some(c=>c.type==="contribution-art");
  const stacked=experience.layout==="stacked",height=stacked?560:410,parts:string[]=[];
@@ -33,4 +34,45 @@ export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
  else{for(let i=0;i<9;i++)line(px+18,py+52+i*8,px+pw-18,py+52+i*8,p.secondary);text(px+18,py+145,activity?"Calendar not supplied":"Activity artwork hidden",14);}
  const footerY=height-28;text(39,footerY,"README.art  /  "+experience.preset.toUpperCase(),12,p.accent);
  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="${height}" viewBox="0 0 960 ${height}" role="img"><title>${xml(name)} — ${experience.preset} ART profile</title>${parts.join("")}</svg>\n`;
+}
+
+// ART 0.5: ordered visual cards. Free-form CSS, HTML, fonts and URLs are never interpreted.
+export function renderCreatorSvg(doc:Document,weeks:number[]|null):string {
+ const experience=doc.experience!,base=presets[experience.preset],c=experience.custom;
+ const p={bg:c?.background??base.bg,panel:c?.panel??base.panel,ink:c?.text??base.ink,accent:c?.accent??base.accent,border:c?.border??base.secondary,font:c?({mono:"monospace",serif:"Georgia,serif",sans:"Arial,sans-serif"}[c.font]):base.font};
+ const radius=c?.radius??(experience.preset==="minimal"?15:0),cols=experience.layout==="stacked"?1:2;
+ const gap=16,width=(884-(cols-1)*gap)/cols,cardH=224,rows=Math.ceil(doc.components.length/cols),height=92+rows*(cardH+gap)+34;
+ const parts:string[]=[];
+ const rect=(x:number,y:number,w:number,h:number,fill:string,stroke="none",rx=0)=>parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" stroke="${stroke}"/>`);
+ const line=(x:number,y:number,x2:number,y2:number)=>parts.push(`<path d="M${x} ${y}L${x2} ${y2}" stroke="${p.border}" fill="none"/>`);
+ const text=(x:number,y:number,value:string,size=16,color=p.ink,weight="400")=>parts.push(`<text x="${x}" y="${y}" fill="${color}" font-family="${p.font}" font-size="${size}" font-weight="${weight}">${xml(value)}</text>`);
+ const wrap=(v:string,limit:number,max:number)=>{const chars=Array.from(v),lines:string[]=[];while(chars.length&&lines.length<max){let n=Math.min(limit,chars.length);const space=chars.slice(0,n).lastIndexOf(" ");if(n<chars.length&&space>limit/2)n=space;const line=chars.splice(0,n).join("").trim();while(chars[0]===" ")chars.shift();lines.push(line);}if(chars.length)lines[lines.length-1]=Array.from(lines[lines.length-1]).slice(0,limit-1).join("")+"…";return lines;};
+ rect(0,0,960,height,p.bg);rect(18,18,924,height-36,"none",p.border,radius);
+ rect(38,34,884,40,p.panel,p.border,radius);text(54,60,base.label,15,p.accent,"700");
+ for(let i=0;i<5;i++)rect(814+i*18,48,9,9,i%2?p.border:p.accent);
+ doc.components.forEach((component,i)=>{
+  const x=38+(i%cols)*(width+gap),y=92+Math.floor(i/cols)*(cardH+gap),limit=Math.floor((width-36)/12);
+  rect(x,y,width,cardH,p.panel,p.border,radius);rect(x+14,y+16,6,16,p.accent,"none",2);
+  text(x+30,y+30,component.type==="identity"?"PROFILE":component.type==="contribution-art"?"PUBLIC ACTIVITY":component.type==="text"?"ABOUT":"LINKS",13,p.accent,"700");
+  line(x+16,y+44,x+width-16,y+44);
+  if(component.type==="identity"){
+   const name=doc.identity.name??"@"+identityHandle(doc.identity);let pos=y+80;
+   for(const l of wrap(name,Math.floor((width-36)/18),2)){text(x+18,pos,l,27,p.ink,"700");pos+=31}
+   text(x+18,pos,wrap("@"+identityHandle(doc.identity),limit,1)[0]??"",14,p.accent);pos+=25;
+   for(const l of wrap(doc.identity.title??"",limit,3)){if(pos<=y+208)text(x+18,pos,l,14);pos+=17;}
+  }else if(component.type==="text"){
+   wrap(component.text,limit,7).forEach((l,j)=>text(x+18,y+72+j*20,l,16));
+  }else if(component.type==="links"){
+   component.links.forEach((l,j)=>text(x+18,y+72+j*25,"↗ "+wrap(l.label,limit-2,1)[0],16));
+  }else if(weeks){
+   const high=Math.max(1,...weeks),bar=(width-36)/53;
+   weeks.forEach((n,j)=>{const h=Math.max(2,Math.sqrt(n/high)*100);rect(x+18+j*bar,y+165-h,Math.max(2,bar-1),h,n?p.accent:p.border);});
+   text(x+18,y+194,weeks.reduce((a,b)=>a+b,0)+" contributions",14);
+  }else{
+   for(let j=0;j<6;j++)line(x+18,y+62+j*16,x+width-18,y+62+j*16);
+   text(x+18,y+194,"Calendar not supplied",14);
+  }
+ });
+ text(39,height-28,"README.art / "+experience.preset.toUpperCase(),12,p.accent);
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="${height}" viewBox="0 0 960 ${height}" role="img"><title>${xml(doc.identity.name??identityHandle(doc.identity))} — ART Creator profile</title>${parts.join("")}</svg>\n`;
 }
