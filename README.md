@@ -1,4 +1,18 @@
-# README.art
+<!-- ART:BEGIN -->
+# README\.art
+
+Open developer identity compiler
+
+[GitHub](https://github.com/twansolo)
+
+[![Contribution artwork for @twansolo](https://readme.commit.press/api/readme?user=twansolo&art=blueprint&palette=midnight)](https://readme.commit.press/share?user=twansolo&art=blueprint&palette=midnight&ref=readme)
+
+Live public contribution artwork for project maintainer @twansolo, generated from the same ART format this repository implements\.
+
+- [Design your README\.art](https://readme.commit.press/)
+- [Explore the template registry](https://readme.commit.press/templates)
+<!-- ART:END -->
+
 **Markdown is for documentation. ART is for expression.**
 
 Open draft specification, TypeScript reference compiler, and CLI for developer
@@ -9,7 +23,11 @@ and SVG, and retain ownership of your source.
 - [ART v0.1 / v0.2 specification](SPEC.md)
 - [JSON Schema](schema.json)
 - [Example profile](examples/README.art)
+- [This repository's ART source](README.art)
+- [Offline reference SVG](art.svg)
 - [Readme studio](https://readme.commit.press/)
+
+The showcase above is compiled from our own root `README.art` using the local CLI. It displays the maintainer's public activity, not repository-only activity. To regenerate it, run `npm ci`, `npm run build`, then `node scripts/refresh-readme.mjs`. The CI check rejects stale generated output, while leaving the hand-written documentation intact.
 
 ## CLI quick start
 

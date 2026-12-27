@@ -17,11 +17,14 @@ jobs:
       - run: npm test
       - run: node extensions/vscode/build.mjs && node --test extensions/vscode/test/*.test.cjs
       - run: git diff --exit-code schema.json action/index.cjs
+      - name: Verify the repository's own ART showcase
+        run: node scripts/refresh-readme.mjs --check
       - name: Smoke-test local ART action
         uses: ./
         id: art
         with:
-          source: examples/README.art
+          source: README.art
+          hosted: 'true'
           output: action-smoke
       - name: Check action outputs
         env:
