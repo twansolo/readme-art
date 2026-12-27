@@ -1,0 +1,479 @@
+{
+  "registryVersion": "1.0.0",
+  "artVersion": "0.1",
+  "license": "MIT",
+  "templates": [
+    {
+      "id": "blueprint",
+      "title": "The Blueprint",
+      "category": "Architecture",
+      "description": "Drafted construction lines for a methodical engineering identity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "blueprint",
+            "palette": "paper",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "summit",
+      "title": "The Summit",
+      "category": "Landscape",
+      "description": "A mountain-like silhouette of contribution activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "summit",
+            "palette": "alpine",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "architect",
+      "title": "The Architect",
+      "category": "Architecture",
+      "description": "Structured geometric forms for builders and systems thinkers.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "architect",
+            "palette": "graphite",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "record",
+      "title": "The Record",
+      "category": "Music",
+      "description": "A rhythmic record-inspired representation of coding activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "record",
+            "palette": "oxide",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "current",
+      "title": "The Current",
+      "category": "Nature",
+      "description": "Flowing lines of activity across the year.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "current",
+            "palette": "atlantic",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rhythm",
+      "title": "The Rhythm",
+      "category": "Music",
+      "description": "An expressive beat of contributions across time.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "rhythm",
+            "palette": "midnight",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "circuit",
+      "title": "The Circuit",
+      "category": "Technology",
+      "description": "Circuit-inspired lines for technical work.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "terminal",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "circuit",
+            "palette": "terminal",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "constellation",
+      "title": "The Constellation",
+      "category": "Technology",
+      "description": "A star-field treatment of contribution history.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "constellation",
+            "palette": "midnight",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "orbit",
+      "title": "The Orbit",
+      "category": "Technology",
+      "description": "Orbital geometry for a space-inspired developer identity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "orbit",
+            "palette": "midnight",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "loom",
+      "title": "The Loom",
+      "category": "Pattern",
+      "description": "An interwoven contribution pattern.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "loom",
+            "palette": "paper",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "signal",
+      "title": "The Signal",
+      "category": "Technology",
+      "description": "A signal-inspired activity landscape.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "terminal",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "signal",
+            "palette": "terminal",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "terrain",
+      "title": "The Terrain",
+      "category": "Landscape",
+      "description": "A topographic interpretation of developer activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "terrain",
+            "palette": "alpine",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "horizon",
+      "title": "The Horizon",
+      "category": "Landscape",
+      "description": "A calm, layered view of work over time.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "horizon",
+            "palette": "atlantic",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "matrix",
+      "title": "The Matrix",
+      "category": "Pattern",
+      "description": "A grid of stylized contribution activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "terminal",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "matrix",
+            "palette": "terminal",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prism",
+      "title": "The Prism",
+      "category": "Pattern",
+      "description": "A geometric, colorful software identity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "midnight",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "prism",
+            "palette": "orchid",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "minimal",
+      "title": "Minimal Identity",
+      "category": "Minimal",
+      "description": "An understated text-first developer identity without a contribution chart.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "paper",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "text",
+            "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    }
+  ],
+  "starters": [
+    {
+      "id": "profile",
+      "title": "Profile starter",
+      "description": "Live contribution artwork, source document and automated GitHub compilation.",
+      "repository": "https://github.com/twansolo/readme-art-starter"
+    },
+    {
+      "id": "minimal",
+      "title": "Minimal starter",
+      "description": "A text-first identity document and automated GitHub compilation.",
+      "repository": "https://github.com/twansolo/readme-art-minimal-starter"
+    }
+  ]
+}

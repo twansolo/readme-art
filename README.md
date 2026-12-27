@@ -81,6 +81,10 @@ verified full commit SHAs.
 The action release version is independent of the ART format (0.1) and CLI
 (0.2.0). See the [action documentation](https://readme.commit.press/docs#actions).
 
+## Template registry
+
+Explore 16 curated templates at [readme.commit.press/templates](https://readme.commit.press/templates), or use the [versioned registry](registry/v1/index.json) directly. Every template is a complete ART v0.1 document. Install a personalized source locally, open it in the playground, or create a repository from the [profile starter](https://github.com/twansolo/readme-art-starter) or [minimal starter](https://github.com/twansolo/readme-art-minimal-starter). See the [registry contribution guide](registry/README.md).
+
 ## Build from source
 
 ```sh
