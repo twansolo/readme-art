@@ -1,0 +1,38 @@
+{
+  "registryVersion": "1.0.0",
+  "artVersion": "0.1",
+  "license": "MIT",
+  "templates": [
+    {
+      "id": "community-night-shift",
+      "title": "Night Shift",
+      "category": "Pattern",
+      "description": "A quiet terminal-green Matrix design for late-night builders.",
+      "author": "twansolo",
+      "license": "MIT",
+      "document": {
+        "format": "readme-art",
+        "version": "0.1",
+        "theme": "terminal",
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "matrix",
+            "palette": "terminal",
+            "year": "live"
+          },
+          {
+            "type": "text",
+            "text": "Building quietly. Shipping consistently."
+          }
+        ]
+      }
+    }
+  ]
+}
