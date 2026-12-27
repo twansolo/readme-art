@@ -1,9 +1,9 @@
 # Changelog
 
-## 0.4.0 (development)
+## 0.4.0
 
-- ART 0.3 supports public GitHub repository identities, repository-specific hosted artwork and offline commit calendars.
-- CLI initialization with `--repo owner/name`; existing ART 0.1 and 0.2 files remain valid.
+- ART 0.3 supports public GitHub and GitLab.com repository identities, repository-specific hosted artwork and offline commit calendars.
+- CLI initialization with `--repo owner/name` or `--gitlab-repo group/project`; existing ART 0.1 and 0.2 files remain valid.
 - Dogfood repository artwork in the compiler README.
 
 ## 0.3.0

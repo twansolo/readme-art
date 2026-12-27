@@ -1,10 +1,10 @@
 # README.art for VS Code
 
-Edit developer identity documents with the ART v0.1 and v0.2 reference compiler, right inside VS Code. Open a `README.art` file to get syntax highlighting, compiler diagnostics in Problems, property/value suggestions and YAML snippets. Both YAML and JSON documents are validated; completions are optimized for block YAML and simple JSON editing.
+Edit developer identity documents with the ART v0.1, v0.2 and v0.3 reference compiler, right inside VS Code. Open a `README.art` file to get syntax highlighting, compiler diagnostics in Problems, property/value suggestions and YAML snippets. Both YAML and JSON documents are validated; completions are optimized for block YAML and simple JSON editing.
 
 ## Commands
 
-- **ART: New README.art** asks for GitHub or GitLab and opens an editable example. Save it as README.art.
+- **ART: New README.art** asks for a GitHub or GitLab profile or repository and opens an editable example. Save it as README.art.
 - **ART: Validate** checks the active document.
 - **ART: Open Live Preview** opens the generated offline artwork and Markdown beside the source; edits refresh the preview.
 - **ART: Compile Markdown and SVG** exports README.md and art.svg to a directory you choose. Existing differing files are never overwritten. Identical files are left alone. Export requires a trusted workspace.
@@ -22,3 +22,7 @@ MIT licensed.
 ## GitLab
 
 Use the `art-gitlab` snippet or choose GitLab when creating a document. GitLab identity keys, diagnostics, Markdown links and offline artwork are supported. See [GitLab studio](https://readme.commit.press/gitlab).
+
+## Repository artwork
+
+Choose GitHub repository or GitLab repository when creating a document, or use `art-repo` / `art-gitlab-repo`. Repository identities and nested GitLab namespaces are validated by ART 0.3. Preview and export remain offline.

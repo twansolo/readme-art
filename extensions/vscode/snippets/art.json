@@ -63,5 +63,39 @@
       "  - type: text",
       "    text: ${6:Building in public}"
     ]
+  },
+  "ART GitHub repository": {
+    "prefix": "art-repo",
+    "description": "ART v0.3 GitHub repository",
+    "body": [
+      "format: readme-art",
+      "version: \"0.3\"",
+      "theme: midnight",
+      "identity:",
+      "  repository: ${1:owner/project}",
+      "components:",
+      "  - type: identity",
+      "  - type: contribution-art",
+      "    style: ${2:blueprint}",
+      "    palette: ${3:midnight}",
+      "    year: live"
+    ]
+  },
+  "ART GitLab repository": {
+    "prefix": "art-gitlab-repo",
+    "description": "ART v0.3 GitLab repository",
+    "body": [
+      "format: readme-art",
+      "version: \"0.3\"",
+      "theme: midnight",
+      "identity:",
+      "  gitlabRepository: ${1:group/subgroup/project}",
+      "components:",
+      "  - type: identity",
+      "  - type: contribution-art",
+      "    style: ${2:blueprint}",
+      "    palette: ${3:midnight}",
+      "    year: live"
+    ]
   }
 }

@@ -3,14 +3,14 @@ type Schema = {type?:string; const?:unknown; enum?:readonly unknown[]; propertie
 const str=(maxLength:number,pattern?:string):Schema=>({type:"string",minLength:1,maxLength,...(pattern?{pattern}:{})});
 const obj=(properties:Record<string,Schema>, required:string[]):Schema=>({type:"object",properties,required,additionalProperties:false});
 const plain=str(240,"^[^\\u0000-\\u001f\\u007f]+$");
-const identityFields={repository:str(140,"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/[a-zA-Z0-9_.-]{1,100}$"),github:str(39,"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$"),gitlab:str(255,"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,253}[a-zA-Z0-9_-]$"),name:str(80,"^[^\\u0000-\\u001f\\u007f]+$"),title:str(120,"^[^\\u0000-\\u001f\\u007f]+$")};
+const identityFields={gitlabRepository:str(400,"^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}(?:/[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99})+$"),repository:str(140,"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?/[a-zA-Z0-9_.-]{1,100}$"),github:str(39,"^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$"),gitlab:str(255,"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,253}[a-zA-Z0-9_-]$"),name:str(80,"^[^\\u0000-\\u001f\\u007f]+$"),title:str(120,"^[^\\u0000-\\u001f\\u007f]+$")};
 const item=(type:string,props:Record<string,Schema>={},required:string[]=[])=>obj({type:{const:type},...props},["type",...required]);
 export const schema = {
  $schema:"https://json-schema.org/draft/2020-12/schema",
  title:"README.art document v0.1, v0.2 or v0.3",
  ...obj({
   format:{const:"readme-art"},version:{enum:[LEGACY_VERSION,GITLAB_VERSION,VERSION]},theme:{enum:THEMES},
-  identity:{...obj(identityFields,[]),oneOf:[obj({github:identityFields.github,name:identityFields.name,title:identityFields.title},["github"]),obj({gitlab:identityFields.gitlab,name:identityFields.name,title:identityFields.title},["gitlab"]),obj({repository:identityFields.repository,name:identityFields.name,title:identityFields.title},["repository"])]},
+  identity:{...obj(identityFields,[]),oneOf:[obj({github:identityFields.github,name:identityFields.name,title:identityFields.title},["github"]),obj({gitlab:identityFields.gitlab,name:identityFields.name,title:identityFields.title},["gitlab"]),obj({repository:identityFields.repository,name:identityFields.name,title:identityFields.title},["repository"]),obj({gitlabRepository:identityFields.gitlabRepository,name:identityFields.name,title:identityFields.title},["gitlabRepository"])]},
   components:{type:"array",minItems:1,maxItems:12,items:{oneOf:[
    item("identity"),item("text",{text:plain},["text"]),
    item("links",{links:{type:"array",minItems:1,maxItems:6,items:obj({label:str(60,"^[^\\u0000-\\u001f\\u007f]+$"),url:str(512,"^https://[^\\s]+$")},["label","url"])}},["links"]),

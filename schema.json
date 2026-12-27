@@ -23,6 +23,12 @@
     "identity": {
       "type": "object",
       "properties": {
+        "gitlabRepository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}(?:/[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99})+$"
+        },
         "repository": {
           "type": "string",
           "minLength": 1,
@@ -135,6 +141,33 @@
           },
           "required": [
             "repository"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "gitlabRepository": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400,
+              "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}(?:/[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99})+$"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[^\\u0000-\\u001f\\u007f]+$"
+            }
+          },
+          "required": [
+            "gitlabRepository"
           ],
           "additionalProperties": false
         }

@@ -7,9 +7,10 @@ export const PALETTES = ["paper","midnight","alpine","atlantic","graphite","orch
 export type Theme = typeof THEMES[number];
 export type Style = typeof ART_STYLES[number];
 export type Palette = typeof PALETTES[number];
-export type Identity = ({github:string;gitlab?:never;repository?:never}|{gitlab:string;github?:never;repository?:never}|{repository:string;github?:never;gitlab?:never}) & {name?:string;title?:string};
-export const identityHandle=(identity:Identity)=>identity.repository??identity.gitlab??identity.github!;
-export const identityProvider=(identity:Identity)=>identity.gitlab!==undefined?"gitlab":"github";
+export type Identity = ({github:string;gitlab?:never;repository?:never;gitlabRepository?:never}|{gitlab:string;github?:never;repository?:never;gitlabRepository?:never}|{repository:string;github?:never;gitlab?:never;gitlabRepository?:never}|{gitlabRepository:string;github?:never;gitlab?:never;repository?:never}) & {name?:string;title?:string};
+export const repositoryHandle=(identity:Identity)=>identity.repository??identity.gitlabRepository;
+export const identityHandle=(identity:Identity)=>repositoryHandle(identity)??identity.gitlab??identity.github!;
+export const identityProvider=(identity:Identity)=>identity.gitlab!==undefined||identity.gitlabRepository!==undefined?"gitlab":"github";
 export const profileUrl=(identity:Identity)=>"https://"+(identityProvider(identity)==="gitlab"?"gitlab.com":"github.com")+"/"+identityHandle(identity);
 export type Link = {label:string; url:string};
 export type Contribution = {type:"contribution-art"; style:Style; palette:Palette; year:"live"|number};

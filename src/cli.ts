@@ -11,7 +11,7 @@ const help = `readme-art ${ART_CLI_VERSION} | ART format ${VERSION}
 
 Usage: readme-art <command> [options]
 
-  init [--github <handle> | --gitlab <handle> | --repo <owner/name>] [--theme <theme>] [--style <style>]
+  init [--github <handle> | --gitlab <handle> | --repo <owner/name> | --gitlab-repo <group/project>] [--theme <theme>] [--style <style>]
        [--palette <palette>] [--year <live|year>] [--name <name>]
        [--title <title>] [--out <file>] [--force]
   gitlab-calendar [--instance <https-origin>] [--year <year>] [--out <file>] [--force]
@@ -35,7 +35,7 @@ Docs: https://readme.commit.press/docs
 type Flag = {type:'string'|'boolean';short?:string};
 const str:Flag={type:'string'}, bool:Flag={type:'boolean'};
 const options = {
- init:{github:str,gitlab:str,repo:str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
+ init:{github:str,gitlab:str,repo:str,"gitlab-repo":str,theme:str,style:str,palette:str,year:str,name:str,title:str,out:str,force:bool,help:bool},
  'gitlab-calendar':{instance:str,year:str,out:str,force:bool,help:bool},
  validate:{help:bool},
  build:{out:str,calendar:str,hosted:bool,force:bool,help:bool},
@@ -94,11 +94,11 @@ async function run(argv:string[]){
  if(cmd==='init'){
   const target=resolve(value('out','README.art')!);
   const theme=select(value('theme','paper')!,THEMES,'theme') as Theme;
-  if(['github','gitlab','repo'].filter(k=>value(k)!==undefined).length>1)fail('choose only one of --github, --gitlab or --repo');
-  const identity:Document['identity']=value('repo')!==undefined?{repository:value('repo')!}:value('gitlab')!==undefined?{gitlab:value('gitlab')!}:{github:value('github','octocat')!};
+  if(['github','gitlab','repo','gitlab-repo'].filter(k=>value(k)!==undefined).length>1)fail('choose only one of --github, --gitlab, --repo or --gitlab-repo');
+  const identity:Document['identity']=value('gitlab-repo')!==undefined?{gitlabRepository:value('gitlab-repo')!}:value('repo')!==undefined?{repository:value('repo')!}:value('gitlab')!==undefined?{gitlab:value('gitlab')!}:{github:value('github','octocat')!};
   if(value('name')!==undefined)identity.name=value('name');
   if(value('title')!==undefined)identity.title=value('title');
-  const doc:Document={format:'readme-art',version:identity.repository!==undefined?VERSION:identity.gitlab!==undefined?GITLAB_VERSION:LEGACY_VERSION,theme,identity,components:[
+  const doc:Document={format:'readme-art',version:identity.repository!==undefined||identity.gitlabRepository!==undefined?VERSION:identity.gitlab!==undefined?GITLAB_VERSION:LEGACY_VERSION,theme,identity,components:[
    {type:'identity'},{type:'contribution-art',style:select(value('style','summit')!,ART_STYLES,'style') as Style,palette:select(value('palette',theme)!,PALETTES,'palette') as Palette,year:parseYear(value('year','live')!)}
   ]};
   const source=serialize(doc);

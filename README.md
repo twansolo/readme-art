@@ -32,13 +32,13 @@ The showcase above is compiled from our own root `README.art` using the local CL
 ## CLI quick start
 
 Node 22 or newer. The CLI is distributed as the `readme-art` npm package
-(0.3.0 CLI release; ART document formats 0.1 and 0.2).
+(0.4.0 CLI release; ART document formats 0.1, 0.2 and 0.3).
 
 ```sh
-npx readme-art@0.3.0 init --github octocat --theme midnight --style blueprint
-npx readme-art@0.3.0 validate
-npx readme-art@0.3.0 build
-npx readme-art@0.3.0 preview
+npx readme-art@0.4.0 init --github octocat --theme midnight --style blueprint
+npx readme-art@0.4.0 validate
+npx readme-art@0.4.0 build
+npx readme-art@0.4.0 preview
 ```
 
 Open the URL printed by preview (defaults to http://127.0.0.1:4173);
@@ -49,7 +49,7 @@ No input or existing output is overwritten unless you request --force.
 
 For the existing hosted CommitPress styles use:
 ```sh
-npx readme-art@0.3.0 build --hosted --out hosted-dist
+npx readme-art@0.4.0 build --hosted --out hosted-dist
 ```
 This produces Markdown with a public, live (or fixed year) banner URL and
 the share link. The SVG is still the offline reference output. No network
@@ -131,7 +131,7 @@ MIT licensed. Contributions and spec feedback welcome.
 
 ## Repository artwork (ART 0.3)
 
-From the current source checkout (CLI 0.4.0 development):
+Use CLI 0.4.0 for public GitHub and GitLab.com repository artwork:
 
 ```sh
 npm ci
@@ -140,12 +140,14 @@ node dist/cli.cjs init --repo twansolo/readme-art --theme midnight --style bluep
 node dist/cli.cjs build project.art --hosted
 ```
 
-The hosted renderer uses public GitHub default-branch commit history, not user contributions.
+For GitLab.com including nested groups, initialize with `node dist/cli.cjs init --gitlab-repo group/subgroup/project --out project.art`.
+
+The hosted renderer uses public GitHub or GitLab.com default-branch commit history, not user contributions.
 It follows reachable history, including merges, grouped by UTC committer date; history can change.
 The API rejects unavailable or oversized histories rather than showing partial counts.
 Use the [Repository Studio](https://readme.commit.press/repository) or pass a matching
 commit calendar with `--calendar` for offline builds. No token or private repository access is required.
-GitLab repository artwork is not yet supported; existing GitLab profiles are unchanged.
+Private and self-managed projects are not supported by the hosted renderer; existing GitLab profiles are unchanged.
 
 ## GitLab support (ART 0.2)
 

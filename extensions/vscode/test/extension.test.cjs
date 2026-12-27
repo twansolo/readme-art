@@ -63,3 +63,13 @@ test('GitLab identity supports completion, snippet, diagnostics and preview',()=
  assert.ok(require('../snippets/art.json')['ART GitLab profile'].body.includes('version: "0.2"'));
  assert.ok(previewHtml(gl).includes('gitlab.com/dev.name'));
 });
+
+test('repository snippets validate both platforms and nested GitLab namespaces',()=>{
+ const fs=require('node:fs'),path=require('node:path')
+ const snippets=JSON.parse(fs.readFileSync(path.join(__dirname,'../snippets/art.json'),'utf8'))
+ for(const name of ['ART GitHub repository','ART GitLab repository']){
+  const body=snippets[name].body.join('\n').replace(/\$\{\d+:([^}]+)\}/g,'$1')
+  assert.deepEqual(require('../dist/core.cjs').diagnostics(body),[])
+ }
+ assert.ok(require('../dist/core.cjs').diagnostics('format: readme-art\nversion: "0.2"\ntheme: midnight\nidentity:\n  gitlabRepository: group/project\ncomponents:\n  - type: identity').length)
+});

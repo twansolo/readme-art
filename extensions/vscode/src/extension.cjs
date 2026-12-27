@@ -33,12 +33,12 @@ function activate(context){
     const item=new vscode.CompletionItem(c.label,c.value?vscode.CompletionItemKind.Value:vscode.CompletionItemKind.Property);
     item.insertText=c.insert;const next=doc.lineAt(pos.line).text[pos.character];
     const end=next==='"'||next==="'"?pos.character+1:pos.character;
-    item.range=new vscode.Range(pos.line,c.replaceFrom,pos.line,end);item.detail='ART v0.1 / v0.2';return item;
+    item.range=new vscode.Range(pos.line,c.replaceFrom,pos.line,end);item.detail='ART v0.1 / v0.2 / v0.3';return item;
    });
   }
  },':',' ','"','-'),{dispose(){for(const timer of timers.values())clearTimeout(timer);for(const panel of panels.values())panel.dispose();}});
  vscode.workspace.textDocuments.forEach(refresh);
- register('new',async()=>{const provider=await vscode.window.showQuickPick(['GitHub','GitLab'],{placeHolder:'Choose your profile platform'});if(!provider)return;const source=provider==='GitLab'?example.replace('0.1','0.2').replace('github: octocat','gitlab: your-handle'):example;const doc=await vscode.workspace.openTextDocument({language:'art',content:source});await vscode.window.showTextDocument(doc);});
+ register('new',async()=>{const provider=await vscode.window.showQuickPick(['GitHub','GitLab','GitHub repository','GitLab repository'],{placeHolder:'Choose your identity type'});if(!provider)return;const source=provider.endsWith('repository')?example.replace('0.1','0.3').replace('github: octocat',provider==='GitLab repository'?'gitlabRepository: group/project':'repository: owner/project'):provider==='GitLab'?example.replace('0.1','0.2').replace('github: octocat','gitlab: your-handle'):example;const doc=await vscode.workspace.openTextDocument({language:'art',content:source});await vscode.window.showTextDocument(doc);});
  register('validate',()=>{const doc=active();if(!doc)return;refresh(doc);if(collection.get(doc.uri)?.length)vscode.window.showWarningMessage('ART validation failed. See Problems.');else vscode.window.showInformationMessage('Valid ART document.');});
  register('preview',()=>{
   const doc=active();if(!doc)return;

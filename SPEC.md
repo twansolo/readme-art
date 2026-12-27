@@ -21,13 +21,13 @@ Root:
 | format | yes | Literal string `readme-art` (distinguishes legacy .art formats) |
 | version | yes | Quoted string `"0.1"`, `"0.2"` or `"0.3"` |
 | theme | yes | `paper`, `midnight`, or `terminal` |
-| identity | yes | Exactly one GitHub or GitLab handle or GitHub repository identifier, plus optional display name and title |
+| identity | yes | Exactly one GitHub or GitLab handle or GitHub/GitLab repository identifier, plus optional display name and title |
 | components | yes | Ordered list of 1–12 components |
 
 Identity: `github` is 1–39 ASCII letters, digits or hyphens, beginning and
 ending with a letter or digit; syntax validation does not establish account existence.
 ART 0.2 also accepts `gitlab` (GitLab.com username, 2–255 ASCII letters, digits, dots, underscores and hyphens, starting with a letter or digit and not ending in a dot). Use exactly one of `github` or `gitlab`. ART 0.1 remains GitHub-only. Reserved GitLab names and account existence are checked by GitLab, not the compiler.
-ART 0.3 also accepts `identity.repository: owner/name` instead of a user handle. Owner follows the GitHub username syntax; name is 1–100 ASCII letters, digits, dots, underscores or hyphens, excluding `.` and `..`. GitHub repository identity targets the repository URL, not the owner profile. Hosted data is default-branch reachable commits counted by UTC committer date, not account contributions. A supplied offline calendar must represent that same metric.
+ART 0.3 also accepts `identity.repository: owner/name` instead of a user handle. Owner follows the GitHub username syntax; name is 1–100 ASCII letters, digits, dots, underscores or hyphens, excluding `.` and `..`. GitHub repository identity targets the repository URL, not the owner profile. GitLab.com project identity uses the mutually exclusive `identity.gitlabRepository: group/subgroup/project` field with ART 0.3. Paths must include at least two segments, up to 400 ASCII characters in total; each segment begins with a letter, digit, or underscore and contains at most 100 letters, digits, underscores, dots or hyphens. It targets GitLab.com, not an arbitrary host. Hosted data is default-branch reachable commits counted by UTC committer date, not account contributions. A supplied offline calendar must represent that same metric.
 Optional `name` (80 characters) and `title` (120 characters) are plain text.
 
 Components:

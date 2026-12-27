@@ -22,3 +22,18 @@ test('CLI init supports repository mode without network access',()=>{
   assert.notEqual(spawnSync(process.execPath,[cli,'init','--repo','twansolo/readme-art','--github','twansolo'],{cwd:dir}).status,0);
  }finally{rmSync(dir,{recursive:true,force:true})}
 });
+test('GitLab repository supports nested namespaces, fixed years, exclusive identity and CLI',()=>{
+ const d={...doc,identity:{gitlabRepository:'group/subgroup/project'}};
+ const r=compile(serialize(d),{contributionAsset:hostedAsset,calendar:{year:2025,days:[['2025-01-01',2]]}});
+ assert.match(r.markdown,/repo=group%2Fsubgroup%2Fproject&art=blueprint&palette=midnight&provider=gitlab&year=2025/);
+ assert.match(r.markdown,/https:\/\/gitlab.com\/group\/subgroup\/project/);
+ assert.match(r.markdown,/GitLab repository/);assert.match(r.svg,/2 commits/);
+ for(const path of ['group/../project','https://gitlab.com/a/b','group//project','group/%2e%2e/project'])assert.throws(()=>serialize({...d,identity:{gitlabRepository:path}}));
+ assert.throws(()=>serialize({...d,version:'0.2'}));
+ assert.throws(()=>serialize({...d,identity:{gitlabRepository:'a/b',repository:'a/b'}}));
+ const dir=mkdtempSync(join(tmpdir(),'art-gitlab-repo-'));try{
+  const cli=new URL('../dist/cli.cjs',import.meta.url).pathname;
+  assert.equal(spawnSync(process.execPath,[cli,'init','--gitlab-repo','group/subgroup/project'],{cwd:dir}).status,0);
+  assert.equal(parse(readFileSync(join(dir,'README.art'),'utf8')).identity.gitlabRepository,'group/subgroup/project');
+ }finally{rmSync(dir,{recursive:true,force:true})}
+});
