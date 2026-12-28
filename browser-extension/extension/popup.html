@@ -9,6 +9,7 @@
     <div class="provider-heading"><h2>GitHub</h2><label class="toggle"><input type="checkbox" id="github-enabled" disabled> Enable</label></div>
     <label class="toggle follow"><input type="checkbox" id="github-follow" disabled> Use profile owner’s published theme</label>
     <label class="toggle follow"><input type="checkbox" id="github-native" disabled> Style native profile and contributions</label>
+    <label class="toggle follow"><input type="checkbox" id="github-repositories" disabled> Follow published repository themes</label>
     <label for="github-theme">Fallback / personal theme</label><select id="github-theme" disabled></select>
     <div class="preview" id="github-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
   </section>
@@ -16,12 +17,13 @@
     <div class="provider-heading"><h2>GitLab</h2><label class="toggle"><input type="checkbox" id="gitlab-enabled" disabled> Enable</label></div>
     <label class="toggle follow"><input type="checkbox" id="gitlab-follow" disabled> Use profile owner’s published theme</label>
     <label class="toggle follow"><input type="checkbox" id="gitlab-native" disabled> Style native profile and contributions</label>
+    <label class="toggle follow"><input type="checkbox" id="gitlab-repositories" disabled> Follow published repository themes</label>
     <label for="gitlab-theme">Personal theme</label><select id="gitlab-theme" disabled></select>
     <div class="preview" id="gitlab-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
   </section>
   <p id="status" role="status" aria-live="polite">Loading preferences…</p>
 </main>
-<footer>Only confirmed profile overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a></footer>
+<footer>Only confirmed profile and repository overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a></footer>
 <script src="shared.js"></script><script src="popup.js"></script>
 </body>
 </html>

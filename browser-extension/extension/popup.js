@@ -16,6 +16,7 @@
   function render() {
     for (const provider of art.providers) {
       const pref = prefs[provider];
+      document.getElementById(provider + "-repositories").checked = pref.repositoryThemes;
       document.getElementById(provider + "-follow").checked = pref.followProfile;
       document.getElementById(provider + "-native").checked = pref.nativeTheme;
       document.getElementById(provider + "-enabled").checked = pref.enabled;
@@ -43,6 +44,9 @@
       const enabled = document.getElementById(provider + "-enabled");
       const theme = document.getElementById(provider + "-theme");
       const native = document.getElementById(provider + "-native");
+      const repositories = document.getElementById(provider + "-repositories");
+      repositories.addEventListener("change", () => save(provider, "repositoryThemes", repositories.checked));
+      repositories.disabled = false;
       native.addEventListener("change", () => save(provider, "nativeTheme", native.checked));
       native.disabled = false;
       enabled.addEventListener("change", () => save(provider, "enabled", enabled.checked));
@@ -54,6 +58,6 @@
       follow.addEventListener("change", () => save(provider, "followProfile", follow.checked));
       follow.disabled = false;
     }
-    status.textContent = "Changes apply to open profile pages.";
+    status.textContent = "Changes apply to open profile and repository pages.";
   }).catch(() => { status.textContent = "Preferences unavailable. Reopen to retry."; });
 })();
