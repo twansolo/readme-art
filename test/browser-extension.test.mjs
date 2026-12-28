@@ -27,13 +27,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint" }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: false, theme: "blueprint", followProfile: true }, gitlab: { enabled: false, theme: "blueprint" }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco" }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: true, theme: "deco", followProfile: true }, gitlab: { enabled: false, theme: "blueprint" }
   });
 });
 
@@ -61,7 +61,7 @@ class Element {
   append(...elements) { for (const element of elements) { element.parent = this; this.children.push(element); } }
   remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); this.parent = null; }
 }
-async function harness(url, saved, marked = true) {
+async function harness(url, saved, marked = true, hrefs = []) {
   const root = new Element(); root.root = true;
   const surface = new Element(); root.append(surface);
   let marker = marked ? surface : null;
@@ -70,7 +70,7 @@ async function harness(url, saved, marked = true) {
   const location = { href: url };
   const sandbox = vm.createContext({
     URL, location,
-    document: { documentElement: root, querySelector: () => marker, createElement: () => new Element() },
+    document: { documentElement: root, querySelector: () => marker, querySelectorAll: () => hrefs.map(href => ({ getAttribute: () => href })), createElement: () => new Element() },
     chrome: { storage: { local: { get: async () => ({ [art.storageKey]: saved }) },
       onChanged: { addListener: callback => { storageListener = callback; } } } },
     MutationObserver: class { constructor(callback) { mutationListener = callback; } observe() {} },
@@ -84,7 +84,7 @@ async function harness(url, saved, marked = true) {
   flush();
   return { root, surface, flush, change(prefs) { storageListener({ [art.storageKey]: { newValue: prefs } }, "local"); flush(); },
     navigate(url) { location.href = url; interval(); flush(); },
-    mutate(newMarker = marker) { marker = newMarker; mutationListener(); flush(); } };
+    mutate(newMarker = marker) { marker = newMarker; mutationListener(); flush(); }, publish(links) { hrefs = links; mutationListener(); flush(); } };
 }
 test("disabled by default, theme applies only after opt-in and clears on navigation", async () => {
   const h = await harness("https://github.com/twansolo", null);
@@ -117,4 +117,42 @@ test("GitLab independent setting, requires actual profile marker and restores af
   assert.equal(newSurface.children.length, 1);
   h.mutate(null);
   assert.equal(newSurface.children.length, 0);
+});
+
+const terminalMarker = "https://github.com/twansolo/twansolo/blob/main/README.art#art-everywhere=terminal";
+test("published themes must be owner-bound and allowlisted", () => {
+  const page = art.route("https://github.com/twansolo");
+  assert.equal(art.publishedTheme(page, [terminalMarker]), "terminal");
+  assert.equal(art.publishedTheme(page, ["/twansolo/twansolo/blob/main/README.art#art-everywhere=terminal"]), "terminal");
+  for (const link of [
+    terminalMarker.replace("/twansolo/twansolo/", "/other/other/"),
+    terminalMarker.replace("/twansolo/twansolo/", "/twansolo/other/"),
+    terminalMarker.replace("github.com", "github.com.evil.test"),
+    terminalMarker.replace("github.com", "user@github.com"),
+    terminalMarker.replace("terminal", "__proto__"),
+    terminalMarker.replace("terminal", "unknown"),
+    terminalMarker.replace("README.art", "README.md"),
+    terminalMarker.replace("README.art", "README.art?x=y")
+  ]) assert.equal(art.publishedTheme(page, [link]), null, link);
+  assert.equal(art.publishedTheme(page, [terminalMarker, terminalMarker.replace("terminal", "deco")]), null);
+  assert.equal(art.publishedTheme(page, [terminalMarker, terminalMarker]), "terminal");
+  assert.equal(art.publishedTheme(art.route("https://gitlab.com/twansolo"), [terminalMarker]), null);
+});
+test("published Terminal applies for opted-in visitor and restores their personal theme", async () => {
+  const h = await harness("https://github.com/twansolo", null, true, [terminalMarker]);
+  assert.equal(h.surface.children.length, 0);
+  h.change({ github: { enabled: true, theme: "blueprint", followProfile: true } });
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  assert.equal(h.surface.children[0].children[0].textContent, "README.art / PROFILE THEME");
+  h.change({ github: { enabled: true, theme: "blueprint", followProfile: false } });
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
+  assert.equal(h.surface.children[0].children[0].textContent, "README.art / LOCAL PREVIEW");
+  h.change({ github: { enabled: true, theme: "blueprint", followProfile: true } });
+  h.publish([]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
+  h.publish([terminalMarker]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  h.navigate("https://github.com/other");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
+  assert.equal(h.surface.children.length, 1);
 });
