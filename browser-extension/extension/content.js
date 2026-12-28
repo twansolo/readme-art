@@ -3,6 +3,7 @@
   const art = globalThis.ReadmeArtEverywhere;
   const root = document.documentElement;
   const attr = "data-readme-art-everywhere";
+  const nativeAttr = "data-readme-art-native";
   const selectors = {
     github: "main .js-profile-editable-area, main .vcard, .application-main .js-profile-editable-area",
     gitlab: "main .user-profile, main.user-profile, .user-profile, [data-page='users:show'] .user-profile, body[data-page='users:show'] main"
@@ -14,6 +15,7 @@
   let timer = null;
   function clear() {
     root.removeAttribute(attr);
+    root.removeAttribute(nativeAttr);
     target?.removeAttribute("data-readme-art-surface");
     panel?.remove();
     target = panel = null;
@@ -30,12 +32,14 @@
       published = art.publishedTheme(page, Array.from(links, link => link.getAttribute("href")));
     }
     const theme = published || pref.theme;
-    const key = [page.provider, page.username, theme, published ? "published" : "local"].join(":");
+    const native = page.provider === "github" && pref.nativeTheme;
+    const key = [page.provider, page.username, theme, published ? "published" : "local", native ? "native" : "panel"].join(":");
     if (applied === key && target === surface && panel?.isConnected) return;
     clear();
     target = surface;
     applied = key;
     root.setAttribute(attr, theme);
+    if (native) root.setAttribute(nativeAttr, "github");
     surface.setAttribute("data-readme-art-surface", "");
     panel = document.createElement("section");
     panel.className = "readme-art-everywhere-panel";

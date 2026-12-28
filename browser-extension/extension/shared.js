@@ -56,7 +56,10 @@
         theme: typeof saved?.theme === "string" && Object.hasOwn(themes, saved.theme) ?
           saved.theme : "blueprint"
       };
-      if (provider === "github") result[provider].followProfile = saved?.followProfile !== false;
+      if (provider === "github") {
+        result[provider].followProfile = saved?.followProfile !== false;
+        result[provider].nativeTheme = saved?.nativeTheme !== false;
+      }
     }
     return result;
   }
