@@ -25,8 +25,11 @@
     if (!provider) return null;
     const match = /^\/([a-z0-9][a-z0-9_.-]{0,254})\/?$/i.exec(url.pathname);
     if (!match || reserved.has(match[1].toLowerCase())) return null;
-    // Only Overview: never alter repository lists, settings, activity tabs, etc.
-    if (url.searchParams.has("tab") || url.searchParams.has("view")) return null;
+    // GitHub uses an explicit Overview tab when selecting a contribution year.
+    // Never activate on repository lists, settings, other tabs or duplicate tab values.
+    const tabs = url.searchParams.getAll("tab");
+    if (url.searchParams.has("view") ||
+        (tabs.length && (provider !== "github" || tabs.length !== 1 || tabs[0] !== "overview"))) return null;
     return { provider, username: match[1] };
   }
   // A profile owner publishes an allowlisted preset in their own profile README
