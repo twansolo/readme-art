@@ -9,24 +9,18 @@ const allowed=['browser-theme-bridge.js','content.js','marketplace-bridge.js','m
 const sizes=[16,32,48,96,128];
 const u32=n=>{const b=Buffer.alloc(4);b.writeUInt32BE(n>>>0);return b};
 const chunk=(type,data)=>{const t=Buffer.from(type);return Buffer.concat([u32(data.length),t,data,u32(crc32(Buffer.concat([t,data])))]);};
-// Original geometric A. brand mark, supersampled for legibility at toolbar size.
+// README.art Midnight pixelated R. mark from the brand guide.
 export function icon(size){
  const raw=Buffer.alloc((size*4+1)*size);
- const inside=(x,y)=>{
-  // rounded mint tile with transparent outside
-  const dx=Math.max(0,Math.abs(x-.5)-.36),dy=Math.max(0,Math.abs(y-.5)-.36);
-  if(dx*dx+dy*dy>.14*.14)return [0,0,0,0];
-  const left=.24+(1-y)*.26,right=.62-(1-y)*.26;
-  const ink=y>=.23&&y<=.76&&(Math.abs(x-left)<.065||Math.abs(x-right)<.065||(y>=.51&&y<=.61&&x>=left&&x<=right));
-  const dot=(x-.77)**2+(y-.71)**2<.055**2;
-  return ink||dot?[16,37,26,255]:[178,245,209,255];
- };
- // two diagonal strokes forming A, distinct from letterforms using area geometry.
+ const rows=['PPPB...','P...P..','P...P..','PPTT...','P.P....','P..P...','P...P.T'];
+ const palette={P:[247,232,202,255],T:[235,128,91,255],B:[128,202,255,255]};
  const shade=(x,y)=>{
-  const base=inside(x,y);if(!base[3])return base;
-  const line=(ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-t*dx,y-ay-t*dy)};
-  const mark=line(.24,.75,.44,.24)<.054||line(.44,.24,.64,.75)<.054||line(.31,.57,.57,.57)<.045||Math.hypot(x-.77,y-.71)<.055;
-  return mark?[16,37,26,255]:[178,245,209,255];
+  const dx=Math.max(0,Math.abs(x-.5)-.32),dy=Math.max(0,Math.abs(y-.5)-.32);
+  if(dx*dx+dy*dy>.15*.15)return [0,0,0,0];
+  const step=.0879,cell=.0703,ox=.2031,oy=.1875;
+  const col=Math.floor((x-ox)/step),row=Math.floor((y-oy)/step);
+  if(row>=0&&row<7&&col>=0&&col<7&&(x-ox-col*step)<cell&&(y-oy-row*step)<cell&&palette[rows[row][col]])return palette[rows[row][col]];
+  return [17,21,43,255];
  };
  for(let y=0;y<size;y++){const row=y*(size*4+1);for(let x=0;x<size;x++){const sums=[0,0,0,0];for(let sy=0;sy<4;sy++)for(let sx=0;sx<4;sx++){const p=shade((x+(sx+.5)/4)/size,(y+(sy+.5)/4)/size);p.forEach((v,i)=>sums[i]+=v)}sums.forEach((v,i)=>raw[row+1+x*4+i]=Math.round(v/16));}}
  const ihdr=Buffer.concat([u32(size),u32(size),Buffer.from([8,6,0,0,0])]);
