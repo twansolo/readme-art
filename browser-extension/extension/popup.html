@@ -7,7 +7,8 @@
   <p class="intro">Make developer profiles your canvas. Choose a theme for each platform.</p>
   <section class="provider" data-provider="github">
     <div class="provider-heading"><h2>GitHub</h2><label class="toggle"><input type="checkbox" id="github-enabled" disabled> Enable</label></div>
-    <label for="github-theme">Theme</label><select id="github-theme" disabled></select>
+    <label class="toggle follow"><input type="checkbox" id="github-follow" disabled> Use profile owner’s published theme</label>
+    <label for="github-theme">Fallback / personal theme</label><select id="github-theme" disabled></select>
     <div class="preview" id="github-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
   </section>
   <section class="provider" data-provider="gitlab">
