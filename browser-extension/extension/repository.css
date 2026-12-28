@@ -1,0 +1,23 @@
+/* Repository overview only. Keep native foregrounds, code, controls and navigation. */
+main[data-readme-art-repository] {
+  background-color:color-mix(in srgb,var(--rarepo-bg) 12%,var(--bgColor-default,var(--gl-background-color-default,Canvas)));
+}
+main[data-readme-art-repository] [data-readme-art-repository-readme] {
+  background-color:color-mix(in srgb,var(--rarepo-panel) 22%,var(--bgColor-default,var(--gl-background-color-default,Canvas)));
+  box-shadow:inset 0 0 0 1px var(--rarepo-border), inset 0 4px 0 var(--rarepo-accent);
+  border-radius:var(--rarepo-radius);
+}
+main[data-readme-art-repository] [data-readme-art-repository-readme] :is(h1,h2,h3) {
+  font-family:var(--rarepo-heading-font);
+  border-bottom-color:var(--rarepo-border);
+}
+main[data-readme-art-repository="gitlab"] [data-testid="page-heading"] {
+  font-family:var(--rarepo-heading-font);
+}
+main[data-readme-art-repository="github"] [class*="OverviewRepoFiles-module"] > [data-readme-art-repository-readme] {
+  border-radius:var(--rarepo-radius);
+}
+@media (forced-colors:active) {
+  main[data-readme-art-repository] {background-color:Canvas}
+  main[data-readme-art-repository] [data-readme-art-repository-readme] {background-color:Canvas;box-shadow:none}
+}
