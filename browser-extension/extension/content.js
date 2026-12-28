@@ -6,7 +6,7 @@
   const nativeAttr = "data-readme-art-native";
   const selectors = {
     github: "main .js-profile-editable-area, main .vcard, .application-main .js-profile-editable-area",
-    gitlab: "main .user-profile, main.user-profile, .user-profile, [data-page='users:show'] .user-profile, body[data-page='users:show'] main"
+    gitlab: "body[data-page='users:show'] main#content-body .user-profile"
   };
   let prefs = art.normalize(null);
   let panel = null;
@@ -32,14 +32,14 @@
       published = art.publishedTheme(page, Array.from(links, link => link.getAttribute("href")));
     }
     const theme = published || pref.theme;
-    const native = page.provider === "github" && pref.nativeTheme;
+    const native = pref.nativeTheme;
     const key = [page.provider, page.username, theme, published ? "published" : "local", native ? "native" : "panel"].join(":");
     if (applied === key && target === surface && panel?.isConnected) return;
     clear();
     target = surface;
     applied = key;
     root.setAttribute(attr, theme);
-    if (native) root.setAttribute(nativeAttr, "github");
+    if (native) root.setAttribute(nativeAttr, page.provider);
     surface.setAttribute("data-readme-art-surface", "");
     panel = document.createElement("section");
     panel.className = "readme-art-everywhere-panel";
@@ -72,7 +72,7 @@
     if (revision === initialRevision) prefs = art.normalize(value[art.storageKey]);
     schedule();
   }).catch(() => { /* Fail closed: leave native page unmodified. */ });
-  new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
+  new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["href", "data-page"] });
   addEventListener("popstate", schedule);
   addEventListener("pageshow", schedule);
   let previousUrl = location.href;
