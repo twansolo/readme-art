@@ -492,7 +492,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "constellation",
+            "style": "artist-van-gogh",
             "palette": "midnight",
             "year": "live"
           }
@@ -530,7 +530,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "current",
+            "style": "artist-monet",
             "palette": "alpine",
             "year": "live"
           }
@@ -568,7 +568,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "matrix",
+            "style": "artist-mondrian",
             "palette": "oxide",
             "year": "live"
           }
@@ -606,7 +606,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "prism",
+            "style": "artist-kandinsky",
             "palette": "orchid",
             "year": "live"
           }
@@ -644,7 +644,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "loom",
+            "style": "artist-klimt",
             "palette": "oxide",
             "year": "live"
           }
@@ -682,7 +682,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "current",
+            "style": "artist-hokusai",
             "palette": "atlantic",
             "year": "live"
           }
@@ -720,7 +720,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "terrain",
+            "style": "artist-okeeffe",
             "palette": "oxide",
             "year": "live"
           }
@@ -758,7 +758,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "architect",
+            "style": "artist-rodin",
             "palette": "graphite",
             "year": "live"
           }
@@ -796,7 +796,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "orbit",
+            "style": "artist-brancusi",
             "palette": "paper",
             "year": "live"
           }
@@ -834,7 +834,7 @@
           },
           {
             "type": "contribution-art",
-            "style": "blueprint",
+            "style": "artist-michelangelo",
             "palette": "paper",
             "year": "live"
           }

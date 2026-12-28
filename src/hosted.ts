@@ -1,3 +1,4 @@
+import {isArtistStyle} from "./artists.js";
 import {identityHandle,repositoryHandle,identityProvider,profileUrl,type CompileOptions} from "./types.js";
 export const hostedAsset:NonNullable<CompileOptions["contributionAsset"]>=(component,identity)=>{
  const params=new URLSearchParams({user:identityHandle(identity),art:component.style,palette:component.palette});
@@ -15,5 +16,5 @@ export const hostedAsset:NonNullable<CompileOptions["contributionAsset"]>=(compo
   return {image:base+"/api/gitlab?"+params,href:profileUrl(identity),alt:"GitLab contribution artwork for @"+identityHandle(identity)};
  }
  if(component.year!=="live")params.set("year",String(component.year));
- return {image:base+"/api/readme?"+params,href:base+"/share?"+params+"&ref=readme",alt:"Contribution artwork for @"+identityHandle(identity)};
+ return {image:base+"/api/readme?"+params,href:isArtistStyle(component.style)?profileUrl(identity):base+"/share?"+params+"&ref=readme",alt:"Contribution artwork for @"+identityHandle(identity)};
 };

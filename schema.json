@@ -357,7 +357,17 @@
                   "horizon",
                   "matrix",
                   "blueprint",
-                  "prism"
+                  "prism",
+                  "artist-van-gogh",
+                  "artist-monet",
+                  "artist-mondrian",
+                  "artist-kandinsky",
+                  "artist-klimt",
+                  "artist-hokusai",
+                  "artist-okeeffe",
+                  "artist-rodin",
+                  "artist-brancusi",
+                  "artist-michelangelo"
                 ]
               },
               "palette": {

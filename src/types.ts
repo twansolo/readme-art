@@ -1,3 +1,4 @@
+import {ARTIST_STYLES} from "./artists.js";
 export const VERSION = "0.6" as const;
 export const CREATOR_VERSION = "0.5" as const;
 export const WIDGET_TYPES = ["banner","stack","badges","projects","timeline","status"] as const;
@@ -12,7 +13,7 @@ export type Experience = {preset:typeof EXPERIENCE_THEMES[number];layout:typeof 
 export const GITLAB_VERSION = "0.2" as const;
 export const LEGACY_VERSION = "0.1" as const;
 export const THEMES = ["paper","midnight","terminal"] as const;
-export const ART_STYLES = ["summit","architect","record","current","rhythm","circuit","constellation","orbit","loom","signal","terrain","horizon","matrix","blueprint","prism"] as const;
+export const ART_STYLES = ["summit","architect","record","current","rhythm","circuit","constellation","orbit","loom","signal","terrain","horizon","matrix","blueprint","prism",...ARTIST_STYLES] as const;
 export const PALETTES = ["paper","midnight","alpine","atlantic","graphite","orchid","oxide","terminal"] as const;
 export type Theme = typeof THEMES[number];
 export type Style = typeof ART_STYLES[number];
