@@ -29,13 +29,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true, repositoryThemes: false }
+    github: { enabled: false, theme: "blueprint", ownerThemeMode: "ask", nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, ownerThemeMode: "ask", repositoryThemes: false }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true, repositoryThemes: false }
+    github: { enabled: true, theme: "deco", ownerThemeMode: "ask", nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, ownerThemeMode: "ask", repositoryThemes: false }
   });
 });
 
@@ -52,6 +52,8 @@ test("manifest grants only local storage and exact provider content-script origi
 // it is not a claim of compatibility with live provider markup.
 class Element {
   attrs = new Map();
+  events = {};
+  addEventListener(name, fn) { this.events[name] = fn; }
   styles = new Map();
   style = {setProperty: (k,v)=>this.styles.set(k,v), removeProperty: k=>this.styles.delete(k), getPropertyValue:k=>this.styles.get(k)||"", getPropertyPriority:()=>""};
   children = [];
@@ -70,12 +72,14 @@ async function harness(url, saved, marked = true, hrefs = [], apiNamespace = "ch
   const surface = new Element(); root.append(surface);
   let marker = marked ? surface : null;
   let storageListener, mutationListener, interval;
+  let savedChoices = {};
+  const writes = [];
   const timers = [];
   const location = { href: url };
   const sandbox = vm.createContext({
     URL, location,
     document: { documentElement: root, querySelector: () => marker, querySelectorAll: () => hrefs.map(href => ({ getAttribute: () => href })), createElement: () => new Element() },
-    [apiNamespace]: { storage: { local: { get: async () => ({ [art.storageKey]: saved }) },
+    [apiNamespace]: { storage: { local: { get: async () => ({ [art.storageKey]: saved, [art.profileChoicesKey]: savedChoices }), set: async data => { writes.push(data); savedChoices = data[art.profileChoicesKey]; storageListener({[art.profileChoicesKey]:{newValue:savedChoices}}, "local"); } },
       onChanged: { addListener: callback => { storageListener = callback; } } } },
     MutationObserver: class { constructor(callback) { mutationListener = callback; } observe() {} },
     addEventListener() {}, setTimeout(callback) { timers.push(callback); return timers.length; },
@@ -88,7 +92,7 @@ async function harness(url, saved, marked = true, hrefs = [], apiNamespace = "ch
   await new Promise(resolve => setImmediate(resolve));
   const flush = () => { while (timers.length) timers.shift()(); };
   flush();
-  return { root, surface, flush, change(prefs) { storageListener({ [art.storageKey]: { newValue: prefs } }, "local"); flush(); },
+  return { root, surface, flush, writes, async choose(value, trusted=true) { const controls=surface.children[0].children[3]; controls.children[1].value=value; await controls.children[2].events.click({isTrusted:trusted}); flush(); }, change(prefs) { saved=prefs; storageListener({ [art.storageKey]: { newValue: prefs } }, "local"); flush(); },
     navigate(url) { location.href = url; interval(); flush(); },
     mutate(newMarker = marker) { marker = newMarker; mutationListener(); flush(); }, publish(links) { hrefs = links; mutationListener(); flush(); } };
 }
@@ -147,13 +151,13 @@ test("published themes must be owner-bound and allowlisted", () => {
 test("published Terminal applies for opted-in visitor and restores their personal theme", async () => {
   const h = await harness("https://github.com/twansolo", null, true, [terminalMarker]);
   assert.equal(h.surface.children.length, 0);
-  h.change({ github: { enabled: true, theme: "blueprint", followProfile: true } });
+  h.change({ github: { enabled: true, theme: "blueprint", ownerThemeMode: "always" } });
   assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
   assert.equal(h.surface.children[0].children[0].textContent, "README.art / PROFILE THEME");
   h.change({ github: { enabled: true, theme: "blueprint", followProfile: false } });
   assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
   assert.equal(h.surface.children[0].children[0].textContent, "README.art / LOCAL PREVIEW");
-  h.change({ github: { enabled: true, theme: "blueprint", followProfile: true } });
+  h.change({ github: { enabled: true, theme: "blueprint", ownerThemeMode: "always" } });
   h.publish([]);
   assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
   h.publish([terminalMarker]);
@@ -209,7 +213,7 @@ test("explicit GitHub overview and historical contribution links preserve the th
     assert.equal(art.route("https://github.com/twansolo?tab=" + tab), null, tab);
   }
   assert.equal(art.route("https://gitlab.com/twansolo?tab=overview"), null);
-  const h = await harness("https://github.com/twansolo", { github: { enabled: true, theme: "paper", followProfile: true } }, true, [terminalMarker]);
+  const h = await harness("https://github.com/twansolo", { github: { enabled: true, theme: "paper", ownerThemeMode: "always" } }, true, [terminalMarker]);
   const panel = h.surface.children[0];
   h.navigate(dates);
   assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
@@ -308,7 +312,7 @@ test("published custom theme applies on both providers and fully clears on opt-o
   const theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
   for(const provider of ["github","gitlab"]){
     const link=bridge.link(provider,"twansolo",theme),url="https://"+provider+".com/twansolo";
-    const h=await harness(url,{[provider]:{enabled:true}},true,[link]);
+    const h=await harness(url,{[provider]:{enabled:true,ownerThemeMode:"always"}},true,[link]);
     assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
     assert.equal(h.root.styles.get("--rae-accent"),theme.accent);
     assert.equal(h.root.styles.get("--rae-day-4"),theme.accent);
@@ -317,7 +321,7 @@ test("published custom theme applies on both providers and fully clears on opt-o
     h.change({[provider]:{enabled:true,followProfile:false}});
     assert.equal(h.root.styles.size,0);
     assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
-    h.change({[provider]:{enabled:true}});
+    h.change({[provider]:{enabled:true,ownerThemeMode:"always"}});
     if(provider==="github"){h.navigate(url+"?tab=overview&from=2023-12-01&to=2023-12-31");assert.equal(h.root.styles.get("--rae-radius"),"4px")}
     h.navigate(url+"/repo");assert.equal(h.root.styles.size,0);
   }
@@ -391,8 +395,8 @@ test("marketplace installs validate exact bridge URL and credit, preserve owner 
  const h=await harness("https://github.com/twansolo",plain(install),true,[]);
  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
  assert.equal(h.surface.children[0].children[2].textContent,"Night Shift · @twansolo");
- h.publish([terminalMarker]);assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"terminal");
- h.change({...plain(install),github:{...plain(install.github),followProfile:false}});assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+ h.change({...plain(install),github:{...plain(install.github),ownerThemeMode:"always"}});h.publish([terminalMarker]);assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"terminal");
+ h.change({...plain(install),github:{...plain(install.github),ownerThemeMode:"personal"}});assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
  h.change({github:{enabled:true,followProfile:false}});assert.equal(h.root.styles.size,0);
  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
  assert.ok(read("marketplace-install.js").includes("event.isTrusted"));
@@ -422,4 +426,59 @@ test("Firefox promise-style browser storage namespace supports independent profi
  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"deco");
  h.change({gitlab:{enabled:false}});
  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),undefined);
+});
+
+test("ask-first migration, explicit approval and updated publication require fresh consent", async () => {
+  assert.equal(art.normalize({github:{followProfile:true}}).github.ownerThemeMode,"ask");
+  assert.equal(art.normalize({github:{followProfile:false}}).github.ownerThemeMode,"personal");
+  const h = await harness("https://github.com/twansolo",{github:{enabled:true,theme:"paper",followProfile:true}},true,[terminalMarker]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"paper");
+  assert.equal(h.writes.length,0);
+  await h.choose("owner:preset:terminal",false);
+  assert.equal(h.writes.length,0);
+  await h.choose("owner:preset:terminal");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"terminal");
+  h.navigate("https://github.com/TwanSolo?tab=overview&from=2023-12-01&to=2023-12-31");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"terminal");
+  h.publish([terminalMarker.replace("terminal","deco")]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"paper");
+  h.change({github:{enabled:true,theme:"paper",ownerThemeMode:"always"}});
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"paper");
+  await h.choose("owner:preset:deco");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"deco");
+  await h.choose("native");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),undefined);
+  assert.equal(h.root.getAttribute("data-readme-art-native"),undefined);
+  await h.choose("preset:midnight");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"midnight");
+  await h.choose("personal");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"paper");
+  await h.choose("");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"deco");
+  assert.deepEqual(plain(h.writes.at(-1)[art.profileChoicesKey]),{});
+});
+test("GitLab custom discovery is local, owner-bound, provider-specific and revocable",async()=>{
+  const bridge=context.ARTThemeBridge, theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
+  const link=bridge.link("gitlab","twansolo",theme);
+  const h=await harness("https://gitlab.com/twansolo",{gitlab:{enabled:true},github:{enabled:true}},true,[link]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+  await h.choose("owner:custom:"+bridge.encode(theme));
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+  h.navigate("https://github.com/twansolo");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+  h.navigate("https://gitlab.com/twansolo");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+  h.publish([link,bridge.link("gitlab","twansolo",{...theme,radius:4})]);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+  h.publish([link]);
+  h.change({gitlab:{enabled:true,ownerThemeMode:"personal"}});
+  assert.equal(h.root.styles.size,0);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+});
+test("choice storage filters invalid entries and caps explicit set",()=>{
+  const entries=Object.fromEntries(Array.from({length:110},(_,i)=>["github:user"+i,"native"]));
+  const choices=art.normalizeChoices({...entries,"github:bad":"owner:custom:evil","gitlab:good":"preset:__proto__","other:bad":"native","github:Upper":"native"});
+  assert.equal(Object.keys(choices).length,100);
+  assert.equal(choices["github:user0"],undefined);
+  assert.equal(choices["github:user109"],"native");
 });
