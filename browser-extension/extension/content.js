@@ -41,9 +41,11 @@
       custom = bridge.resolve(page, hrefs);
       published = custom ? "custom" : art.publishedTheme(page, hrefs);
     }
-    const theme = published || pref.theme;
+    const installed = !published && pref.installedTheme;
+    if (installed) custom = bridge.decode(installed.theme);
+    const theme = published || (custom ? "custom" : pref.theme);
     const native = pref.nativeTheme;
-    const key = [page.provider, page.username, theme, custom ? bridge.encode(custom) : "", published ? "published" : "local", native ? "native" : "panel"].join(":");
+    const key = [page.provider, page.username, theme, custom ? bridge.encode(custom) : "", published ? "published" : installed ? installed.id + ":" + installed.author + ":" + installed.title : "local", native ? "native" : "panel"].join(":");
     if (applied === key && target === surface && panel?.isConnected) return;
     clear();
     target = surface;
@@ -68,7 +70,7 @@
     name.textContent = "@" + page.username;
     const detail = document.createElement("span");
     detail.className = "readme-art-everywhere-detail";
-    detail.textContent = custom ? "Creator Studio theme" : art.themes[theme].label;
+    detail.textContent = installed ? installed.title + " · @" + installed.author : custom ? "Creator Studio theme" : art.themes[theme].label;
     panel.append(eyebrow, name, detail);
     surface.prepend(panel);
   }
