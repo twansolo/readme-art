@@ -9,6 +9,7 @@ const shared = read("shared.js");
 const content = read("content.js");
 const manifest = JSON.parse(read("manifest.json"));
 const context = vm.createContext({ URL });
+vm.runInContext(read("browser-theme-bridge.js"), context);
 vm.runInContext(shared, context);
 const art = context.ReadmeArtEverywhere;
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -27,13 +28,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true }
+    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true }
+    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true }
   });
 });
 
@@ -50,6 +51,8 @@ test("manifest grants only local storage and exact provider content-script origi
 // it is not a claim of compatibility with live provider markup.
 class Element {
   attrs = new Map();
+  styles = new Map();
+  style = {setProperty: (k,v)=>this.styles.set(k,v), removeProperty: k=>this.styles.delete(k), getPropertyValue:k=>this.styles.get(k)||"", getPropertyPriority:()=>""};
   children = [];
   parent = null;
   textContent = "";
@@ -77,6 +80,7 @@ async function harness(url, saved, marked = true, hrefs = []) {
     addEventListener() {}, setTimeout(callback) { timers.push(callback); return timers.length; },
     setInterval(callback) { interval = callback; }
   });
+  vm.runInContext(read("browser-theme-bridge.js"), sandbox);
   vm.runInContext(shared, sandbox);
   vm.runInContext(content, sandbox);
   await new Promise(resolve => setImmediate(resolve));
@@ -278,4 +282,41 @@ test("GitLab native CSS is scoped to confirmed overview and reuses all five pale
     assert.ok(part.includes('data-readme-art-native="gitlab"') && part.includes('data-readme-art-everywhere') && part.includes('body[data-page="users:show"] main#content-body .user-profile'), part);
   }
   assert.ok(read("popup.html").includes('id="gitlab-native"'));
+});
+
+test("custom Studio theme round trips, rejects injection and cross-owner links", () => {
+  const bridge=context.ARTThemeBridge;
+  const theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
+  for(const provider of ["github","gitlab"]){
+    const page={provider,username:"twansolo"}, link=bridge.link(provider,"twansolo",theme);
+    assert.deepEqual(plain(bridge.parseLink(page,link)),theme);
+    assert.equal(bridge.parseLink({...page,username:"other"},link),null);
+    assert.equal(bridge.parseLink(page,link.replace("https://","https://evil.")),null);
+    assert.equal(bridge.parseLink(page,link.replace(".mono.",".url(evil).")),null);
+    assert.equal(bridge.parseLink(page,link.replace(".8",".99")),null);
+    assert.equal(bridge.resolve(page,[link,bridge.link(provider,"twansolo",{...theme,radius:4})]),null);
+    assert.deepEqual(plain(bridge.resolve(page,[link,link])),theme);
+  }
+  assert.equal(bridge.encode({...theme,accent:theme.background}),null);
+  assert.equal(bridge.encode({...theme,background:"url(https://evil)"}),null);
+  assert.equal(bridge.encode({...theme,font:"__proto__"}),null);
+});
+test("published custom theme applies on both providers and fully clears on opt-out/navigation",async()=>{
+  const bridge=context.ARTThemeBridge;
+  const theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
+  for(const provider of ["github","gitlab"]){
+    const link=bridge.link(provider,"twansolo",theme),url="https://"+provider+".com/twansolo";
+    const h=await harness(url,{[provider]:{enabled:true}},true,[link]);
+    assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+    assert.equal(h.root.styles.get("--rae-accent"),theme.accent);
+    assert.equal(h.root.styles.get("--rae-day-4"),theme.accent);
+    h.publish([bridge.link(provider,"twansolo",{...theme,radius:4})]);
+    assert.equal(h.root.styles.get("--rae-radius"),"4px");
+    h.change({[provider]:{enabled:true,followProfile:false}});
+    assert.equal(h.root.styles.size,0);
+    assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+    h.change({[provider]:{enabled:true}});
+    if(provider==="github"){h.navigate(url+"?tab=overview&from=2023-12-01&to=2023-12-31");assert.equal(h.root.styles.get("--rae-radius"),"4px")}
+    h.navigate(url+"/repo");assert.equal(h.root.styles.size,0);
+  }
 });
