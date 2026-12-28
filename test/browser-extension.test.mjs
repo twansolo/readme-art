@@ -28,13 +28,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true }
+    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true, repositoryThemes: false }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true }
+    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true, repositoryThemes: false }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true, followProfile: true, repositoryThemes: false }
   });
 });
 
@@ -319,4 +319,59 @@ test("published custom theme applies on both providers and fully clears on opt-o
     if(provider==="github"){h.navigate(url+"?tab=overview&from=2023-12-01&to=2023-12-31");assert.equal(h.root.styles.get("--rae-radius"),"4px")}
     h.navigate(url+"/repo");assert.equal(h.root.styles.size,0);
   }
+});
+
+test("repository markers are separate, exact project-bound, branch independent and reject injection",()=>{
+ const b=context.ARTThemeBridge;
+ const t={background:"#142b42",panel:"#20364c",text:"#e4f2ff",accent:"#80caff",border:"#557a95",font:"mono",radius:8};
+ for(const [provider,path] of [["github","twansolo/readme-art"],["gitlab","group/subgroup/project"]]){
+  const page={provider,path},link=b.projectLink(provider,path,t);
+  assert.deepEqual(plain(b.parseProjectLink(page,link)),t);
+  assert.equal(b.parseProjectLink({...page,path:path+"/different"},link),null);
+  assert.equal(b.parseProjectLink(page,link.replace("#art-everywhere-repo-v1","#art-everywhere-v1")),null);
+  assert.equal(b.parseProjectLink(page,link.replace(".mono.",".url(evil).")),null);
+  assert.equal(b.resolveProject(page,[link,b.projectLink(provider,path,{...t,radius:12})]),null);
+  assert.equal(b.parseProjectLink(page,link.replace("https://","https://attacker@")),null);
+  assert.equal(b.parseLink({provider,username:"twansolo"},link),null);
+ }
+ assert.equal(b.project("gitlab","group/-/issues"),null);
+ assert.equal(b.project("github","owner/repo/issues"),null);
+ assert.equal(b.project("gitlab","group/../project"),null);
+});
+async function repositoryHarness(provider,path,initial,links){
+ const main=new Element(),readme=new Element(),root=new Element();root.root=true;root.append(main);main.append(readme);
+ const meta=new Element();meta.setAttribute("content",path);
+ let visible=true,storageListener,mutationListener,interval;
+ let hrefs=links;const location={href:"https://"+provider+".com/"+path},timers=[];
+ main.querySelector=()=>visible?readme:null;
+ readme.querySelectorAll=()=>hrefs.map(href=>({getAttribute:()=>href}));
+ const sandbox=vm.createContext({URL,location,document:{documentElement:root,querySelector:s=>s.startsWith("meta")?meta:visible?main:null},
+  chrome:{storage:{local:{get:async()=>({[art.storageKey]:initial})},onChanged:{addListener:fn=>storageListener=fn}}},
+  MutationObserver:class{constructor(fn){mutationListener=fn}observe(){}},addEventListener(){},
+  setTimeout(fn){timers.push(fn);return timers.length},setInterval(fn){interval=fn}});
+ for(const f of ["browser-theme-bridge.js","shared.js","repository-content.js"])vm.runInContext(read(f),sandbox);
+ await new Promise(r=>setImmediate(r));
+ const flush=()=>{while(timers.length)timers.shift()()};flush();
+ return {main,readme,change(prefs){storageListener({[art.storageKey]:{newValue:prefs}},"local");flush()},navigate(url){location.href=url;interval();flush()},publish(links){hrefs=links;mutationListener();flush()},marker(v){visible=v;mutationListener();flush()},meta(v){meta.setAttribute("content",v);mutationListener();flush()}};
+}
+test("repository themes are independent opt-in, reversible, and scoped to confirmed root README",async()=>{
+ const b=context.ARTThemeBridge,t={background:"#142b42",panel:"#20364c",text:"#e4f2ff",accent:"#80caff",border:"#557a95",font:"mono",radius:8};
+ for(const [provider,path] of [["github","twansolo/readme-art"],["gitlab","group/subgroup/project"]]){
+  const url="https://"+provider+".com/"+path,link=b.projectLink(provider,path,t);
+  const h=await repositoryHarness(provider,path,{[provider]:{enabled:true,followProfile:true}},[link]);
+  assert.equal(h.main.getAttribute("data-readme-art-repository"),undefined);
+  h.change({[provider]:{repositoryThemes:true,enabled:false}});
+  assert.equal(h.main.getAttribute("data-readme-art-repository"),provider);
+  assert.equal(h.main.styles.get("--rarepo-accent"),t.accent);
+  assert.equal(h.readme.getAttribute("data-readme-art-repository-readme"),"");
+  h.publish([b.projectLink(provider,path,{...t,radius:14})]);assert.equal(h.main.styles.get("--rarepo-radius"),"14px");
+  h.navigate(url+(provider==="github"?"/issues":"/-/issues"));assert.equal(h.main.styles.size,0);
+  h.navigate(url);assert.equal(h.main.styles.get("--rarepo-radius"),"14px");
+  h.navigate(url+"?tab=issues");assert.equal(h.main.styles.size,0);
+  h.navigate(url);h.marker(false);assert.equal(h.main.styles.size,0);h.marker(true);
+  if(provider==="github"){h.meta("other/repo");assert.equal(h.main.styles.size,0);h.meta(path)}
+  h.publish([]);assert.equal(h.main.styles.size,0);h.publish([link]);
+  h.change({[provider]:{repositoryThemes:false}});assert.equal(h.main.styles.size,0);
+  assert.equal(h.readme.getAttribute("data-readme-art-repository-readme"),undefined);
+ }
 });
