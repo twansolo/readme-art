@@ -27,13 +27,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint", followProfile: true }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint" }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco", followProfile: true }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint" }
   });
 });
 
@@ -155,4 +155,41 @@ test("published Terminal applies for opted-in visitor and restores their persona
   h.navigate("https://github.com/other");
   assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "blueprint");
   assert.equal(h.surface.children.length, 1);
+});
+
+test("native GitHub styling is independently reversible and never enabled on GitLab", async () => {
+  const h = await harness("https://github.com/twansolo", { github: { enabled: true, theme: "terminal" } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
+  h.change({ github: { enabled: true, theme: "terminal", nativeTheme: false } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  h.change({ github: { enabled: true, theme: "deco", nativeTheme: true } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
+  assert.equal(h.surface.children.length, 1);
+  h.navigate("https://github.com/twansolo?tab=repositories");
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  h.navigate("https://github.com/twansolo");
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
+  h.change({ github: { enabled: false, theme: "terminal", nativeTheme: true } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(h.surface.children.length, 0);
+  const gl = await harness("https://gitlab.com/twansolo", { gitlab: { enabled: true, theme: "terminal", nativeTheme: true } });
+  assert.equal(gl.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  assert.equal(gl.root.getAttribute("data-readme-art-native"), undefined);
+});
+test("native stylesheet covers all five presets and all five contribution levels, scoped to GitHub", () => {
+  const css = read("native-github.css");
+  assert.ok(manifest.content_scripts[0].css.includes("native-github.css"));
+  for (const theme of Object.keys(art.themes)) {
+    const block = css.match(new RegExp('data-readme-art-everywhere="' + theme + '"\\] \\{([^}]+)\\}'))?.[1];
+    assert.ok(block, theme);
+    for (let level=0; level<5; level++) assert.ok(block.includes("--rae-day-" + level + ":"), theme + " level " + level);
+  }
+  for (let level=0; level<5; level++) assert.ok(css.includes('.ContributionCalendar-day[data-level="' + level + '"]'));
+  // All native selectors require both marker attributes; no general GitHub selectors.
+  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const selectors = withoutComments.match(/[^{}]+(?=\{)/g).map(x=>x.trim()).filter(x=>!x.startsWith("@media"));
+  for (const selector of selectors) for (const part of selector.split(",")) {
+    assert.ok(part.includes('data-readme-art-native="github"') && part.includes("data-readme-art-everywhere"), part);
+  }
 });
