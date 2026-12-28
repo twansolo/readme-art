@@ -24,9 +24,9 @@ When GitHub customization is enabled, **Use profile owner’s published theme** 
 
 Five original preview presets: Blueprint, Terminal, Art Deco, Midnight, and Swiss Paper. These are extension-local prototypes, not claims of compatibility with the hosted studio's theme schema.
 
-## Native GitHub profile customization (0.2.0)
+## Native GitHub profile customization (0.2.1)
 
-Enable **Style native profile and contributions** to theme native GitHub overview surfaces with the active published or personal preset. This includes the profile background, avatar ring, heading typography, README and pinned repository cards, and five contribution-level colors shared by the calendar and legend. Native light/dark background tokens are blended with theme hues; native foregrounds, buttons, links, images, graph geometry, data-level values, and tooltips are retained. Turning the setting off immediately returns to the original panel-only preview. GitLab still uses the original local preview.
+Enable **Style native profile and contributions** to theme native GitHub overview surfaces with the active published or personal preset. This includes the profile background, avatar ring, heading typography, README and pinned repository cards, and five contribution-level colors shared by the calendar and legend, plus year navigation, calendar labels and contribution timeline dates. Historical GitHub overview URLs (including `?tab=overview&from=...&to=...`) retain the active theme; other profile tabs remain unstyled. Native light/dark background tokens are blended with theme hues; native foregrounds, buttons, links, images, graph geometry, data-level values, and tooltips are retained. Turning the setting off immediately returns to the original panel-only preview. GitLab still uses the original local preview.
 
 The adapter is gated by a confirmed profile DOM marker and overview route. The native style layer is removed on other routes and when disabled. It requires no permission additions, data retrieval, or analytics.
 
@@ -45,7 +45,7 @@ To update your unpacked install, replace the source folder with the new branch's
 
 From the repository root: `node --test test/browser-extension.test.mjs`. The root npm test command also includes this test.
 
-Tests exercise manifest scope, theme allowlisting, owner-bound publication validation, candidate URL detection, default opt-in, storage changes, idempotent rendering, profile marker checks, and SPA navigation/DOM replacement via a simulated DOM. v0.1.1 was verified live in Brave on twansolo: local Midnight and published Terminal themes, single panel, repository navigation cleanup and profile return. Native 0.2.0 requires a separate smoke test. Manual Chromium smoke test: toggle each provider on/off, switch themes, navigate profile → repo → profile, confirm no duplicate panel and confirm unaffected GitHub/GitLab settings and groups routes. Verify five contribution colors match the native legend; verify both light and dark native surfaces and keyboard navigation before store submission.
+Tests exercise manifest scope, theme allowlisting, owner-bound publication validation, candidate URL detection, default opt-in, storage changes, idempotent rendering, profile marker checks, and SPA navigation/DOM replacement via a simulated DOM. v0.1.1 was verified live in Brave on twansolo: local Midnight and published Terminal themes, single panel, repository navigation cleanup and profile return. Native 0.2.0 was used in Brave; year navigation exposed a route exclusion and unthemed date rail. The 0.2.1 follow-up addresses both; verify the updated build separately. Manual Chromium smoke test: toggle each provider on/off, switch themes, navigate profile → repo → profile, confirm no duplicate panel and confirm unaffected GitHub/GitLab settings and groups routes. Verify five contribution colors match the native legend; verify both light and dark native surfaces and keyboard navigation before store submission.
 
 ## Roadmap
 
