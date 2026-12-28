@@ -33,3 +33,12 @@ test('publication rejects mismatching filenames and non-JSON files',()=>{
  writeFileSync(join(dir,'bad.txt'),'bad');assert.throws(()=>buildCommunity(dir),/Unexpected/);}
  finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('remix catalog preserves direct source credit and rejects unknown parents or cycles',()=>{
+ const parent={...sample,id:'community-parent'};
+ const child={...sample,id:'community-child',remixOf:parent.id};
+ assert.equal(policy.catalog([parent,child],compiler).templates.find(t=>t.id===child.id).remixOf,parent.id);
+ assert.throws(()=>policy.catalog([child],compiler),/Unknown remix parent/);
+ assert.throws(()=>policy.catalog([{...parent,remixOf:child.id},child],compiler),/Cyclic/);
+ assert.throws(()=>policy.validate({...child,remixOf:child.id},compiler),/Remix parent/);
+});
