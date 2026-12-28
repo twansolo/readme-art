@@ -29,6 +29,24 @@
     if (url.searchParams.has("tab") || url.searchParams.has("view")) return null;
     return { provider, username: match[1] };
   }
+  // A profile owner publishes an allowlisted preset in their own profile README
+  // via a link to their README.art source. Never navigate to or fetch the link.
+  function publishedTheme(page, hrefs) {
+    if (page?.provider !== "github") return null;
+    const owner = page.username.toLowerCase();
+    const expectedPrefix = "/" + owner + "/" + owner + "/";
+    const valid = new Set();
+    for (const href of hrefs) {
+      let link;
+      try { link = new URL(href, "https://github.com"); } catch { continue; }
+      if (link.origin !== "https://github.com" || link.username || link.password || link.search) continue;
+      if (link.pathname.slice(0, expectedPrefix.length).toLowerCase() !== expectedPrefix ||
+          link.pathname.slice(expectedPrefix.length) !== "blob/main/README.art") continue;
+      const match = /^#art-everywhere=([a-z]+)$/.exec(link.hash);
+      if (match && Object.hasOwn(themes, match[1])) valid.add(match[1]);
+    }
+    return valid.size === 1 ? [...valid][0] : null;
+  }
   function normalize(value) {
     const result = {};
     for (const provider of providers) {
@@ -38,8 +56,9 @@
         theme: typeof saved?.theme === "string" && Object.hasOwn(themes, saved.theme) ?
           saved.theme : "blueprint"
       };
+      if (provider === "github") result[provider].followProfile = saved?.followProfile !== false;
     }
     return result;
   }
-  globalThis.ReadmeArtEverywhere = Object.freeze({ themes, providers, route, normalize, storageKey: "artEverywhere.preferences.v1" });
+  globalThis.ReadmeArtEverywhere = Object.freeze({ themes, providers, route, publishedTheme, normalize, storageKey: "artEverywhere.preferences.v1" });
 })();
