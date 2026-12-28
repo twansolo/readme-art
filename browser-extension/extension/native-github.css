@@ -64,6 +64,45 @@ html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-pro
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .ContributionCalendar-day[data-level="4"] {
   background-color:var(--rae-day-4) !important; fill:var(--rae-day-4) !important;
 }
+/* GitHub renders separate desktop and mobile year lists. Scope the palette
+ * to these native controls, without changing their links or selected state. */
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame #year-list-container .js-profile-timeline-year-list {
+  background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--bgColor-default,Canvas)) !important;
+  border-radius:10px;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .Overlay {
+  background-color:color-mix(in srgb,var(--rae-bg) 22%,var(--bgColor-default,Canvas));
+  border-color:color-mix(in srgb,var(--rae-accent) 45%,var(--borderColor-default,GrayText));
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link {
+  color:color-mix(in srgb,var(--rae-accent) 18%,var(--fgColor-default,CanvasText));
+  border-radius:8px;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link:not(.selected):hover {
+  background-color:color-mix(in srgb,var(--rae-accent) 15%,var(--bgColor-default,Canvas));
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected {
+  background-color:var(--rae-accent) !important;
+  color:var(--rae-bg) !important;
+  font-weight:600;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected .ActionListItem-label,
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected .ActionListItem-visual {
+  color:var(--rae-bg) !important;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link:focus-visible {
+  outline:2px solid var(--rae-accent);
+  outline-offset:2px;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .ContributionCalendar-label,
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #js-contribution-activity time {
+  color:color-mix(in srgb,var(--rae-accent) 22%,var(--fgColor-default,CanvasText));
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere] main #js-contribution-activity h3.h6 > span.color-bg-default {
+  background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--bgColor-default,Canvas)) !important;
+  color:color-mix(in srgb,var(--rae-accent) 28%,var(--fgColor-default,CanvasText));
+}
+
 /* Keep high-contrast mode in charge of native surfaces and graph. */
 @media (forced-colors:active) {
   html[data-readme-art-native="github"][data-readme-art-everywhere] main,
@@ -71,4 +110,12 @@ html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-pro
     background-color:Canvas; border-color:CanvasText;
   }
   html[data-readme-art-native="github"][data-readme-art-everywhere] main img.avatar-user.width-full { box-shadow:none; }
+  html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected {
+    background-color:Highlight !important;
+    color:HighlightText !important;
+  }
+  html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected .ActionListItem-label,
+  html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link.selected .ActionListItem-visual {
+    color:HighlightText !important;
+  }
 }
