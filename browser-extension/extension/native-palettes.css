@@ -1,0 +1,27 @@
+/* Shared packaged ART contribution palettes and typography.
+ * Both native adapters consume these exact tokens. */
+html[data-readme-art-native="github"][data-readme-art-everywhere="blueprint"],
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere="blueprint"] {
+  --rae-day-0:#758ba2; --rae-day-1:#365a82; --rae-day-2:#377cbb; --rae-day-3:#4ba5e2; --rae-day-4:#80caff;
+  --rae-heading-font:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere="terminal"],
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere="terminal"] {
+  --rae-day-0:#607e6c; --rae-day-1:#20553c; --rae-day-2:#278652; --rae-day-3:#41b971; --rae-day-4:#77e4a4;
+  --rae-heading-font:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere="deco"],
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere="deco"] {
+  --rae-day-0:#7b7160; --rae-day-1:#795326; --rae-day-2:#b2833d; --rae-day-3:#d6a758; --rae-day-4:#f9d891;
+  --rae-heading-font:Georgia,"Times New Roman",serif;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere="midnight"],
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere="midnight"] {
+  --rae-day-0:#75738b; --rae-day-1:#504475; --rae-day-2:#7863b4; --rae-day-3:#967be4; --rae-day-4:#c2afff;
+  --rae-heading-font:system-ui,sans-serif;
+}
+html[data-readme-art-native="github"][data-readme-art-everywhere="paper"],
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere="paper"] {
+  --rae-day-0:#8f8579; --rae-day-1:#e5ae9a; --rae-day-2:#cf795c; --rae-day-3:#ae4934; --rae-day-4:#84281f;
+  --rae-heading-font:Arial,Helvetica,sans-serif;
+}
