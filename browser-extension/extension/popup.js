@@ -1,0 +1,53 @@
+(() => {
+  "use strict";
+  const art = globalThis.ReadmeArtEverywhere;
+  const status = document.getElementById("status");
+  let prefs = art.normalize(null);
+  let queue = Promise.resolve();
+  for (const provider of art.providers) {
+    const select = document.getElementById(provider + "-theme");
+    for (const [id, theme] of Object.entries(art.themes)) {
+      const option = document.createElement("option");
+      option.value = id;
+      option.textContent = theme.label;
+      select.append(option);
+    }
+  }
+  function render() {
+    for (const provider of art.providers) {
+      const pref = prefs[provider];
+      if (provider === "github") document.getElementById("github-follow").checked = pref.followProfile;
+      document.getElementById(provider + "-enabled").checked = pref.enabled;
+      document.getElementById(provider + "-theme").value = pref.theme;
+      const style = document.getElementById(provider + "-preview").style;
+      const theme = art.themes[pref.theme];
+      for (const key of ["bg", "fg", "accent"]) style.setProperty("--" + key, theme[key]);
+    }
+  }
+  function save(provider, key, value) {
+    prefs[provider][key] = value;
+    prefs = art.normalize(prefs);
+    render();
+    const snapshot = structuredClone(prefs);
+    status.textContent = "Saving…";
+    queue = queue.catch(() => {}).then(() => chrome.storage.local.set({ [art.storageKey]: snapshot }));
+    const current = queue;
+    current.then(() => { if (queue === current) status.textContent = "Saved on this device."; },
+      () => { if (queue === current) status.textContent = "Could not save. Reopen to retry."; });
+  }
+  chrome.storage.local.get(art.storageKey).then(value => {
+    prefs = art.normalize(value[art.storageKey]);
+    render();
+    for (const provider of art.providers) {
+      const enabled = document.getElementById(provider + "-enabled");
+      const theme = document.getElementById(provider + "-theme");
+      enabled.addEventListener("change", () => save(provider, "enabled", enabled.checked));
+      theme.addEventListener("change", () => save(provider, "theme", theme.value));
+      enabled.disabled = theme.disabled = false;
+    }
+    const follow = document.getElementById("github-follow");
+    follow.addEventListener("change", () => save("github", "followProfile", follow.checked));
+    follow.disabled = false;
+    status.textContent = "Changes apply to open profile pages.";
+  }).catch(() => { status.textContent = "Preferences unavailable. Reopen to retry."; });
+})();
