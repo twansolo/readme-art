@@ -193,3 +193,40 @@ test("native stylesheet covers all five presets and all five contribution levels
     assert.ok(part.includes('data-readme-art-native="github"') && part.includes("data-readme-art-everywhere"), part);
   }
 });
+
+test("explicit GitHub overview and historical contribution links preserve the theme", async () => {
+  const dates = "https://github.com/twansolo?tab=overview&from=2023-12-01&to=2023-12-31";
+  assert.deepEqual(plain(art.route(dates)), { provider: "github", username: "twansolo" });
+  assert.deepEqual(plain(art.route("https://github.com/twansolo?tab=overview")), { provider: "github", username: "twansolo" });
+  for (const tab of ["repositories", "stars", "projects", "packages", "contributions", "", "Overview", "overview&tab=repositories", "overview&tab=overview", "overview&view=activity"]) {
+    assert.equal(art.route("https://github.com/twansolo?tab=" + tab), null, tab);
+  }
+  assert.equal(art.route("https://gitlab.com/twansolo?tab=overview"), null);
+  const h = await harness("https://github.com/twansolo", { github: { enabled: true, theme: "paper", followProfile: true } }, true, [terminalMarker]);
+  const panel = h.surface.children[0];
+  h.navigate(dates);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
+  assert.equal(h.surface.children.length, 1);
+  assert.equal(h.surface.children[0], panel);
+  h.navigate("https://github.com/twansolo?tab=overview&from=2025-12-01&to=2025-12-31");
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
+  assert.equal(h.surface.children.length, 1);
+  h.navigate("https://github.com/twansolo?tab=repositories");
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(h.surface.children.length, 0);
+  h.navigate(dates);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  assert.equal(h.surface.children.length, 1);
+});
+test("native year controls bind to the active preset without changing navigation", () => {
+  const css = read("native-github.css");
+  assert.ok(css.includes("#year-list-container .js-profile-timeline-year-list"));
+  assert.ok(css.includes(".js-profile-timeline-year-list .js-year-link.selected"));
+  const selected = css.match(/\.js-year-link\.selected\s*\{([^}]+)\}/)?.[1] ?? "";
+  assert.ok(selected.includes("background-color:var(--rae-accent)"));
+  assert.ok(selected.includes("color:var(--rae-bg)"));
+  assert.ok(css.includes(".js-year-link:focus-visible"));
+  assert.ok(css.includes(".ContributionCalendar-label"));
+  assert.ok(css.includes("#js-contribution-activity h3.h6 > span.color-bg-default"));
+});
