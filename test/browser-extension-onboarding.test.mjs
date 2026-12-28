@@ -31,3 +31,11 @@ test('returning users retain their existing provider and preset choices',async()
  assert.equal(p.element('first-run').hidden,true);assert.equal(p.element('github-enabled').checked,true);
  assert.equal(p.element('github-theme').value,'paper');assert.equal(p.element('github-repositories').checked,true);assert.equal(p.element('gitlab-theme').value,'deco');assert.equal(p.writes.length,0);
 });
+
+test('popup asks by default, preserves never permission and clears choices separately',async()=>{
+ const p=await popup({github:{enabled:true,followProfile:true},gitlab:{enabled:true,followProfile:false}});
+ assert.equal(p.element('github-follow').value,'ask');
+ assert.equal(p.element('gitlab-follow').value,'personal');
+ await p.click('clear-profile-choices');
+ assert.deepEqual(JSON.parse(JSON.stringify(p.writes[0])),{'artEverywhere.profileChoices.v1':{}});
+});
