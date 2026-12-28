@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "README.art — ART Everywhere",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Customize GitHub and GitLab developer profiles locally with curated ART themes.",
   "permissions": ["storage"],
   "action": { "default_title": "ART Everywhere", "default_popup": "popup.html" },
