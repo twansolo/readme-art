@@ -113,3 +113,17 @@ Widgets are ordered components requiring a personal GitHub or GitLab profile wit
 | status | items (label, state) | 1–5 entries; active, maintained, planned, paused, archived; self-reported |
 
 No external media or custom code is executed or retrieved. The SVG is static; Markdown includes complete accessible text and links to specified public repository paths. Project visibility and ownership are not verified. Reusable community templates exclude project and link cards and reject URLs or HTML in remaining text. Guestbooks and live status integrations are not part of the portable format.
+
+### Artist Series contribution styles
+
+The updated compiler accepts ten additive style identifiers: `artist-van-gogh`,
+`artist-monet`, `artist-mondrian`, `artist-kandinsky`, `artist-klimt`,
+`artist-hokusai`, `artist-okeeffe`, `artist-rodin`, `artist-brancusi`, and
+`artist-michelangelo`. They are original generative studies, not reproductions.
+The chronological sequence of 53 weekly aggregates controls each composition;
+intensity is square-root normalized against the maximum week, with exact totals
+and per-week counts retained in SVG titles. Empty calendars show zero
+contributions; missing calendars are labeled explicitly. Their artwork palettes
+are intrinsic to the styles; the profile’s custom theme colors remain editable.
+Older compiler builds do not recognize these additive identifiers. Use a compiler
+built from the updated source for offline rendering.

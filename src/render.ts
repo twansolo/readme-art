@@ -1,3 +1,4 @@
+import {artistSvg,artistComposition,isArtistStyle,type ArtistStyle} from "./artists.js";
 import {renderExperienceSvg} from "./experience.js";
 import {safeHttps,validate} from "./parser.js";
 import {identityHandle,repositoryHandle,identityProvider,profileUrl,ArtError,type Calendar,type CompileOptions,type Document} from "./types.js";
@@ -40,6 +41,10 @@ function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
  }
  return weeks;
 }
+export function renderArtistCalendar(style:ArtistStyle,calendar:Calendar,label:string,repository=false):string{
+ if(!isArtistStyle(style)||typeof label!=="string")throw Error("Invalid artist artwork");
+ return artistSvg(style,counts(calendar,"live"),label,calendar.year,repository?"default-branch commits":"contributions");
+}
 export function renderSvg(input:Document,options:CompileOptions={}):string{
  const doc=validate(input),[bg,ink,accent]=colors[doc.theme];
  if(doc.experience){const component=doc.components.find(c=>c.type==="contribution-art");return renderExperienceSvg(doc,component?counts(options.calendar,component.year):null);}
@@ -57,12 +62,15 @@ export function renderSvg(input:Document,options:CompileOptions={}):string{
   else if(c.type==="contribution-art"){
    const data=counts(options.calendar,c.year);
    text(32,(repositoryHandle(doc.identity)?"DEFAULT-BRANCH COMMITS · ":"CONTRIBUTIONS · ")+(c.year==="live"?(options.calendar?.year??"LIVE"):c.year),18,accent);y+=28;
-   if(data){
+   if(isArtistStyle(c.style)){
+    parts.push(`<svg x="32" y="${y}" width="896" height="219" viewBox="0 0 900 220" data-artist="${c.style}" overflow="hidden">${artistComposition(c.style,data)}</svg>`);y+=240;
+    if(data){text(32,data.reduce((a,b)=>a+b,0)+(repositoryHandle(doc.identity)?" commits":" contributions"),16);y+=26;}
+   }else if(data){
     const high=Math.max(1,...data);
     data.forEach((n,i)=>{const h=Math.max(2,Math.round(Math.sqrt(n/high)*104));parts.push(`<rect x="${32+i*17}" y="${y+104-h}" width="13" height="${h}" rx="2" fill="${accent}" opacity="${n?1:0.18}"/>`);});y+=128;
     text(32,data.reduce((a,b)=>a+b,0)+(repositoryHandle(doc.identity)?" commits":" contributions"),16);y+=26;
    }else{lines("Calendar data not supplied",16);}
-   text(32,"Reference chart · requested "+c.style+" / "+c.palette,14);y+=26;
+   text(32,isArtistStyle(c.style)?"Artist Series · weekly activity":"Reference chart · requested "+c.style+" / "+c.palette,14);y+=26;
   }
   y+=16;
  }
