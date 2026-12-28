@@ -13,6 +13,8 @@ Live artwork of the public default\-branch commits in this repository, compiled 
 - [Explore the template registry](https://readme.commit.press/templates)
 <!-- ART:END -->
 
+[ART Everywhere repository theme](https://github.com/twansolo/readme-art#art-everywhere-repo-v1=142b42.20364c.e4f2ff.80caff.557a95.mono.8) · Enable published repository themes in the ART Everywhere browser extension (v0.5.0+).
+
 **Markdown is for documentation. ART is for expression.**
 
 Open draft specification, TypeScript reference compiler, and CLI for developer
