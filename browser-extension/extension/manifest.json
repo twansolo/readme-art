@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
   "name": "README.art — ART Everywhere",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Customize GitHub and GitLab developer profiles locally with curated ART themes.",
   "permissions": ["storage"],
   "action": { "default_title": "ART Everywhere", "default_popup": "popup.html" },
   "content_scripts": [{
     "matches": ["https://github.com/*", "https://gitlab.com/*"],
     "js": ["shared.js", "content.js"],
-    "css": ["profile.css", "native-github.css"],
+    "css": ["profile.css", "native-palettes.css", "native-github.css", "native-gitlab.css"],
     "run_at": "document_idle"
   }]
 }
