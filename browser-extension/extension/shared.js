@@ -58,7 +58,8 @@
         enabled: saved?.enabled === true,
         theme: typeof saved?.theme === "string" && Object.hasOwn(themes, saved.theme) ?
           saved.theme : "blueprint",
-        nativeTheme: saved?.nativeTheme !== false
+        nativeTheme: saved?.nativeTheme !== false,
+        repositoryThemes: saved?.repositoryThemes === true
       };
       result[provider].followProfile = saved?.followProfile !== false;
     }
