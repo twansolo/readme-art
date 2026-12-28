@@ -2,8 +2,14 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ART Everywhere</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-<header><div class="mark" aria-hidden="true">A.</div><div><h1>ART Everywhere</h1><p>README.art • local preview</p></div></header>
+<header><div class="mark" aria-hidden="true"><span class="parchment"></span><span class="parchment"></span><span class="parchment"></span><span class="blueprint"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="parchment"></span><span class="terracotta"></span><span class="terracotta"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="empty"></span><span class="empty"></span><span class="parchment"></span><span class="empty"></span><span class="terracotta"></span></div><div><h1>ART Everywhere</h1><p>README.art · your code, your canvas</p></div></header>
 <main id="settings">
+  <section id="first-run" class="first-run" aria-labelledby="welcome-title" hidden>
+    <h2 id="welcome-title">Make your first mark.</h2>
+    <p>Choose a platform to start with Blueprint, or explore settings first. Nothing is enabled until you choose.</p>
+    <div class="start-actions"><button type="button" data-start-provider="github">Enable GitHub</button><button type="button" data-start-provider="gitlab">Enable GitLab</button></div>
+    <button type="button" id="skip-welcome">Maybe later</button>
+  </section>
   <p class="intro">Make developer profiles your canvas. Choose a theme for each platform.</p>
   <section class="provider" data-provider="github">
     <div class="provider-heading"><h2>GitHub</h2><label class="toggle"><input type="checkbox" id="github-enabled" disabled> Enable</label></div>
@@ -25,7 +31,7 @@
   </section>
   <p id="status" role="status" aria-live="polite">Loading preferences…</p>
 </main>
-<footer>Only confirmed profile and repository overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a><a href="https://readme.commit.press/marketplace" target="_blank" rel="noopener noreferrer">Browse theme marketplace</a><a href="https://readme.commit.press/extension" target="_blank" rel="noopener noreferrer">Install and privacy information</a></footer>
+<footer>Only confirmed profile and repository overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a><a href="https://readme.commit.press/templates?collection=community" target="_blank" rel="noopener noreferrer">Browse community themes</a><a href="https://readme.commit.press/extension" target="_blank" rel="noopener noreferrer">Install and privacy information</a></footer>
 <script src="browser-theme-bridge.js"></script><script src="marketplace-bridge.js"></script><script src="shared.js"></script><script src="popup.js"></script>
 </body>
 </html>
