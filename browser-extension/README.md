@@ -20,7 +20,7 @@ On a GitHub profile, add a regular Markdown link in the profile README to your o
 
 Use the same link in your ART source when the README is generated. The extension reads only links in the recognized profile README container, checks the owner/repository against the current profile URL, and accepts only the five packaged theme IDs. It never fetches or follows those links. Wrong-owner links, unknown themes, and conflicting valid themes are ignored. Other tabs and repositories are unaffected.
 
-When GitHub customization is enabled, **Use profile owner’s published theme** is on by default. Turn it off to keep your personal preset. Profiles without a valid marker use the selected fallback. The marker is an explicit publication and can be removed at any time. Normal GitHub users still see an ordinary source link. GitLab uses personal presets; owner-published GitLab themes are not yet supported.
+When GitHub customization is enabled, **Use profile owner’s published theme** is on by default. Turn it off to keep your personal preset. Profiles without a valid marker use the selected fallback. The marker is an explicit publication and can be removed at any time. Normal GitHub users still see an ordinary source link. GitLab supports custom owner-published themes starting in 0.4.0.
 
 Five original preview presets: Blueprint, Terminal, Art Deco, Midnight, and Swiss Paper. These are extension-local prototypes, not claims of compatibility with the hosted studio's theme schema.
 
@@ -36,14 +36,14 @@ To update your unpacked install, replace the source folder with the new branch's
 
 Enable GitLab and **Style native profile and contributions** in the popup. It themes the profile surface, heading, avatar ring, personal project cards and native contribution calendar and legend. The shared packaged palette tokens are the same five presets used on GitHub. Native GitLab background tokens are blended rather than overriding site-wide foreground colors. Forced-colors mode retains native contribution colors. The adapter requires a single-segment GitLab.com URL and the confirmed `body[data-page="users:show"] main#content-body .user-profile` structure. It never applies to group or project pages, settings, or user activity tabs.
 
-The existing GitHub owner-published theme link remains GitHub-only. GitLab preferences are independent and local. No GitLab account/profile edits, API calls or additional permissions are necessary. Try the personal profile https://gitlab.com/ejordan418 and confirm palette parity, real calendar tooltips, card navigation, and cleanup. The previous twansolo GitLab alias redirects to ethan-arreya.
+The legacy preset link remains GitHub-only; custom Studio themes support both platforms. GitLab preferences are independent and local. No GitLab account/profile edits, API calls or additional permissions are necessary. Try the personal profile https://gitlab.com/ejordan418 and confirm palette parity, real calendar tooltips, card navigation, and cleanup. The previous twansolo GitLab alias redirects to ethan-arreya.
 
 ## Privacy and safety
 
 - Manifest V3, no dependencies, no externally loaded code or arbitrary CSS input.
 - Content scripts are restricted to github.com and gitlab.com; browsers may describe that access as the ability to read and change site data. Only single-segment profile overview routes with recognized DOM markers are modified.
 - Both providers start disabled. Preferences are stored using local extension storage, not transmitted or synchronized.
-- No account login, tokens, API requests, telemetry, repository access or page-content transmission. For GitHub, the extension reads only published theme link URLs in the rendered profile README; the only identity shown is the username from the current URL.
+- No account login, tokens, API requests, telemetry, repository access or page-content transmission. For both providers, the extension reads only published theme link URLs in the rendered profile README; the only identity shown is the username from the current URL.
 - Native links, contribution data, form controls and profile content are preserved. Disabling the extension or leaving an eligible profile removes the injected panel, surface outline, and native style gate.
 - Page markup can change; the adapter fails closed when its profile marker cannot be found. Enterprise/self-hosted domains are not supported.
 
@@ -57,7 +57,7 @@ Tests exercise manifest scope, theme allowlisting, owner-bound publication valid
 
 - 10.0: local theme preview and foundation (this branch).
 - 10.1: native GitHub surface customization (this branch); compiler integration and custom declarative designer bridge remain subsequent work.
-- 10.2: native GitLab overview styling and shared palette tokens (this branch); owner-published GitLab themes are future work.
+- 10.2: native GitLab overview styling and shared palette tokens (this branch); owner-published GitLab themes are introduced in 10.3.
 - 10.3: Creator Studio integration with explicitly published, versioned, validated declarative theme settings.
 - 10.4: repository-level customization.
 - 10.5: community theme discovery and consent-controlled cross-user rendering.
@@ -65,3 +65,11 @@ Tests exercise manifest scope, theme allowlisting, owner-bound publication valid
 - 10.7: Firefox compatibility and marketplace packaging/review.
 
 Do not send private profile/repository data to the hosted service. Cross-user themes must be explicitly published by the profile owner and rendered as bounded declarative values; never execute remote JavaScript, HTML, or arbitrary CSS. Treat published themes as untrusted data. Keep Phase 9 API changes out of this initial extension PR.
+
+## Creator Studio bridge (0.4.0)
+
+Design a custom palette, font and corner radius in https://readme.commit.press/creator-studio. Export README.art and add it to the main branch of your public personal username/username repository on GitHub or GitLab. Copy the generated ART Everywhere Markdown link into the profile README.md (replace any old theme markers), or download the themed README.md and SVG for a new profile. Review and commit through the provider. This is a credential-free publishing workflow; Studio does not push to your repository.
+
+Visitors with ART Everywhere enabled and owner themes turned on see the custom theme. The extension reads the rendered profile README only, validates the exact owner-bound source link, accepts five six-digit hex colors, an allowlisted font, and radius 0–24, and derives five contribution colors. Text and accent require 4.5:1 contrast against background and panel. Conflicting valid custom markers fall back to the legacy preset or personal theme. The v1 marker is a plain fragment, not code; it is never fetched. No permissions were added. GitHub legacy preset markers continue working.
+
+Manual acceptance: publish on twansolo and ejordan418, reload v0.4.0 in Brave, enable each provider and owner themes, confirm native profile and calendar styling, switch historical GitHub years, then disable owner themes and verify the local fallback. Unmodified provider pages and visitors without the extension retain the regular README.
