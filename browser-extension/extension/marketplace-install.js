@@ -15,7 +15,7 @@
   const theme=bridge.decode(packet.theme);
   notice=document.createElement("section");notice.className="readme-art-marketplace-install";notice.setAttribute("aria-label","ART Everywhere theme installation");
   const title=document.createElement("strong");title.textContent=packet.title+" · @"+packet.author;
-  const detail=document.createElement("p");detail.textContent="Install this MIT theme as your local "+(packet.provider==="github"?"GitHub":"GitLab")+" profile fallback. Published profile themes still take priority if enabled. Credit is supplied by the link; review it before installing.";
+  const detail=document.createElement("p");detail.textContent="Install this MIT theme as your local "+(packet.provider==="github"?"GitHub":"GitLab")+" profile fallback. Published profile themes may override this fallback only with visitor consent. Credit is supplied by the link; review it before installing.";
   const preview=document.createElement("div");preview.className="readme-art-marketplace-swatches";for(const color of [theme.background,theme.panel,theme.text,theme.accent,theme.border]){const swatch=document.createElement("span");swatch.style.backgroundColor=color;swatch.title=color;preview.append(swatch)}
   const button=document.createElement("button");button.type="button";button.textContent="Install theme";
   const status=document.createElement("p");status.setAttribute("role","status");
