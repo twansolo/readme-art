@@ -10,6 +10,7 @@ const content = read("content.js");
 const manifest = JSON.parse(read("manifest.json"));
 const context = vm.createContext({ URL });
 vm.runInContext(read("browser-theme-bridge.js"), context);
+vm.runInContext(read("marketplace-bridge.js"), context);
 vm.runInContext(shared, context);
 const art = context.ReadmeArtEverywhere;
 const plain = value => JSON.parse(JSON.stringify(value));
@@ -81,6 +82,7 @@ async function harness(url, saved, marked = true, hrefs = []) {
     setInterval(callback) { interval = callback; }
   });
   vm.runInContext(read("browser-theme-bridge.js"), sandbox);
+  vm.runInContext(read("marketplace-bridge.js"), sandbox);
   vm.runInContext(shared, sandbox);
   vm.runInContext(content, sandbox);
   await new Promise(resolve => setImmediate(resolve));
@@ -349,7 +351,7 @@ async function repositoryHarness(provider,path,initial,links){
   chrome:{storage:{local:{get:async()=>({[art.storageKey]:initial})},onChanged:{addListener:fn=>storageListener=fn}}},
   MutationObserver:class{constructor(fn){mutationListener=fn}observe(){}},addEventListener(){},
   setTimeout(fn){timers.push(fn);return timers.length},setInterval(fn){interval=fn}});
- for(const f of ["browser-theme-bridge.js","shared.js","repository-content.js"])vm.runInContext(read(f),sandbox);
+ for(const f of ["browser-theme-bridge.js","marketplace-bridge.js","shared.js","repository-content.js"])vm.runInContext(read(f),sandbox);
  await new Promise(r=>setImmediate(r));
  const flush=()=>{while(timers.length)timers.shift()()};flush();
  return {main,readme,change(prefs){storageListener({[art.storageKey]:{newValue:prefs}},"local");flush()},navigate(url){location.href=url;interval();flush()},publish(links){hrefs=links;mutationListener();flush()},marker(v){visible=v;mutationListener();flush()},meta(v){meta.setAttribute("content",v);mutationListener();flush()}};
@@ -374,4 +376,43 @@ test("repository themes are independent opt-in, reversible, and scoped to confir
   h.change({[provider]:{repositoryThemes:false}});assert.equal(h.main.styles.size,0);
   assert.equal(h.readme.getAttribute("data-readme-art-repository-readme"),undefined);
  }
+});
+
+test("marketplace installs validate exact bridge URL and credit, preserve owner precedence and other provider settings",async()=>{
+ const m=context.ARTMarketplace,b=context.ARTThemeBridge;
+ const theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
+ const packet=m.descriptor({id:"community-night-shift",title:"Night Shift",author:"twansolo",license:"MIT"},theme,"github");
+ const link=m.installLink(packet);
+ assert.deepEqual(plain(m.fromURL(link)),plain(packet));
+ for(const bad of [link.replace("github.com","evil.example"),link.replace("readme-art","other"),link.replace("#art-","?x=1#art-"),link.replace("github.com","evil@github.com")])assert.equal(m.fromURL(bad),null);
+ for(const altered of [{...packet,author:"<script>"},{...packet,license:"other"},{...packet,provider:"evil"},{...packet,theme:"url(evil)"}])assert.equal(m.validate(altered),null);
+ const install=art.normalize(m.install(art.normalize({gitlab:{enabled:true,theme:"deco"}}),packet));
+ assert.equal(install.github.enabled,true);assert.equal(install.gitlab.theme,"deco");assert.equal(install.github.installedTheme.author,"twansolo");
+ const h=await harness("https://github.com/twansolo",plain(install),true,[]);
+ assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+ assert.equal(h.surface.children[0].children[2].textContent,"Night Shift · @twansolo");
+ h.publish([terminalMarker]);assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"terminal");
+ h.change({...plain(install),github:{...plain(install.github),followProfile:false}});assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"custom");
+ h.change({github:{enabled:true,followProfile:false}});assert.equal(h.root.styles.size,0);
+ assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"blueprint");
+ assert.ok(read("marketplace-install.js").includes("event.isTrusted"));
+});
+
+test("marketplace confirmation never writes on page load or synthetic click",async()=>{
+ const m=context.ARTMarketplace,theme={background:"#081410",panel:"#10251c",text:"#d5f8dc",accent:"#8bff9f",border:"#2e7c60",font:"mono",radius:8};
+ const packet=m.descriptor({id:"community-night-shift",title:"Night Shift",author:"twansolo",license:"MIT"},theme,"gitlab");
+ class InstallElement extends Element {
+  addEventListener(_event,fn){this.click=fn}
+ }
+ const root=new InstallElement(),main=new InstallElement(),meta=new InstallElement();root.root=true;root.append(main);meta.setAttribute("content","twansolo/readme-art");
+ const timers=[];let writes=0,stored;
+ const sandbox=vm.createContext({URL,location:{href:m.installLink(packet)},document:{documentElement:root,querySelector:s=>s.startsWith("meta")?meta:main,createElement:()=>new InstallElement()},
+  chrome:{storage:{local:{get:async()=>({}),set:async data=>{stored=data;writes++}}}},MutationObserver:class{observe(){}},addEventListener(){},setInterval(){},setTimeout(fn){timers.push(fn);return timers.length}});
+ for(const f of ["browser-theme-bridge.js","marketplace-bridge.js","shared.js","marketplace-install.js"])vm.runInContext(read(f),sandbox);
+ timers.shift()();
+ const button=main.children[0].children[3];
+ assert.equal(writes,0);await button.click({isTrusted:false});assert.equal(writes,0);
+ await button.click({isTrusted:true});assert.equal(writes,1);
+ assert.equal(stored[art.storageKey].gitlab.installedTheme.author,"twansolo");
+ assert.equal(stored[art.storageKey].github.enabled,false);
 });
