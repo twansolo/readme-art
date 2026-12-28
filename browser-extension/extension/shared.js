@@ -62,6 +62,8 @@
         repositoryThemes: saved?.repositoryThemes === true
       };
       result[provider].followProfile = saved?.followProfile !== false;
+      const installed = globalThis.ARTMarketplace?.validate(saved?.installedTheme);
+      if (installed?.provider === provider) result[provider].installedTheme = installed;
     }
     return result;
   }
