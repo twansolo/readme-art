@@ -27,13 +27,13 @@ test("only exact supported HTTPS profile overview candidates", () => {
 
 test("preferences are opt-in and independently validated", () => {
   assert.deepEqual(plain(art.normalize(null)), {
-    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: false, theme: "blueprint", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true }
   });
   assert.deepEqual(plain(art.normalize({
     github: { enabled: true, theme: "deco", css: "body{}" },
     gitlab: { enabled: "true", theme: "__proto__" }
   })), {
-    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint" }
+    github: { enabled: true, theme: "deco", followProfile: true, nativeTheme: true }, gitlab: { enabled: false, theme: "blueprint", nativeTheme: true }
   });
 });
 
@@ -157,7 +157,7 @@ test("published Terminal applies for opted-in visitor and restores their persona
   assert.equal(h.surface.children.length, 1);
 });
 
-test("native GitHub styling is independently reversible and never enabled on GitLab", async () => {
+test("native styles are independently reversible and provider gates remain separate", async () => {
   const h = await harness("https://github.com/twansolo", { github: { enabled: true, theme: "terminal" } });
   assert.equal(h.root.getAttribute("data-readme-art-native"), "github");
   h.change({ github: { enabled: true, theme: "terminal", nativeTheme: false } });
@@ -175,13 +175,14 @@ test("native GitHub styling is independently reversible and never enabled on Git
   assert.equal(h.surface.children.length, 0);
   const gl = await harness("https://gitlab.com/twansolo", { gitlab: { enabled: true, theme: "terminal", nativeTheme: true } });
   assert.equal(gl.root.getAttribute("data-readme-art-everywhere"), "terminal");
-  assert.equal(gl.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(gl.root.getAttribute("data-readme-art-native"), "gitlab");
 });
 test("native stylesheet covers all five presets and all five contribution levels, scoped to GitHub", () => {
   const css = read("native-github.css");
   assert.ok(manifest.content_scripts[0].css.includes("native-github.css"));
+  const palettes = read("native-palettes.css");
   for (const theme of Object.keys(art.themes)) {
-    const block = css.match(new RegExp('data-readme-art-everywhere="' + theme + '"\\] \\{([^}]+)\\}'))?.[1];
+    const block = palettes.match(new RegExp('data-readme-art-everywhere="' + theme + '"\\] \\{([^}]+)\\}'))?.[1];
     assert.ok(block, theme);
     for (let level=0; level<5; level++) assert.ok(block.includes("--rae-day-" + level + ":"), theme + " level " + level);
   }
@@ -229,4 +230,52 @@ test("native year controls bind to the active preset without changing navigation
   assert.ok(css.includes(".js-year-link:focus-visible"));
   assert.ok(css.includes(".ContributionCalendar-label"));
   assert.ok(css.includes("#js-contribution-activity h3.h6 > span.color-bg-default"));
+});
+
+
+test("GitLab native theme is reversible and limited to confirmed user overviews", async () => {
+  assert.ok(content.includes("body[data-page='users:show'] main#content-body .user-profile"));
+  const h = await harness("https://gitlab.com/ejordan418", null);
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  h.change({ gitlab: { enabled: true, theme: "terminal" } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "gitlab");
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "terminal");
+  assert.equal(h.surface.children[0].children[1].textContent, "@ejordan418");
+  h.change({ gitlab: { enabled: true, theme: "paper", nativeTheme: false }, github: { enabled: true, theme: "deco" } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(h.root.getAttribute("data-readme-art-everywhere"), "paper");
+  assert.equal(h.surface.children.length, 1);
+  h.change({ gitlab: { enabled: true, theme: "midnight", nativeTheme: true } });
+  assert.equal(h.root.getAttribute("data-readme-art-native"), "gitlab");
+  for (const path of ["/ejordan418/README.art", "/users/ejordan418/activity", "/groups/commitpress-group", "/-/profile"]) {
+    h.navigate("https://gitlab.com" + path);
+    assert.equal(h.root.getAttribute("data-readme-art-native"), undefined, path);
+    assert.equal(h.surface.children.length, 0, path);
+    h.navigate("https://gitlab.com/ejordan418");
+    assert.equal(h.root.getAttribute("data-readme-art-native"), "gitlab");
+  }
+  h.navigate("https://gitlab.com/commitpress-group");
+  h.mutate(null);
+  assert.equal(h.root.getAttribute("data-readme-art-native"), undefined);
+  assert.equal(h.surface.children.length, 0);
+});
+
+test("GitLab native CSS is scoped to confirmed overview and reuses all five palette levels", () => {
+  const css = read("native-gitlab.css");
+  const palettes = read("native-palettes.css");
+  assert.ok(manifest.content_scripts[0].css.includes("native-palettes.css"));
+  assert.ok(manifest.content_scripts[0].css.includes("native-gitlab.css"));
+  for (const theme of Object.keys(art.themes)) {
+    assert.ok(palettes.includes('data-readme-art-native="github"][data-readme-art-everywhere="' + theme + '"]'));
+    assert.ok(palettes.includes('data-readme-art-native="gitlab"][data-readme-art-everywhere="' + theme + '"]'));
+  }
+  for (let i=0;i<5;i++) {
+    assert.ok(css.includes(".contrib-calendar-root .user-contribution-graph-cell-" + i));
+    assert.ok(css.includes("var(--rae-day-" + i + ")"));
+  }
+  const selectors = css.replace(/\/\*[\s\S]*?\*\//g, "").match(/[^{}]+(?=\{)/g).map(s=>s.trim()).filter(s=>!s.startsWith("@media"));
+  for (const selector of selectors) for (const part of selector.split(",")) {
+    assert.ok(part.includes('data-readme-art-native="gitlab"') && part.includes('data-readme-art-everywhere') && part.includes('body[data-page="users:show"] main#content-body .user-profile'), part);
+  }
+  assert.ok(read("popup.html").includes('id="gitlab-native"'));
 });
