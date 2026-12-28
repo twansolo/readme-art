@@ -61,11 +61,49 @@
         nativeTheme: saved?.nativeTheme !== false,
         repositoryThemes: saved?.repositoryThemes === true
       };
-      result[provider].followProfile = saved?.followProfile !== false;
+      const mode = saved?.ownerThemeMode;
+      result[provider].ownerThemeMode = ["ask", "always", "personal"].includes(mode) ? mode :
+        saved?.followProfile === false ? "personal" : "ask";
       const installed = globalThis.ARTMarketplace?.validate(saved?.installedTheme);
       if (installed?.provider === provider) result[provider].installedTheme = installed;
     }
     return result;
   }
-  globalThis.ReadmeArtEverywhere = Object.freeze({ themes, providers, route, publishedTheme, normalize, storageKey: "artEverywhere.preferences.v1" });
+  function profileKey(page) {
+    if (!page || !providers.includes(page.provider) || !globalThis.ARTThemeBridge.repository(page.provider, page.username)) return null;
+    return page.provider + ":" + (page.provider === "github" ? page.username.toLowerCase() : page.username);
+  }
+  function normalizeChoices(value) {
+    const entries = [];
+    for (const [key, choice] of Object.entries(value && typeof value === "object" ? value : {})) {
+      const match = /^(github|gitlab):([a-z0-9_.-]{1,255})$/i.exec(key);
+      if (!match || profileKey({provider:match[1],username:match[2]}) !== key || typeof choice !== "string") continue;
+      if (choice === "personal" || choice === "native" ||
+          (choice.startsWith("preset:") && Object.hasOwn(themes, choice.slice(7))) ||
+          (choice.startsWith("owner:preset:") && Object.hasOwn(themes, choice.slice(13))) ||
+          (choice.startsWith("owner:custom:") && globalThis.ARTThemeBridge.decode(choice.slice(13)))) entries.push([key, choice]);
+    }
+    return Object.fromEntries(entries.slice(-100));
+  }
+  function discover(page, hrefs) {
+    const variants = new Map();
+    for (const href of hrefs) {
+      const theme = globalThis.ARTThemeBridge.parseLink(page, href);
+      if (theme) variants.set("custom:" + globalThis.ARTThemeBridge.encode(theme), theme);
+      const preset = publishedTheme(page, [href]);
+      if (preset) variants.set("preset:" + preset, null);
+    }
+    if (variants.size !== 1) return null;
+    const [fingerprint, custom] = [...variants][0];
+    return { fingerprint, custom, theme: custom ? "custom" : fingerprint.slice(7) };
+  }
+  function resolveProfile(pref, choice, published) {
+    if (choice === "native") return "native";
+    if (choice?.startsWith("preset:")) return choice;
+    if (pref.ownerThemeMode === "personal" || choice === "personal") return "personal";
+    if (published && (choice === "owner:" + published.fingerprint ||
+      (!choice && pref.ownerThemeMode === "always"))) return "owner";
+    return "personal";
+  }
+  globalThis.ReadmeArtEverywhere = Object.freeze({ themes, providers, route, publishedTheme, normalize, profileKey, normalizeChoices, discover, resolveProfile, profileChoicesKey: "artEverywhere.profileChoices.v1", storageKey: "artEverywhere.preferences.v1" });
 })();
