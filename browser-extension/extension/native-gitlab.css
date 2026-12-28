@@ -1,0 +1,54 @@
+/*
+ * Phase 10.2: GitLab.com native user overview styling.
+ * Every selector requires the active provider/preset gate and confirmed
+ * users:show markup. Never recolor GitLab global navigation, project rows,
+ * group pages, modals, or unrelated .gl-card elements outside the profile.
+ */
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile {
+  background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--gl-background-color-default,Canvas));
+  border-radius:12px;
+}
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-header h1 {
+  font-family:var(--rae-heading-font);
+}
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-image img.gl-avatar {
+  box-shadow:0 0 0 3px var(--rae-accent),0 0 0 7px color-mix(in srgb,var(--rae-accent) 28%,transparent);
+}
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-content .gl-card {
+  background-color:color-mix(in srgb,var(--rae-bg) 22%,var(--gl-background-color-subtle,var(--gl-background-color-default,Canvas)));
+  box-shadow:inset 3px 0 0 var(--rae-accent),inset 0 0 0 1px color-mix(in srgb,var(--rae-accent) 35%,var(--gl-border-color-default,GrayText));
+}
+html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root {
+  background-color:color-mix(in srgb,var(--rae-bg) 15%,var(--gl-background-color-default,Canvas));
+  border-radius:10px;
+}
+/* GitLab exposes the same cell-level class on buttons and legend swatches.
+ * Keep button geometry, native hover/focus handlers and aria labels intact. */
+@media (forced-colors: none) {
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root .user-contribution-graph-cell-0 {
+    background-color:color-mix(in srgb,var(--rae-day-0) 22%,var(--gl-background-color-default,Canvas)) !important;
+  }
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root .user-contribution-graph-cell-1 {
+    background-color:var(--rae-day-1) !important;
+  }
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root .user-contribution-graph-cell-2 {
+    background-color:var(--rae-day-2) !important;
+  }
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root .user-contribution-graph-cell-3 {
+    background-color:var(--rae-day-3) !important;
+  }
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root .user-contribution-graph-cell-4 {
+    background-color:var(--rae-day-4) !important;
+  }
+}
+@media (forced-colors: active) {
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile,
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-content .gl-card,
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root {
+    background-color:Canvas;
+  }
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-image img.gl-avatar,
+  html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-content .gl-card {
+    box-shadow:none;
+  }
+}
