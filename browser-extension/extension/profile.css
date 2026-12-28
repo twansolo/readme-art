@@ -4,12 +4,12 @@ html[data-readme-art-everywhere="terminal"] { --rae-bg:#10231b; --rae-fg:#e2ffe7
 html[data-readme-art-everywhere="deco"] { --rae-bg:#211e23; --rae-fg:#fff3d6; --rae-accent:#e3b870; --rae-pattern:repeating-conic-gradient(from -25deg at 90% 110%,transparent 0 10deg,#e3b87029 10deg 11deg); --rae-size:auto; }
 html[data-readme-art-everywhere="midnight"] { --rae-bg:#211d3d; --rae-fg:#f2edff; --rae-accent:#b9a5ff; --rae-pattern:radial-gradient(#b9a5ff40 1px,transparent 1px); --rae-size:17px 17px; }
 html[data-readme-art-everywhere="paper"] { --rae-bg:#f4f0e7; --rae-fg:#202325; --rae-accent:#a32c22; --rae-pattern:linear-gradient(90deg,transparent 90%,#a32c2215 90%); --rae-size:36px 36px; }
-html[data-readme-art-everywhere] [data-readme-art-surface] { border-radius: 12px; outline: 2px solid var(--rae-accent); outline-offset: 4px; }
+html[data-readme-art-everywhere] [data-readme-art-surface] { border-radius: var(--rae-radius,12px); outline: 2px solid var(--rae-accent); outline-offset: 4px; }
 html[data-readme-art-everywhere] .readme-art-everywhere-panel {
   box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
   min-height: 130px; justify-content: center; overflow-wrap: anywhere;
-  margin: 0 0 16px; padding: 19px; border: 1px solid var(--rae-accent);
-  border-radius: 10px; background-color: var(--rae-bg);
+  margin: 0 0 16px; padding: 19px; border: 1px solid var(--rae-border,var(--rae-accent));
+  border-radius: var(--rae-radius,10px); background-color: var(--rae-panel,var(--rae-bg));
   background-image: var(--rae-pattern); background-size: var(--rae-size);
   color: var(--rae-fg); font: 500 13px/1.4 system-ui, sans-serif;
 }
@@ -19,3 +19,5 @@ html[data-readme-art-everywhere] .readme-art-everywhere-detail { color: var(--ra
 html[data-readme-art-everywhere="terminal"] .readme-art-everywhere-name { font-family: ui-monospace, monospace; }
 html[data-readme-art-everywhere="deco"] .readme-art-everywhere-name { font-family: Georgia, serif; }
 html[data-readme-art-everywhere="paper"] .readme-art-everywhere-name { letter-spacing: -.05em; }
+
+html[data-readme-art-everywhere="custom"] .readme-art-everywhere-name { font-family: var(--rae-heading-font); }
