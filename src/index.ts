@@ -1,3 +1,4 @@
+export {ART_DNA_VERSION,ARTIST_RENDERER_VERSION,artistDNA,normalizeCalendar,type ArtistDNA,type ActivityMetric} from "./dna.js";
 export * from "./types.js";
 export {hostedAsset} from "./hosted.js";
 export {schema} from "./schema.js";

@@ -1,3 +1,4 @@
+import {normalizeCalendar,artistSeed} from "./dna.js";
 import {artistSvg,artistComposition,isArtistStyle,type ArtistStyle} from "./artists.js";
 import {renderExperienceSvg} from "./experience.js";
 import {safeHttps,validate} from "./parser.js";
@@ -31,23 +32,15 @@ export function renderMarkdown(input:Document,options:CompileOptions={}):string 
  return (doc.experience&&!["0.5","0.6"].includes(doc.version)?"![Profile experience for "+md(identity.name??handle)+"](./art.svg)\n\n":"")+sections.filter(Boolean).join("\n\n")+"\n";
 }
 function counts(calendar:Calendar|undefined,year:number|"live"):number[]|null{
- if(!calendar)return null;
- if(!Number.isInteger(calendar.year)||calendar.year<2007||calendar.year>9999||(year!=="live"&&year!==calendar.year)||calendar.days.length>366)throw new ArtError([{path:"calendar",message:"invalid or mismatched calendar year"}]);
- const weeks=Array<number>(53).fill(0);const seen=new Set<string>();
- for(const [date,n] of calendar.days){
-  const stamp=Date.parse(date+"T00:00:00Z");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==date||!date.startsWith(String(calendar.year)+"-")||!Number.isSafeInteger(n)||n<0||n>1000000||seen.has(date))throw new ArtError([{path:"calendar.days",message:"invalid, duplicate, or out-of-year day"}]);
-  seen.add(date);weeks[Math.floor((stamp-Date.UTC(calendar.year,0,1))/86400000/7)]+=n;
- }
- return weeks;
+ return calendar?normalizeCalendar(calendar,year).weeks:null;
 }
 export function renderArtistCalendar(style:ArtistStyle,calendar:Calendar,label:string,repository=false):string{
  if(!isArtistStyle(style)||typeof label!=="string")throw Error("Invalid artist artwork");
- return artistSvg(style,counts(calendar,"live"),label,calendar.year,repository?"default-branch commits":"contributions");
+ return artistSvg(style,counts(calendar,"live"),label,calendar.year,repository?"default-branch commits":"contributions",artistSeed(calendar,style,repository?"default-branch commits":"contributions"));
 }
 export function renderSvg(input:Document,options:CompileOptions={}):string{
  const doc=validate(input),[bg,ink,accent]=colors[doc.theme];
- if(doc.experience){const component=doc.components.find(c=>c.type==="contribution-art");return renderExperienceSvg(doc,component?counts(options.calendar,component.year):null);}
+ if(doc.experience){const component=doc.components.find(c=>c.type==="contribution-art");return renderExperienceSvg(doc,component?counts(options.calendar,component.year):null,options.calendar&&component&&isArtistStyle(component.style)?artistSeed(options.calendar,component.style,repositoryHandle(doc.identity)?"default-branch commits":"contributions"):undefined);}
  const handle=repositoryHandle(doc.identity)??"@"+identityHandle(doc.identity);
  let y=44;const parts:string[]=[];
  const text=(x:number,v:string,size=20,color=ink)=>parts.push(`<text x="${x}" y="${y}" font-family="monospace" font-size="${size}" fill="${color}">${xml(v)}</text>`);
@@ -63,7 +56,7 @@ export function renderSvg(input:Document,options:CompileOptions={}):string{
    const data=counts(options.calendar,c.year);
    text(32,(repositoryHandle(doc.identity)?"DEFAULT-BRANCH COMMITS · ":"CONTRIBUTIONS · ")+(c.year==="live"?(options.calendar?.year??"LIVE"):c.year),18,accent);y+=28;
    if(isArtistStyle(c.style)){
-    parts.push(`<svg x="32" y="${y}" width="896" height="219" viewBox="0 0 900 220" data-artist="${c.style}" overflow="hidden">${artistComposition(c.style,data)}</svg>`);y+=240;
+    parts.push(`<svg x="32" y="${y}" width="896" height="219" viewBox="0 0 900 220" data-artist="${c.style}" overflow="hidden">${artistComposition(c.style,data,options.calendar?artistSeed(options.calendar,c.style,repositoryHandle(doc.identity)?"default-branch commits":"contributions"):undefined)}</svg>`);y+=240;
     if(data){text(32,data.reduce((a,b)=>a+b,0)+(repositoryHandle(doc.identity)?" commits":" contributions"),16);y+=26;}
    }else if(data){
     const high=Math.max(1,...data);
