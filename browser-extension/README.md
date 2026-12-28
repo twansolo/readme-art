@@ -93,3 +93,7 @@ The marketplace install descriptor contains a bounded theme, community ID, plain
 Run `node browser-extension/scripts/package.mjs` on Node.js 24 to build reproducible Chromium (Chrome/Brave/Edge) and Firefox ZIPs with a root-level manifest, generated toolbar/store icons, MIT license and SHA-256 checksums. The browser-specific Firefox manifest uses a stable add-on ID, Firefox 140 minimum, and data-collection declaration of none. The Chromium package targets Chrome 120+. Both use the same code and unchanged permissions.
 
 CI builds and checks the archives automatically, including pull requests; it does not publish or sign them. See [release checklist](store/RELEASE.md), [listing draft](store/LISTING.md), and [extension privacy policy](PRIVACY.md). `python browser-extension/scripts/store-assets.py` optionally generates original promo art with Pillow. Actual current-version browser screenshots, manual browser acceptance, store registration, signing and review remain required before public distribution.
+
+## Phase 10.8 — launch candidate v0.8.0
+
+First-run quick start is local and opt-in. A new install can enable GitHub or GitLab independently, or choose Maybe later; returning users keep their existing preferences. The toolbar icon and popup use the README.art Midnight brand. No additional permissions, background service worker, remote code or telemetry. The submitted v0.7.0 store package stays unchanged; publish this candidate only after the current review and live testing.

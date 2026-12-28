@@ -3,6 +3,7 @@
   const storage = globalThis.browser?.storage || globalThis.chrome.storage;
   const art = globalThis.ReadmeArtEverywhere;
   const status = document.getElementById("status");
+  const welcome = document.getElementById("first-run");
   let prefs = art.normalize(null);
   let queue = Promise.resolve();
   for (const provider of art.providers) {
@@ -34,7 +35,11 @@
   function save(provider, key, value) {
     if (key === "theme" || key === "removeInstalled") delete prefs[provider].installedTheme;
     if (key !== "removeInstalled") prefs[provider][key] = value;
+    persist();
+  }
+  function persist() {
     prefs = art.normalize(prefs);
+    welcome.hidden = true;
     render();
     const snapshot = structuredClone(prefs);
     status.textContent = "Saving…";
@@ -44,8 +49,19 @@
       () => { if (queue === current) status.textContent = "Could not save. Reopen to retry."; });
   }
   storage.local.get(art.storageKey).then(value => {
-    prefs = art.normalize(value[art.storageKey]);
+    const saved = value[art.storageKey];
+    prefs = art.normalize(saved);
     render();
+    // Only a fresh installation gets this prompt. Dismissal persists disabled defaults.
+    welcome.hidden = saved !== undefined && saved !== null;
+    for (const button of document.querySelectorAll("[data-start-provider]")) {
+      button.addEventListener("click", () => {
+        const provider = button.dataset.startProvider;
+        if (!art.providers.includes(provider)) return;
+        save(provider, "enabled", true);
+      });
+    }
+    document.getElementById("skip-welcome").addEventListener("click", persist);
     for (const provider of art.providers) {
       const enabled = document.getElementById(provider + "-enabled");
       const theme = document.getElementById(provider + "-theme");
