@@ -1,6 +1,6 @@
 {
   "registryVersion": "1.0.0",
-  "artVersion": "0.1",
+  "artVersion": "0.5",
   "license": "MIT",
   "templates": [
     {
@@ -457,6 +457,386 @@
           {
             "type": "text",
             "text": "Building thoughtful software in public."
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-van-gogh",
+      "title": "Vincent van Gogh",
+      "category": "Artist Series",
+      "description": "Post-Impressionism: midnight indigo, cobalt and luminous ochre; an expressive constellation of activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "midnight",
+        "experience": {
+          "preset": "deco",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#101d3d",
+            "panel": "#1b2c57",
+            "text": "#fff3cb",
+            "accent": "#f4cd5b",
+            "border": "#5279ba",
+            "font": "serif",
+            "radius": 5
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "constellation",
+            "palette": "midnight",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-monet",
+      "title": "Claude Monet",
+      "category": "Artist Series",
+      "description": "Impressionism: misty lilac, garden greens and soft rose; flowing activity in a light, airy composition.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#dce8e5",
+            "panel": "#f5f4eb",
+            "text": "#30443e",
+            "accent": "#496966",
+            "border": "#a7bdb3",
+            "font": "serif",
+            "radius": 22
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "current",
+            "palette": "alpine",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-mondrian",
+      "title": "Piet Mondrian",
+      "category": "Artist Series",
+      "description": "De Stijl: crisp ivory, primary red and ink-black lines; a deliberately orthogonal profile.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#f9f6e9",
+            "panel": "#ffffff",
+            "text": "#161616",
+            "accent": "#a32228",
+            "border": "#171717",
+            "font": "sans",
+            "radius": 0
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "matrix",
+            "palette": "oxide",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-kandinsky",
+      "title": "Wassily Kandinsky",
+      "category": "Artist Series",
+      "description": "Abstract art: violet, electric gold and bold geometric rhythm.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "midnight",
+        "experience": {
+          "preset": "cyberpunk",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#24193c",
+            "panel": "#392653",
+            "text": "#fcf4df",
+            "accent": "#ffcc58",
+            "border": "#a689c4",
+            "font": "sans",
+            "radius": 12
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "prism",
+            "palette": "orchid",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-klimt",
+      "title": "Gustav Klimt",
+      "category": "Artist Series",
+      "description": "Vienna Secession: burnished gold, dark olive and jewel-like ornaments in a formal frame.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "midnight",
+        "experience": {
+          "preset": "deco",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#28251a",
+            "panel": "#3b3323",
+            "text": "#fff3d5",
+            "accent": "#eed189",
+            "border": "#a98644",
+            "font": "serif",
+            "radius": 0
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "loom",
+            "palette": "oxide",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-hokusai",
+      "title": "Katsushika Hokusai",
+      "category": "Artist Series",
+      "description": "Ukiyo-e: indigo ink, warm rice paper and a restrained vermilion accent; wave-like activity.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "stacked",
+          "custom": {
+            "background": "#e9e0c8",
+            "panel": "#f9f2e0",
+            "text": "#152e45",
+            "accent": "#9f3925",
+            "border": "#3d617d",
+            "font": "serif",
+            "radius": 0
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "current",
+            "palette": "atlantic",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-okeeffe",
+      "title": "Georgia O’Keeffe",
+      "category": "Artist Series",
+      "description": "American modernism: warm desert clay, dusty rose and broad organic forms.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#eacdb8",
+            "panel": "#fff0e4",
+            "text": "#50312c",
+            "accent": "#923d43",
+            "border": "#bc887e",
+            "font": "serif",
+            "radius": 24
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "terrain",
+            "palette": "oxide",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-rodin",
+      "title": "Auguste Rodin",
+      "category": "Artist Series",
+      "description": "Sculpture: deep patinated bronze and stone, with muscular contrasts and a weighty frame.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "midnight",
+        "experience": {
+          "preset": "deco",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#202b29",
+            "panel": "#303e38",
+            "text": "#f2ead9",
+            "accent": "#c4aa79",
+            "border": "#677f70",
+            "font": "serif",
+            "radius": 3
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "architect",
+            "palette": "graphite",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-brancusi",
+      "title": "Constantin Brâncuși",
+      "category": "Artist Series",
+      "description": "Modernist sculpture: polished brass, ivory and streamlined, rounded forms.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "stacked",
+          "custom": {
+            "background": "#ece4d2",
+            "panel": "#fffaf0",
+            "text": "#38301f",
+            "accent": "#7c5a20",
+            "border": "#b6a27b",
+            "font": "sans",
+            "radius": 24
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "orbit",
+            "palette": "paper",
+            "year": "live"
+          }
+        ]
+      }
+    },
+    {
+      "id": "artist-michelangelo",
+      "title": "Michelangelo",
+      "category": "Artist Series",
+      "description": "High Renaissance sculpture: Carrara marble, charcoal and warm umber in a classical editorial arrangement.",
+      "document": {
+        "format": "readme-art",
+        "version": "0.5",
+        "theme": "paper",
+        "experience": {
+          "preset": "minimal",
+          "layout": "dashboard",
+          "custom": {
+            "background": "#e4e0d9",
+            "panel": "#faf8f3",
+            "text": "#34302d",
+            "accent": "#7a503a",
+            "border": "#9e9691",
+            "font": "serif",
+            "radius": 2
+          }
+        },
+        "identity": {
+          "github": "octocat"
+        },
+        "components": [
+          {
+            "type": "identity"
+          },
+          {
+            "type": "contribution-art",
+            "style": "blueprint",
+            "palette": "paper",
+            "year": "live"
           }
         ]
       }
