@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ART Everywhere</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header><div class="mark" aria-hidden="true">A.</div><div><h1>ART Everywhere</h1><p>README.art • local preview</p></div></header>
+<main id="settings">
+  <p class="intro">Make developer profiles your canvas. Choose a theme for each platform.</p>
+  <section class="provider" data-provider="github">
+    <div class="provider-heading"><h2>GitHub</h2><label class="toggle"><input type="checkbox" id="github-enabled" disabled> Enable</label></div>
+    <label for="github-theme">Theme</label><select id="github-theme" disabled></select>
+    <div class="preview" id="github-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
+  </section>
+  <section class="provider" data-provider="gitlab">
+    <div class="provider-heading"><h2>GitLab</h2><label class="toggle"><input type="checkbox" id="gitlab-enabled" disabled> Enable</label></div>
+    <label for="gitlab-theme">Theme</label><select id="gitlab-theme" disabled></select>
+    <div class="preview" id="gitlab-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
+  </section>
+  <p id="status" role="status" aria-live="polite">Loading preferences…</p>
+</main>
+<footer>Only confirmed profile overview pages. Preferences stay on this device. <a href="https://readme.commit.press/" target="_blank" rel="noopener noreferrer">Open ART Studio</a></footer>
+<script src="shared.js"></script><script src="popup.js"></script>
+</body>
+</html>
