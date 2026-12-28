@@ -6,7 +6,7 @@
  */
 html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile {
   background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--gl-background-color-default,Canvas));
-  border-radius:12px;
+  border-radius:var(--rae-radius,12px);
 }
 html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-header h1 {
   font-family:var(--rae-heading-font);
@@ -15,12 +15,12 @@ html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page
   box-shadow:0 0 0 3px var(--rae-accent),0 0 0 7px color-mix(in srgb,var(--rae-accent) 28%,transparent);
 }
 html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .user-profile-content .gl-card {
-  background-color:color-mix(in srgb,var(--rae-bg) 22%,var(--gl-background-color-subtle,var(--gl-background-color-default,Canvas)));
+  background-color:color-mix(in srgb,var(--rae-panel,var(--rae-bg)) 22%,var(--gl-background-color-subtle,var(--gl-background-color-default,Canvas)));
   box-shadow:inset 3px 0 0 var(--rae-accent),inset 0 0 0 1px color-mix(in srgb,var(--rae-accent) 35%,var(--gl-border-color-default,GrayText));
 }
 html[data-readme-art-native="gitlab"][data-readme-art-everywhere] body[data-page="users:show"] main#content-body .user-profile .contrib-calendar-root {
   background-color:color-mix(in srgb,var(--rae-bg) 15%,var(--gl-background-color-default,Canvas));
-  border-radius:10px;
+  border-radius:var(--rae-radius,10px);
 }
 /* GitLab exposes the same cell-level class on buttons and legend swatches.
  * Keep button geometry, native hover/focus handlers and aria labels intact. */
