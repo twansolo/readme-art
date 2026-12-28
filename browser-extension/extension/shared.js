@@ -60,7 +60,7 @@
           saved.theme : "blueprint",
         nativeTheme: saved?.nativeTheme !== false
       };
-      if (provider === "github") result[provider].followProfile = saved?.followProfile !== false;
+      result[provider].followProfile = saved?.followProfile !== false;
     }
     return result;
   }

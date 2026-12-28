@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const art = globalThis.ReadmeArtEverywhere;
+  const bridge = globalThis.ARTThemeBridge;
   const root = document.documentElement;
   const attr = "data-readme-art-everywhere";
   const nativeAttr = "data-readme-art-native";
@@ -13,7 +14,12 @@
   let target = null;
   let applied = "";
   let timer = null;
+  const previousStyles = new Map();
   function clear() {
+    for (const [name, [value, priority]] of previousStyles) {
+      if (value) root.style.setProperty(name, value, priority); else root.style.removeProperty(name);
+    }
+    previousStyles.clear();
     root.removeAttribute(attr);
     root.removeAttribute(nativeAttr);
     target?.removeAttribute("data-readme-art-surface");
@@ -27,17 +33,27 @@
     const surface = page && pref.enabled && document.querySelector(selectors[page.provider]);
     if (!surface) { clear(); return; }
     let published = null;
-    if (page.provider === "github" && pref.followProfile) {
-      const links = document.querySelectorAll("#user-profile-frame article.markdown-body.entry-content a[href]");
-      published = art.publishedTheme(page, Array.from(links, link => link.getAttribute("href")));
+    let custom = null;
+    if (pref.followProfile) {
+      const selector = page.provider === "github" ? "#user-profile-frame article.markdown-body.entry-content a[href]" :
+        "body[data-page='users:show'] main#content-body .user-profile .profile-readme-wrapper .profile-readme article.readme-holder .js-markup-content.md a[href]";
+      const hrefs = Array.from(document.querySelectorAll(selector), link => link.getAttribute("href"));
+      custom = bridge.resolve(page, hrefs);
+      published = custom ? "custom" : art.publishedTheme(page, hrefs);
     }
     const theme = published || pref.theme;
     const native = pref.nativeTheme;
-    const key = [page.provider, page.username, theme, published ? "published" : "local", native ? "native" : "panel"].join(":");
+    const key = [page.provider, page.username, theme, custom ? bridge.encode(custom) : "", published ? "published" : "local", native ? "native" : "panel"].join(":");
     if (applied === key && target === surface && panel?.isConnected) return;
     clear();
     target = surface;
     applied = key;
+    if (custom) {
+      for (const [name, value] of Object.entries(bridge.tokens(custom))) {
+        previousStyles.set(name, [root.style.getPropertyValue(name), root.style.getPropertyPriority(name)]);
+        root.style.setProperty(name, value);
+      }
+    }
     root.setAttribute(attr, theme);
     if (native) root.setAttribute(nativeAttr, page.provider);
     surface.setAttribute("data-readme-art-surface", "");
@@ -52,7 +68,7 @@
     name.textContent = "@" + page.username;
     const detail = document.createElement("span");
     detail.className = "readme-art-everywhere-detail";
-    detail.textContent = art.themes[theme].label;
+    detail.textContent = custom ? "Creator Studio theme" : art.themes[theme].label;
     panel.append(eyebrow, name, detail);
     surface.prepend(panel);
   }
