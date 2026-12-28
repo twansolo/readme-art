@@ -24,25 +24,31 @@
     const pref = page && prefs[page.provider];
     const surface = page && pref.enabled && document.querySelector(selectors[page.provider]);
     if (!surface) { clear(); return; }
-    const key = [page.provider, page.username, pref.theme].join(":");
+    let published = null;
+    if (page.provider === "github" && pref.followProfile) {
+      const links = document.querySelectorAll("#user-profile-frame article.markdown-body.entry-content a[href]");
+      published = art.publishedTheme(page, Array.from(links, link => link.getAttribute("href")));
+    }
+    const theme = published || pref.theme;
+    const key = [page.provider, page.username, theme, published ? "published" : "local"].join(":");
     if (applied === key && target === surface && panel?.isConnected) return;
     clear();
     target = surface;
     applied = key;
-    root.setAttribute(attr, pref.theme);
+    root.setAttribute(attr, theme);
     surface.setAttribute("data-readme-art-surface", "");
     panel = document.createElement("section");
     panel.className = "readme-art-everywhere-panel";
-    panel.setAttribute("aria-label", "Local README.art theme preview");
+    panel.setAttribute("aria-label", published ? "Published README.art profile theme" : "Local README.art theme preview");
     const eyebrow = document.createElement("span");
     eyebrow.className = "readme-art-everywhere-eyebrow";
-    eyebrow.textContent = "README.art / LOCAL PREVIEW";
+    eyebrow.textContent = published ? "README.art / PROFILE THEME" : "README.art / LOCAL PREVIEW";
     const name = document.createElement("strong");
     name.className = "readme-art-everywhere-name";
     name.textContent = "@" + page.username;
     const detail = document.createElement("span");
     detail.className = "readme-art-everywhere-detail";
-    detail.textContent = art.themes[pref.theme].label;
+    detail.textContent = art.themes[theme].label;
     panel.append(eyebrow, name, detail);
     surface.prepend(panel);
   }
@@ -62,7 +68,7 @@
     if (revision === initialRevision) prefs = art.normalize(value[art.storageKey]);
     schedule();
   }).catch(() => { /* Fail closed: leave native page unmodified. */ });
-  new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+  new MutationObserver(schedule).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["href"] });
   addEventListener("popstate", schedule);
   addEventListener("pageshow", schedule);
   let previousUrl = location.href;
