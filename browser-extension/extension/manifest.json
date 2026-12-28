@@ -3,7 +3,7 @@
   "name": "README.art — ART Everywhere",
   "short_name": "ART Everywhere",
   "homepage_url": "https://readme.commit.press/extension",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Customize GitHub and GitLab developer profiles and repositories locally with curated and creator-published ART themes.",
   "permissions": ["storage"],
   "action": { "default_title": "ART Everywhere", "default_popup": "popup.html" },
