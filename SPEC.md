@@ -127,3 +127,26 @@ contributions; missing calendars are labeled explicitly. Their artwork palettes
 are intrinsic to the styles; the profile’s custom theme colors remain editable.
 Older compiler builds do not recognize these additive identifiers. Use a compiler
 built from the updated source for offline rendering.
+
+### Artist Series: ART DNA v1
+
+An artist composition with a supplied calendar uses deterministic SHA-256 fingerprints.
+The calendar is normalized to all 365 or 366 UTC dates of its declared year, in chronological
+order, with omitted days treated as zero. Duplicate days, invalid dates and counts are rejected.
+The exact UTF-8 bytes for Calendar DNA are the compact JSON representation of
+`["art-dna-v1","calendar",year,metric,dailyCounts]`, where metric is either
+`"contributions"` or `"default-branch commits"`.
+Artwork DNA hashes the compact JSON representation of
+`["art-dna-v1","artwork",calendarDNA,artistStyle,"artist-renderer-v2"]`.
+Both hashes are lowercase 64-character hexadecimal SHA-256 digests.
+
+The artwork fingerprint refers to the artist composition, not the surrounding profile,
+display name, SVG bytes, CSS, platform, identity, or proof of ownership. Artist colors are
+intrinsic to the renderer. Weekly totals govern visual scale, active-day frequency governs
+selected motifs, and deterministic hash-derived variation governs texture and orientation.
+A missing calendar has no fingerprint; an explicit empty calendar has a valid zero-activity
+fingerprint. Identical normalized data and metric deliberately yield identical Calendar DNA
+even across users or platforms. To reproduce an edition, retain the original calendar,
+artist style and renderer version. Future renderer revisions must change the renderer version.
+The full digests are embedded in SVG metadata attributes; short IDs are display-only.
+No public registry or signature is implied by the fingerprints.

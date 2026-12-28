@@ -1,3 +1,4 @@
+import type {ArtistSeed} from "./dna.js";
 import {artistComposition,isArtistStyle} from "./artists.js";
 import {identityHandle,type Document} from "./types.js";
 const xml=(v:string)=>v.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]!));
@@ -8,8 +9,8 @@ const presets={
  cyberpunk:{bg:"#100c22",panel:"#1b1634",ink:"#f0eaff",accent:"#f25bd4",secondary:"#3bdde8",font:"monospace",label:"NETWORK / IDENTITY"},
  minimal:{bg:"#f2f0eb",panel:"#ffffff",ink:"#202827",accent:"#24574b",secondary:"#97aaa1",font:"Arial,sans-serif",label:"DEVELOPER PROFILE"}
 };
-export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
- if(doc.version==="0.5"||doc.version==="0.6")return renderCreatorSvg(doc,weeks);
+export function renderExperienceSvg(doc:Document,weeks:number[]|null,seed?:ArtistSeed):string{
+ if(doc.version==="0.5"||doc.version==="0.6")return renderCreatorSvg(doc,weeks,seed);
  const experience=doc.experience!,p=presets[experience.preset],handle="@"+identityHandle(doc.identity),name=doc.identity.name??handle;
  const activity=doc.components.some(c=>c.type==="contribution-art");
  const stacked=experience.layout==="stacked",height=stacked?560:410,parts:string[]=[];
@@ -32,7 +33,7 @@ export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
  rect(px,py,pw,ph,p.panel,p.secondary,experience.preset==="minimal"?12:0);
  text(px+18,py+32,"ACTIVITY / "+(!activity?"HIDDEN":weeks?"CALENDAR":"PUBLIC ACTIVITY"),13,p.accent,"700");
  const artist=doc.components.find(c=>c.type==="contribution-art");
- if(artist&&isArtistStyle(artist.style)){parts.push(`<svg x="${px+18}" y="${py+42}" width="${pw-36}" height="102" viewBox="0 0 900 220" data-artist="${artist.style}" overflow="hidden">${artistComposition(artist.style,weeks)}</svg>`);if(weeks)text(px+18,py+164,weeks.reduce((a,b)=>a+b,0)+" contributions",14);}
+ if(artist&&isArtistStyle(artist.style)){parts.push(`<svg x="${px+18}" y="${py+42}" width="${pw-36}" height="102" viewBox="0 0 900 220" data-artist="${artist.style}" overflow="hidden">${artistComposition(artist.style,weeks,seed)}</svg>`);if(weeks)text(px+18,py+164,weeks.reduce((a,b)=>a+b,0)+" contributions",14);}
  else if(weeks){const max=Math.max(1,...weeks),w=(pw-36)/53;weeks.forEach((n,i)=>{const h=Math.max(2,Math.sqrt(n/max)*65);rect(px+18+i*w,py+118-h,Math.max(2,w-1),h,n?p.accent:p.secondary);});text(px+18,py+145,weeks.reduce((a,b)=>a+b,0)+" contributions",14);}
  else{for(let i=0;i<9;i++)line(px+18,py+52+i*8,px+pw-18,py+52+i*8,p.secondary);text(px+18,py+145,activity?"Calendar not supplied":"Activity artwork hidden",14);}
  const footerY=height-28;text(39,footerY,"README.art  /  "+experience.preset.toUpperCase(),12,p.accent);
@@ -40,7 +41,7 @@ export function renderExperienceSvg(doc:Document,weeks:number[]|null):string{
 }
 
 // ART 0.5: ordered visual cards. Free-form CSS, HTML, fonts and URLs are never interpreted.
-export function renderCreatorSvg(doc:Document,weeks:number[]|null):string {
+export function renderCreatorSvg(doc:Document,weeks:number[]|null,seed?:ArtistSeed):string {
  const experience=doc.experience!,base=presets[experience.preset],c=experience.custom;
  const p={bg:c?.background??base.bg,panel:c?.panel??base.panel,ink:c?.text??base.ink,accent:c?.accent??base.accent,border:c?.border??base.secondary,font:c?({mono:"monospace",serif:"Georgia,serif",sans:"Arial,sans-serif"}[c.font]):base.font};
  const radius=c?.radius??(experience.preset==="minimal"?15:0),cols=experience.layout==="stacked"?1:2;
@@ -82,8 +83,8 @@ export function renderCreatorSvg(doc:Document,weeks:number[]|null):string {
   }else if(component.type==="status"){
    component.items.forEach((v,j)=>{const yy=y+72+j*28;rect(x+18,yy-12,8,8,p.accent,"none",4);text(x+35,yy,wrap(v.label,Math.max(10,limit-12),1)[0]??"",14);text(x+width-102,yy,v.state.toUpperCase(),12,p.accent,"700");});
   }else if(component.type==="contribution-art"&&isArtistStyle(component.style)){
-   parts.push(`<svg x="${x+18}" y="${y+52}" width="${width-36}" height="130" viewBox="0 0 900 220" data-artist="${component.style}" overflow="hidden">${artistComposition(component.style,weeks)}</svg>`);
-   if(weeks)text(x+18,y+204,weeks.reduce((a,b)=>a+b,0)+" contributions",14);
+   parts.push(`<svg x="${x+18}" y="${y+52}" width="${width-36}" height="130" viewBox="0 0 900 220" data-artist="${component.style}" overflow="hidden">${artistComposition(component.style,weeks,seed)}</svg>`);
+   if(weeks)text(x+18,y+204,weeks.reduce((a,b)=>a+b,0)+" contributions"+(seed?" · DNA "+seed.manifest.artworkDNA.slice(0,12).toUpperCase():""),14);
   }else if(weeks){
    const high=Math.max(1,...weeks),bar=(width-36)/53;
    weeks.forEach((n,j)=>{const h=Math.max(2,Math.sqrt(n/high)*100);rect(x+18+j*bar,y+165-h,Math.max(2,bar-1),h,n?p.accent:p.border);});
