@@ -10,9 +10,9 @@ html[data-readme-art-native="github"][data-readme-art-everywhere] main {
   background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--bgColor-default,Canvas));
 }
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .Box {
-  background-color:color-mix(in srgb,var(--rae-bg) 22%,var(--bgColor-default,Canvas));
-  border-color:color-mix(in srgb,var(--rae-accent) 45%,var(--borderColor-default,GrayText));
-  border-radius:10px;
+  background-color:color-mix(in srgb,var(--rae-panel,var(--rae-bg)) 22%,var(--bgColor-default,Canvas));
+  border-color:color-mix(in srgb,var(--rae-border,var(--rae-accent)) 45%,var(--borderColor-default,GrayText));
+  border-radius:var(--rae-radius,10px);
 }
 html[data-readme-art-native="github"][data-readme-art-everywhere] main .vcard-names {
   font-family:var(--rae-heading-font);
@@ -47,15 +47,15 @@ html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-pro
  * to these native controls, without changing their links or selected state. */
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame #year-list-container .js-profile-timeline-year-list {
   background-color:color-mix(in srgb,var(--rae-bg) 12%,var(--bgColor-default,Canvas)) !important;
-  border-radius:10px;
+  border-radius:var(--rae-radius,10px);
 }
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .Overlay {
-  background-color:color-mix(in srgb,var(--rae-bg) 22%,var(--bgColor-default,Canvas));
-  border-color:color-mix(in srgb,var(--rae-accent) 45%,var(--borderColor-default,GrayText));
+  background-color:color-mix(in srgb,var(--rae-panel,var(--rae-bg)) 22%,var(--bgColor-default,Canvas));
+  border-color:color-mix(in srgb,var(--rae-border,var(--rae-accent)) 45%,var(--borderColor-default,GrayText));
 }
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link {
   color:color-mix(in srgb,var(--rae-accent) 18%,var(--fgColor-default,CanvasText));
-  border-radius:8px;
+  border-radius:var(--rae-radius,8px);
 }
 html[data-readme-art-native="github"][data-readme-art-everywhere] main #user-profile-frame .js-profile-timeline-year-list .js-year-link:not(.selected):hover {
   background-color:color-mix(in srgb,var(--rae-accent) 15%,var(--bgColor-default,Canvas));
