@@ -1,0 +1,7 @@
+.readme-art-marketplace-install{margin:16px;padding:18px;border:1px solid var(--borderColor-default,GrayText);border-radius:12px;background:var(--bgColor-muted,Canvas);color:var(--fgColor-default,CanvasText);font:14px/1.5 system-ui,sans-serif}
+.readme-art-marketplace-install strong{font-size:18px}
+.readme-art-marketplace-install p{margin:8px 0}
+.readme-art-marketplace-install button{background:var(--bgColor-accent-emphasis,#1f6feb);color:white;border:0;border-radius:6px;padding:8px 16px;font-weight:600;cursor:pointer}
+.readme-art-marketplace-install button:disabled{opacity:.65;cursor:default}
+.readme-art-marketplace-swatches{display:flex;gap:4px;margin:12px 0}
+.readme-art-marketplace-swatches span{width:32px;height:24px;border:1px solid var(--borderColor-default,GrayText);border-radius:4px}
