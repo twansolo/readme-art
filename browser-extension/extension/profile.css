@@ -21,3 +21,10 @@ html[data-readme-art-everywhere="deco"] .readme-art-everywhere-name { font-famil
 html[data-readme-art-everywhere="paper"] .readme-art-everywhere-name { letter-spacing: -.05em; }
 
 html[data-readme-art-everywhere="custom"] .readme-art-everywhere-name { font-family: var(--rae-heading-font); }
+
+/* Controls remain usable when the visitor chooses the original provider look. */
+.readme-art-everywhere-neutral { margin:0 0 16px; padding:12px; border:1px solid GrayText; border-radius:8px; background:Canvas; color:CanvasText; display:flex; flex-direction:column; gap:6px; }
+.readme-art-everywhere-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-top:8px; font:500 12px/1.4 system-ui,sans-serif; }
+.readme-art-everywhere-controls > span { width:100%; }
+.readme-art-everywhere-controls :is(select,button) { max-width:100%; border:1px solid GrayText; border-radius:6px; padding:6px 8px; background:Canvas; color:CanvasText; font:inherit; }
+.readme-art-everywhere-controls :is(select,button):focus-visible { outline:2px solid Highlight; outline-offset:2px; }
