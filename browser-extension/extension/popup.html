@@ -11,6 +11,7 @@
     <label class="toggle follow"><input type="checkbox" id="github-native" disabled> Style native profile and contributions</label>
     <label class="toggle follow"><input type="checkbox" id="github-repositories" disabled> Follow published repository themes</label>
     <label for="github-theme">Fallback / personal theme</label><select id="github-theme" disabled></select>
+    <div id="github-installed" class="installed-theme" hidden><span id="github-credit"></span><button type="button" id="github-remove">Remove installed theme</button></div>
     <div class="preview" id="github-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
   </section>
   <section class="provider" data-provider="gitlab">
@@ -19,11 +20,12 @@
     <label class="toggle follow"><input type="checkbox" id="gitlab-native" disabled> Style native profile and contributions</label>
     <label class="toggle follow"><input type="checkbox" id="gitlab-repositories" disabled> Follow published repository themes</label>
     <label for="gitlab-theme">Personal theme</label><select id="gitlab-theme" disabled></select>
+    <div id="gitlab-installed" class="installed-theme" hidden><span id="gitlab-credit"></span><button type="button" id="gitlab-remove">Remove installed theme</button></div>
     <div class="preview" id="gitlab-preview" aria-hidden="true"><span>README.art</span><strong>Developer identity</strong></div>
   </section>
   <p id="status" role="status" aria-live="polite">Loading preferences…</p>
 </main>
-<footer>Only confirmed profile and repository overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a></footer>
-<script src="shared.js"></script><script src="popup.js"></script>
+<footer>Only confirmed profile and repository overview pages. Preferences stay on this device. <a href="https://readme.commit.press/creator-studio" target="_blank" rel="noopener noreferrer">Open ART Studio</a><a href="https://readme.commit.press/marketplace" target="_blank" rel="noopener noreferrer">Browse theme marketplace</a></footer>
+<script src="browser-theme-bridge.js"></script><script src="marketplace-bridge.js"></script><script src="shared.js"></script><script src="popup.js"></script>
 </body>
 </html>

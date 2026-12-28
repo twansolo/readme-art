@@ -22,12 +22,17 @@
       document.getElementById(provider + "-enabled").checked = pref.enabled;
       document.getElementById(provider + "-theme").value = pref.theme;
       const style = document.getElementById(provider + "-preview").style;
-      const theme = art.themes[pref.theme];
+      const installed = pref.installedTheme;
+      const custom = installed && globalThis.ARTThemeBridge.decode(installed.theme);
+      const theme = custom ? {bg:custom.background,fg:custom.text,accent:custom.accent} : art.themes[pref.theme];
+      document.getElementById(provider + "-installed").hidden = !installed;
+      document.getElementById(provider + "-credit").textContent = installed ? installed.title + " · @" + installed.author : "";
       for (const key of ["bg", "fg", "accent"]) style.setProperty("--" + key, theme[key]);
     }
   }
   function save(provider, key, value) {
-    prefs[provider][key] = value;
+    if (key === "theme" || key === "removeInstalled") delete prefs[provider].installedTheme;
+    if (key !== "removeInstalled") prefs[provider][key] = value;
     prefs = art.normalize(prefs);
     render();
     const snapshot = structuredClone(prefs);
@@ -44,6 +49,7 @@
       const enabled = document.getElementById(provider + "-enabled");
       const theme = document.getElementById(provider + "-theme");
       const native = document.getElementById(provider + "-native");
+      document.getElementById(provider + "-remove").addEventListener("click", () => save(provider, "removeInstalled", true));
       const repositories = document.getElementById(provider + "-repositories");
       repositories.addEventListener("change", () => save(provider, "repositoryThemes", repositories.checked));
       repositories.disabled = false;

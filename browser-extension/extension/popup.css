@@ -18,3 +18,5 @@ footer { border-top:1px solid #303b49; padding-top:12px; font-size:11px; }
 a { color:#b2f5d1; display:block; margin-top:4px; }
 
 .follow { margin-bottom:10px; color:#d9e5ee; }
+
+.installed-theme{margin:0 0 10px;padding:8px;border:1px solid #526071;border-radius:6px}.installed-theme[hidden]{display:none}.installed-theme button{display:block;margin-top:6px;background:transparent;border:1px solid #526071;color:#edf2f7;padding:5px;border-radius:4px;font:inherit;cursor:pointer}
