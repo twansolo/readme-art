@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const storage = globalThis.browser?.storage || globalThis.chrome.storage;
   const art=globalThis.ReadmeArtEverywhere, bridge=globalThis.ARTThemeBridge;
   const root=document.documentElement;
   const scope="data-readme-art-repository", readmeAttr="data-readme-art-repository-readme";
@@ -53,12 +54,12 @@
     current={...view,key,previous};
   }
   function schedule(){if(timer!==null)return;timer=setTimeout(()=>{timer=null;reconcile()},80)}
-  chrome.storage.onChanged.addListener((changes,area)=>{
+  storage.onChanged.addListener((changes,area)=>{
     if(area!=="local"||!Object.hasOwn(changes,art.storageKey))return;
     revision++;prefs=art.normalize(changes[art.storageKey].newValue);schedule();
   });
   const initial=revision;
-  chrome.storage.local.get(art.storageKey).then(value=>{
+  storage.local.get(art.storageKey).then(value=>{
     if(initial===revision)prefs=art.normalize(value[art.storageKey]);schedule();
   }).catch(()=>{});
   new MutationObserver(schedule).observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:["href","data-page","content"]});

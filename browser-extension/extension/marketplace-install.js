@@ -1,5 +1,6 @@
 (() => {
  "use strict";
+  const storage = globalThis.browser?.storage || globalThis.chrome.storage;
  const market=globalThis.ARTMarketplace,art=globalThis.ReadmeArtEverywhere,bridge=globalThis.ARTThemeBridge;
  let notice=null,key="",timer=null;
  function clear(){notice?.remove();notice=null;key=""}
@@ -22,10 +23,10 @@
    if(!event.isTrusted||key!==location.href||market.fromURL(location.href)?.theme!==packet.theme)return;
    button.disabled=true;status.textContent="Installing…";
    try{
-    const saved=await chrome.storage.local.get(art.storageKey);
+    const saved=await storage.local.get(art.storageKey);
     const updated=market.install(art.normalize(saved[art.storageKey]),packet);
     if(!updated)throw Error("Invalid theme");
-    await chrome.storage.local.set({[art.storageKey]:art.normalize(updated)});
+    await storage.local.set({[art.storageKey]:art.normalize(updated)});
     status.textContent="Installed on this device. Open a "+(packet.provider==="github"?"GitHub":"GitLab")+" profile to see it.";button.textContent="Installed";
    }catch{status.textContent="Installation failed. Try again.";button.disabled=false}
   });

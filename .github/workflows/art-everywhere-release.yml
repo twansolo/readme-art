@@ -1,0 +1,30 @@
+name: ART Everywhere browser packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['art-everywhere-v*']
+    paths: ['browser-extension/**', 'test/browser-extension*.test.mjs', '.github/workflows/art-everywhere-release.yml']
+  pull_request:
+    paths: ['browser-extension/**', 'test/browser-extension*.test.mjs', '.github/workflows/art-everywhere-release.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test/browser-extension*.test.mjs
+      - run: node browser-extension/scripts/package.mjs
+      - run: |
+          cd browser-extension/dist
+          sha256sum -c SHA256SUMS.txt
+          for f in *.zip; do unzip -t "$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art-everywhere-store-packages
+          path: browser-extension/dist/
+          if-no-files-found: error

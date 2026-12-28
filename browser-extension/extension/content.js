@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const storage = globalThis.browser?.storage || globalThis.chrome.storage;
   const art = globalThis.ReadmeArtEverywhere;
   const bridge = globalThis.ARTThemeBridge;
   const root = document.documentElement;
@@ -79,14 +80,14 @@
     timer = setTimeout(() => { timer = null; reconcile(); }, 80);
   }
   let revision = 0;
-  chrome.storage.onChanged.addListener((changes, area) => {
+  storage.onChanged.addListener((changes, area) => {
     if (area !== "local" || !Object.hasOwn(changes, art.storageKey)) return;
     revision++;
     prefs = art.normalize(changes[art.storageKey].newValue);
     schedule();
   });
   const initialRevision = revision;
-  chrome.storage.local.get(art.storageKey).then(value => {
+  storage.local.get(art.storageKey).then(value => {
     if (revision === initialRevision) prefs = art.normalize(value[art.storageKey]);
     schedule();
   }).catch(() => { /* Fail closed: leave native page unmodified. */ });

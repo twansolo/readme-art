@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const storage = globalThis.browser?.storage || globalThis.chrome.storage;
   const art = globalThis.ReadmeArtEverywhere;
   const status = document.getElementById("status");
   let prefs = art.normalize(null);
@@ -37,12 +38,12 @@
     render();
     const snapshot = structuredClone(prefs);
     status.textContent = "Saving…";
-    queue = queue.catch(() => {}).then(() => chrome.storage.local.set({ [art.storageKey]: snapshot }));
+    queue = queue.catch(() => {}).then(() => storage.local.set({ [art.storageKey]: snapshot }));
     const current = queue;
     current.then(() => { if (queue === current) status.textContent = "Saved on this device."; },
       () => { if (queue === current) status.textContent = "Could not save. Reopen to retry."; });
   }
-  chrome.storage.local.get(art.storageKey).then(value => {
+  storage.local.get(art.storageKey).then(value => {
     prefs = art.normalize(value[art.storageKey]);
     render();
     for (const provider of art.providers) {

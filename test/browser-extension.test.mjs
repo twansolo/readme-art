@@ -65,7 +65,7 @@ class Element {
   append(...elements) { for (const element of elements) { element.parent = this; this.children.push(element); } }
   remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); this.parent = null; }
 }
-async function harness(url, saved, marked = true, hrefs = []) {
+async function harness(url, saved, marked = true, hrefs = [], apiNamespace = "chrome") {
   const root = new Element(); root.root = true;
   const surface = new Element(); root.append(surface);
   let marker = marked ? surface : null;
@@ -75,7 +75,7 @@ async function harness(url, saved, marked = true, hrefs = []) {
   const sandbox = vm.createContext({
     URL, location,
     document: { documentElement: root, querySelector: () => marker, querySelectorAll: () => hrefs.map(href => ({ getAttribute: () => href })), createElement: () => new Element() },
-    chrome: { storage: { local: { get: async () => ({ [art.storageKey]: saved }) },
+    [apiNamespace]: { storage: { local: { get: async () => ({ [art.storageKey]: saved }) },
       onChanged: { addListener: callback => { storageListener = callback; } } } },
     MutationObserver: class { constructor(callback) { mutationListener = callback; } observe() {} },
     addEventListener() {}, setTimeout(callback) { timers.push(callback); return timers.length; },
@@ -415,4 +415,11 @@ test("marketplace confirmation never writes on page load or synthetic click",asy
  await button.click({isTrusted:true});assert.equal(writes,1);
  assert.equal(stored[art.storageKey].gitlab.installedTheme.author,"twansolo");
  assert.equal(stored[art.storageKey].github.enabled,false);
+});
+
+test("Firefox promise-style browser storage namespace supports independent profile lifecycle",async()=>{
+ const h=await harness("https://gitlab.com/ejordan418",{gitlab:{enabled:true,theme:"deco"}},true,[],"browser");
+ assert.equal(h.root.getAttribute("data-readme-art-everywhere"),"deco");
+ h.change({gitlab:{enabled:false}});
+ assert.equal(h.root.getAttribute("data-readme-art-everywhere"),undefined);
 });
