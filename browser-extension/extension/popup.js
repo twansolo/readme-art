@@ -16,10 +16,8 @@
   function render() {
     for (const provider of art.providers) {
       const pref = prefs[provider];
-      if (provider === "github") {
-        document.getElementById("github-follow").checked = pref.followProfile;
-        document.getElementById("github-native").checked = pref.nativeTheme;
-      }
+      if (provider === "github") document.getElementById("github-follow").checked = pref.followProfile;
+      document.getElementById(provider + "-native").checked = pref.nativeTheme;
       document.getElementById(provider + "-enabled").checked = pref.enabled;
       document.getElementById(provider + "-theme").value = pref.theme;
       const style = document.getElementById(provider + "-preview").style;
@@ -44,6 +42,9 @@
     for (const provider of art.providers) {
       const enabled = document.getElementById(provider + "-enabled");
       const theme = document.getElementById(provider + "-theme");
+      const native = document.getElementById(provider + "-native");
+      native.addEventListener("change", () => save(provider, "nativeTheme", native.checked));
+      native.disabled = false;
       enabled.addEventListener("change", () => save(provider, "enabled", enabled.checked));
       theme.addEventListener("change", () => save(provider, "theme", theme.value));
       enabled.disabled = theme.disabled = false;
@@ -51,9 +52,6 @@
     const follow = document.getElementById("github-follow");
     follow.addEventListener("change", () => save("github", "followProfile", follow.checked));
     follow.disabled = false;
-    const native = document.getElementById("github-native");
-    native.addEventListener("change", () => save("github", "nativeTheme", native.checked));
-    native.disabled = false;
     status.textContent = "Changes apply to open profile pages.";
   }).catch(() => { status.textContent = "Preferences unavailable. Reopen to retry."; });
 })();

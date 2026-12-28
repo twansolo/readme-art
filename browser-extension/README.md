@@ -1,4 +1,4 @@
-# ART Everywhere — Phase 10.1
+# ART Everywhere — Phase 10.2
 
 A local-only, unpacked Chromium extension for README.art. Browser work lives in the open-source core repo independently of the hosted developer network.
 
@@ -8,7 +8,7 @@ A local-only, unpacked Chromium extension for README.art. Browser work lives in 
 2. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
 3. Enable Developer mode, click **Load unpacked**, and select `browser-extension/extension` (the directory containing manifest.json).
 4. Pin ART Everywhere in the browser toolbar. Enable GitHub or GitLab independently and select a theme.
-5. Visit a profile overview such as https://github.com/twansolo. The extension adds a styled identity panel and border around the recognized profile surface. On GitHub, it can also tint native profile cards, pinned repository cards, avatar and real contribution calendar cells and legend. To remove it, toggle the provider off; on already-open tabs, reload once after initially installing the extension.
+5. Visit a profile overview such as https://github.com/twansolo. The extension adds a styled identity panel and border around the recognized profile surface. On both providers, it can tint native profile surfaces, avatar and real contribution calendar cells and legend, plus provider-specific repository or project cards. To remove it, toggle the provider off; on already-open tabs, reload once after initially installing the extension.
 
 ## Owner-published GitHub themes
 
@@ -20,17 +20,23 @@ On a GitHub profile, add a regular Markdown link in the profile README to your o
 
 Use the same link in your ART source when the README is generated. The extension reads only links in the recognized profile README container, checks the owner/repository against the current profile URL, and accepts only the five packaged theme IDs. It never fetches or follows those links. Wrong-owner links, unknown themes, and conflicting valid themes are ignored. Other tabs and repositories are unaffected.
 
-When GitHub customization is enabled, **Use profile owner’s published theme** is on by default. Turn it off to keep your personal preset. Profiles without a valid marker use the selected fallback. The marker is an explicit publication and can be removed at any time. Normal GitHub users still see an ordinary source link. GitLab remains local-preview-only.
+When GitHub customization is enabled, **Use profile owner’s published theme** is on by default. Turn it off to keep your personal preset. Profiles without a valid marker use the selected fallback. The marker is an explicit publication and can be removed at any time. Normal GitHub users still see an ordinary source link. GitLab uses personal presets; owner-published GitLab themes are not yet supported.
 
 Five original preview presets: Blueprint, Terminal, Art Deco, Midnight, and Swiss Paper. These are extension-local prototypes, not claims of compatibility with the hosted studio's theme schema.
 
 ## Native GitHub profile customization (0.2.1)
 
-Enable **Style native profile and contributions** to theme native GitHub overview surfaces with the active published or personal preset. This includes the profile background, avatar ring, heading typography, README and pinned repository cards, and five contribution-level colors shared by the calendar and legend, plus year navigation, calendar labels and contribution timeline dates. Historical GitHub overview URLs (including `?tab=overview&from=...&to=...`) retain the active theme; other profile tabs remain unstyled. Native light/dark background tokens are blended with theme hues; native foregrounds, buttons, links, images, graph geometry, data-level values, and tooltips are retained. Turning the setting off immediately returns to the original panel-only preview. GitLab still uses the original local preview.
+Enable **Style native profile and contributions** to theme native GitHub overview surfaces with the active published or personal preset. This includes the profile background, avatar ring, heading typography, README and pinned repository cards, and five contribution-level colors shared by the calendar and legend, plus year navigation, calendar labels and contribution timeline dates. Historical GitHub overview URLs (including `?tab=overview&from=...&to=...`) retain the active theme; other profile tabs remain unstyled. Native light/dark background tokens are blended with theme hues; native foregrounds, buttons, links, images, graph geometry, data-level values, and tooltips are retained. Turning the setting off immediately returns to the original panel-only preview.
 
 The adapter is gated by a confirmed profile DOM marker and overview route. The native style layer is removed on other routes and when disabled. It requires no permission additions, data retrieval, or analytics.
 
 To update your unpacked install, replace the source folder with the new branch's files and reload it from the browser extension manager, then refresh the profile.
+
+## Native GitLab profile customization (0.3.0)
+
+Enable GitLab and **Style native profile and contributions** in the popup. It themes the profile surface, heading, avatar ring, personal project cards and native contribution calendar and legend. The shared packaged palette tokens are the same five presets used on GitHub. Native GitLab background tokens are blended rather than overriding site-wide foreground colors. Forced-colors mode retains native contribution colors. The adapter requires a single-segment GitLab.com URL and the confirmed `body[data-page="users:show"] main#content-body .user-profile` structure. It never applies to group or project pages, settings, or user activity tabs.
+
+The existing GitHub owner-published theme link remains GitHub-only. GitLab preferences are independent and local. No GitLab account/profile edits, API calls or additional permissions are necessary. Try the personal profile https://gitlab.com/ejordan418 and confirm palette parity, real calendar tooltips, card navigation, and cleanup. The previous twansolo GitLab alias redirects to ethan-arreya.
 
 ## Privacy and safety
 
@@ -51,7 +57,7 @@ Tests exercise manifest scope, theme allowlisting, owner-bound publication valid
 
 - 10.0: local theme preview and foundation (this branch).
 - 10.1: native GitHub surface customization (this branch); compiler integration and custom declarative designer bridge remain subsequent work.
-- 10.2: production GitLab adapters and parity.
+- 10.2: native GitLab overview styling and shared palette tokens (this branch); owner-published GitLab themes are future work.
 - 10.3: Creator Studio integration with explicitly published, versioned, validated declarative theme settings.
 - 10.4: repository-level customization.
 - 10.5: community theme discovery and consent-controlled cross-user rendering.

@@ -57,12 +57,10 @@
       result[provider] = {
         enabled: saved?.enabled === true,
         theme: typeof saved?.theme === "string" && Object.hasOwn(themes, saved.theme) ?
-          saved.theme : "blueprint"
+          saved.theme : "blueprint",
+        nativeTheme: saved?.nativeTheme !== false
       };
-      if (provider === "github") {
-        result[provider].followProfile = saved?.followProfile !== false;
-        result[provider].nativeTheme = saved?.nativeTheme !== false;
-      }
+      if (provider === "github") result[provider].followProfile = saved?.followProfile !== false;
     }
     return result;
   }
