@@ -152,5 +152,21 @@
       "      - label: ${4:My project}",
       "        state: active"
     ]
+  },
+  "ART repository palette": {
+    "prefix": "art-palette",
+    "description": "Custom repository colors in paper, ink, sun, far, middle and near order",
+    "body": [
+      "format: readme-art",
+      "version: \"0.3\"",
+      "theme: paper",
+      "identity:",
+      "  repository: ${1:twansolo/sitehowl}",
+      "components:",
+      "  - type: contribution-art",
+      "    style: summit",
+      "    palette: custom-${2:fef7e7}-${3:0a233b}-${4:fa6926}-${5:e8ab76}-${6:b85b39}-${7:763e37}",
+      "    year: live"
+    ]
   }
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+
+- Accept six custom colors for standard GitHub and GitLab repository artwork in the CLI and hosted Markdown.
+- Apply paper, ink and sun to the offline chart. Keep named palettes and Artist Series designs compatible.
+
 ## 0.6.0
 
 - Introduce ART 0.6 portable widgets: banner, stack, badges, projects, timeline and status.

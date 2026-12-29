@@ -29,6 +29,7 @@ for(const [k,v] of Object.entries(allProps)){
  if(v.enum)values[k]=v.enum;
  else if(Object.hasOwn(v,'const'))values[k]=[v.const];
 }
+values.palette=componentProps.palette.oneOf[0].enum;
 values.type=variants.map(v=>v.properties.type.const);
 values.year=['live',new Date().getFullYear()];
 function completions(source,line,column){
@@ -37,7 +38,11 @@ function completions(source,line,column){
  if(/^\s*#/.test(before))return [];
  const json=source.trimStart().startsWith('{');
  const value=/^\s*(?:-\s*)?"?([\w-]+)"?\s*:\s*["']?([\w.-]*)$/.exec(before);
- if(value&&values[value[1]])return values[value[1]].map(v=>({label:String(v),insert:json?JSON.stringify(v):value[1]==='version'?JSON.stringify(v):String(v),value:true,replaceFrom:before.length-value[2].length-(before.slice(0,before.length-value[2].length).endsWith('"')||before.slice(0,before.length-value[2].length).endsWith("'")?1:0)}));
+ if(value&&values[value[1]]){
+  const choices=value[1]==='palette'&&/^[ \t]*"?(?:repository|gitlabRepository)"?\s*:/m.test(source)&&!/"?style"?\s*:\s*["']?artist-/.test(source)
+   ? [...values.palette,'custom-fef7e7-0a233b-fa6926-e8ab76-b85b39-763e37'] : values[value[1]];
+  return choices.map(v=>({label:String(v),insert:json?JSON.stringify(v):value[1]==='version'?JSON.stringify(v):String(v),value:true,replaceFrom:before.length-value[2].length-(before.slice(0,before.length-value[2].length).endsWith('"')||before.slice(0,before.length-value[2].length).endsWith("'")?1:0)}));
+ }
  const match=/^(\s*)(?:-\s*)?"?([\w-]*)$/.exec(before);if(!match)return [];
  let props=root;
  if(json)props=allProps;
@@ -58,9 +63,17 @@ function completions(source,line,column){
  return Object.keys(props).map(k=>({label:k,insert:json?JSON.stringify(k)+': ':k+': ',value:false,replaceFrom:before.length-match[2].length-(before.slice(0,before.length-match[2].length).endsWith('"')?1:0)}));
 }
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function colorKey(doc){
+ const palette=doc.components.find(c=>c.type==='contribution-art')?.palette;
+ if(!palette?.startsWith('custom-'))return '';
+ const labels=['Paper','Ink','Sun','Far','Middle','Near'];
+ return '<ul>'+palette.split('-').slice(1).map((hex,i)=>
+  '<li><span style="display:inline-block;width:1em;height:1em;border:1px solid currentColor;background:#'+hex+'"></span> '+labels[i]+' #'+hex+'</li>'
+ ).join('')+'</ul>';
+}
 function previewHtml(source){
  const header='<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{padding:24px;font:14px var(--vscode-font-family);color:var(--vscode-editor-foreground);background:var(--vscode-editor-background)}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--vscode-textBlockQuote-background)}small{opacity:.8}</style></head><body>';
- try{const result=compile(source);const img=Buffer.from(result.svg).toString('base64');return header+'<h2>Artwork preview</h2><small>Offline reference artwork. Contribution data is not fetched. Updates as you edit.</small><p><img alt="ART preview" src="data:image/svg+xml;base64,'+img+'"></p><h2>Generated Markdown</h2><pre>'+escape(result.markdown)+'</pre></body></html>';}
+ try{const result=compile(source);const img=Buffer.from(result.svg).toString('base64');return header+'<h2>Artwork preview</h2><small>Offline reference artwork. Contribution data is not fetched. Updates as you edit.</small>'+colorKey(result.document)+'<p><img alt="ART preview" src="data:image/svg+xml;base64,'+img+'"></p><h2>Generated Markdown</h2><pre>'+escape(result.markdown)+'</pre></body></html>';}
  catch(e){return header+'<h2>Fix your ART document</h2><pre>'+escape(e.message)+'</pre></body></html>';}
 }
 module.exports={compile,diagnostics,completions,previewHtml};
