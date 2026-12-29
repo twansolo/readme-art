@@ -39,6 +39,7 @@ export function validate(value:unknown):Document {
  if(doc.components.filter(c=>c.type==="identity").length>1||doc.components.filter(c=>c.type==="contribution-art").length>1)errors.push({path:"$.components",message:"at most one identity and one contribution-art component"});
  doc.components.forEach((c,i)=>{if(c.type==="links")c.links.forEach((l,j)=>{if(!safeHttps(l.url))errors.push({path:`$.components[${i}].links[${j}].url`,message:"expected absolute HTTPS URL without credentials"});});});
  doc.components.forEach((c,i)=>{
+  if(c.type==="contribution-art"&&c.palette.startsWith("custom-")&&(!(doc.identity.repository||doc.identity.gitlabRepository)||c.style.startsWith("artist-")))errors.push({path:`$.components[${i}].palette`,message:"custom palettes require a repository and a standard artwork style"});
   if((WIDGET_TYPES as readonly string[]).includes(c.type)&&(!doc.experience||doc.version!=="0.6"))errors.push({path:`$.components[${i}]`,message:"widgets require an ART 0.6 personal profile experience"});
   if(c.type==="projects")c.items.forEach((p,j)=>{
    const segments=p.repo.split("/");

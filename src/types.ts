@@ -17,7 +17,7 @@ export const ART_STYLES = ["summit","architect","record","current","rhythm","cir
 export const PALETTES = ["paper","midnight","alpine","atlantic","graphite","orchid","oxide","terminal"] as const;
 export type Theme = typeof THEMES[number];
 export type Style = typeof ART_STYLES[number];
-export type Palette = typeof PALETTES[number];
+export type Palette = typeof PALETTES[number] | `custom-${string}`;
 export type Identity = ({github:string;gitlab?:never;repository?:never;gitlabRepository?:never}|{gitlab:string;github?:never;repository?:never;gitlabRepository?:never}|{repository:string;github?:never;gitlab?:never;gitlabRepository?:never}|{gitlabRepository:string;github?:never;gitlab?:never;repository?:never}) & {name?:string;title?:string};
 export const repositoryHandle=(identity:Identity)=>identity.repository??identity.gitlabRepository;
 export const identityHandle=(identity:Identity)=>repositoryHandle(identity)??identity.gitlab??identity.github!;

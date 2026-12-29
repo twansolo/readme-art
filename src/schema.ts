@@ -16,7 +16,7 @@ export const schema = {
   components:{type:"array",minItems:1,maxItems:12,items:{oneOf:[
    item("identity"),item("text",{text:plain},["text"]),
    item("links",{links:{type:"array",minItems:1,maxItems:6,items:obj({label:str(60,"^[^\\u0000-\\u001f\\u007f]+$"),url:str(512,"^https://[^\\s]+$")},["label","url"])}},["links"]),
-   item("contribution-art",{style:{enum:ART_STYLES},palette:{enum:PALETTES},year:{oneOf:[{const:"live"},{type:"integer",minimum:2007,maximum:9999}]}},["style","palette","year"]),
+   item("contribution-art",{style:{enum:ART_STYLES},palette:{oneOf:[{enum:PALETTES},str(48,"^custom-[0-9a-fA-F]{6}(-[0-9a-fA-F]{6}){5}$")]},year:{oneOf:[{const:"live"},{type:"integer",minimum:2007,maximum:9999}]}},["style","palette","year"]),
    item("banner",{heading:label,subtitle:str(120,"^[^\\u0000-\\u001f\\u007f]+$")},["heading","subtitle"]),
    item("stack",{items:list(label,8)},["items"]),
    item("badges",{items:list(label,6)},["items"]),
