@@ -150,3 +150,14 @@ even across users or platforms. To reproduce an edition, retain the original cal
 artist style and renderer version. Future renderer revisions must change the renderer version.
 The full digests are embedded in SVG metadata attributes; short IDs are display-only.
 No public registry or signature is implied by the fingerprints.
+
+### Custom repository artwork colors
+
+For standard GitHub and GitLab repository designs, set the contribution-art
+palette to six RGB hex values in paper, ink, sun, far, middle and near order.
+Use a hyphen between values and omit the hash marks. For example, SiteHowl uses
+`palette: custom-fef7e7-0a233b-fa6926-e8ab76-b85b39-763e37` with `style: summit`.
+The same value works with CLI init --palette and the hosted repository URL.
+The offline reference chart uses paper, ink and sun. Artist Series designs
+retain their intrinsic colors. Profile themes and ART Everywhere are independent.
+Older compilers require a named preset.

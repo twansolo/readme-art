@@ -101,7 +101,7 @@ async function run(argv:string[]){
   if(value('layout')&&!value('experience'))fail('--layout requires --experience');
   const experience=value('experience')?{preset:select(value('experience')!,EXPERIENCE_THEMES,'experience'),layout:select(value('layout','dashboard')!,EXPERIENCE_LAYOUTS,'layout')}:undefined;
   const doc:Document={format:'readme-art',version:experience?VERSION:identity.repository!==undefined||identity.gitlabRepository!==undefined?REPOSITORY_VERSION:identity.gitlab!==undefined?GITLAB_VERSION:LEGACY_VERSION,theme,...(experience?{experience}:{}),identity,components:[
-   {type:'identity'},{type:'contribution-art',style:select(value('style','summit')!,ART_STYLES,'style') as Style,palette:select(value('palette',theme)!,PALETTES,'palette') as Palette,year:parseYear(value('year','live')!)}
+   {type:'identity'},{type:'contribution-art',style:select(value('style','summit')!,ART_STYLES,'style') as Style,palette:value('palette',theme)! as Palette,year:parseYear(value('year','live')!)}
   ]};
   const source=serialize(doc);
   await safeTarget(target,!!flags.force);

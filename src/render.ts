@@ -39,7 +39,9 @@ export function renderArtistCalendar(style:ArtistStyle,calendar:Calendar,label:s
  return artistSvg(style,counts(calendar,"live"),label,calendar.year,repository?"default-branch commits":"contributions",artistSeed(calendar,style,repository?"default-branch commits":"contributions"));
 }
 export function renderSvg(input:Document,options:CompileOptions={}):string{
- const doc=validate(input),[bg,ink,accent]=colors[doc.theme];
+ const doc=validate(input);
+ const palette=doc.components.find(c=>c.type==="contribution-art")?.palette;
+ const [bg,ink,accent]=palette?.startsWith("custom-")?palette.split("-").slice(1).map(hex=>"#"+hex):colors[doc.theme];
  if(doc.experience){const component=doc.components.find(c=>c.type==="contribution-art");return renderExperienceSvg(doc,component?counts(options.calendar,component.year):null,options.calendar&&component&&isArtistStyle(component.style)?artistSeed(options.calendar,component.style,repositoryHandle(doc.identity)?"default-branch commits":"contributions"):undefined);}
  const handle=repositoryHandle(doc.identity)??"@"+identityHandle(doc.identity);
  let y=44;const parts:string[]=[];
