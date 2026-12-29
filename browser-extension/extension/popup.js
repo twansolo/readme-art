@@ -19,7 +19,7 @@
     for (const provider of art.providers) {
       const pref = prefs[provider];
       document.getElementById(provider + "-repositories").checked = pref.repositoryThemes;
-      document.getElementById(provider + "-follow").checked = pref.followProfile;
+      document.getElementById(provider + "-follow").value = pref.ownerThemeMode;
       document.getElementById(provider + "-native").checked = pref.nativeTheme;
       document.getElementById(provider + "-enabled").checked = pref.enabled;
       document.getElementById(provider + "-theme").value = pref.theme;
@@ -78,9 +78,15 @@
     }
     for (const provider of art.providers) {
       const follow = document.getElementById(provider + "-follow");
-      follow.addEventListener("change", () => save(provider, "followProfile", follow.checked));
+      follow.addEventListener("change", () => save(provider, "ownerThemeMode", follow.value));
       follow.disabled = false;
     }
+    document.getElementById("clear-profile-choices").addEventListener("click", async () => {
+      try {
+        await storage.local.set({[art.profileChoicesKey]: {}});
+        status.textContent = "All saved profile choices cleared.";
+      } catch { status.textContent = "Could not clear choices. Try again."; }
+    });
     status.textContent = "Changes apply to open profile and repository pages.";
   }).catch(() => { status.textContent = "Preferences unavailable. Reopen to retry."; });
 })();
