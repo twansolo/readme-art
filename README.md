@@ -40,13 +40,13 @@ We're inviting developers to help shape CommitPress, the independent project beh
 ## CLI quick start
 
 Node 22 or newer. The CLI is distributed as the `readme-art` npm package
-(0.4.0 CLI release; ART document formats 0.1, 0.2 and 0.3).
+(CLI 0.7.0 supports ART 0.1 through 0.6).
 
 ```sh
-npx readme-art@0.4.0 init --github octocat --theme midnight --style blueprint
-npx readme-art@0.4.0 validate
-npx readme-art@0.4.0 build
-npx readme-art@0.4.0 preview
+npx readme-art@0.7.0 init --github octocat --theme midnight --style blueprint
+npx readme-art@0.7.0 validate
+npx readme-art@0.7.0 build
+npx readme-art@0.7.0 preview
 ```
 
 Open the URL printed by preview (defaults to http://127.0.0.1:4173);
@@ -57,7 +57,7 @@ No input or existing output is overwritten unless you request --force.
 
 For the existing hosted CommitPress styles use:
 ```sh
-npx readme-art@0.4.0 build --hosted --out hosted-dist
+npx readme-art@0.7.0 build --hosted --out hosted-dist
 ```
 This produces Markdown with a public, live (or fixed year) banner URL and
 the share link. The SVG is still the offline reference output. No network
@@ -111,7 +111,7 @@ npm test
 node dist/cli.cjs --help
 # Make the package available locally without publishing:
 npm pack
-npm install -g ./readme-art-0.5.0.tgz
+npm install -g ./readme-art-0.7.0.tgz
 ```
 
 ## TypeScript / JavaScript API
@@ -139,7 +139,7 @@ MIT licensed. Contributions and spec feedback welcome.
 
 ## Repository artwork (ART 0.3)
 
-Use CLI 0.4.0 for public GitHub and GitLab.com repository artwork:
+Use CLI 0.7.0 for public GitHub and GitLab.com repository artwork:
 
 ```sh
 npm ci
@@ -157,6 +157,40 @@ Use the [Repository Studio](https://readme.commit.press/repository) or pass a ma
 commit calendar with `--calendar` for offline builds. No token or private repository access is required.
 Private and self-managed projects are not supported by the hosted renderer; existing GitLab profiles are unchanged.
 
+
+### Custom repository palettes
+
+In a blank README.art, expand `art-palette` in VS Code 0.6.0 or later.
+Tab through the project and six RGB values. The colors run from **paper, ink, sun**
+to **far, middle and near**. Use six hex digits per color without a hash.
+Choose contrasting paper and ink so labels stay legible.
+
+```yaml
+format: readme-art
+version: "0.3"
+theme: paper
+identity:
+  repository: twansolo/sitehowl
+components:
+  - type: contribution-art
+    style: summit
+    palette: custom-fef7e7-0a233b-fa6926-e8ab76-b85b39-763e37
+    year: live
+```
+
+Replace the repository with your own or use `gitlabRepository: group/subgroup/project`.
+All 15 standard repository designs accept these colors. Profiles and Artist Series
+designs use their own palettes. The offline preview shows a reference chart.
+To see the mountains, open the [SiteHowl example](https://readme.commit.press/repository?repo=twansolo%2Fsitehowl&art=summit&palette=custom-fef7e7-0a233b-fa6926-e8ab76-b85b39-763e37) or build hosted Markdown with Node 22 or later.
+
+```sh
+npx readme-art@0.7.0 validate README.art
+npx readme-art@0.7.0 build README.art --hosted --out hosted-dist
+```
+
+Copy the image link from hosted-dist/README.md into your existing README.
+The hosted URL exposes the public project name and colors. Never include credentials.
+
 ## GitLab support (ART 0.2)
 
 Use `identity.gitlab` and version `"0.2"` to target GitLab.com. Existing 0.1 GitHub sources remain valid. See [GitLab profile and CI examples](examples/gitlab/README.md). The GitLab public hosted artwork is current-year only; fixed years require offline calendar JSON.
@@ -169,7 +203,7 @@ The CI/CD component source lives in `templates/art.yml`; publication to the GitL
 
 ## Profile experiences (ART 0.4, CLI 0.5.0)
 
-Use the [Experience Studio](https://readme.commit.press/experiences) or build source with `node dist/cli.cjs init --github octocat --experience deco --layout dashboard`. Five native presets support GitHub and GitLab profiles. The compiler generates an accessible Markdown profile and a self-contained theme SVG. No arbitrary CSS or scripts run on either provider. CLI 0.5.0 supports ART 0.1 through 0.5.
+Use the [Experience Studio](https://readme.commit.press/experiences) or build source with `node dist/cli.cjs init --github octocat --experience deco --layout dashboard`. Five native presets support GitHub and GitLab profiles. The compiler generates an accessible Markdown profile and a self-contained theme SVG. No arbitrary CSS or scripts run on either provider. CLI 0.7.0 supports ART 0.1 through 0.6.
 
 ## Creator Studio
 

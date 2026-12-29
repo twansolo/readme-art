@@ -29,6 +29,8 @@ are made during compilation. Existing files are not overwritten unless
 Themes: ${THEMES.join(', ')}
 Styles: ${ART_STYLES.join(', ')}
 Palettes: ${PALETTES.join(', ')}
+Repository colors: custom-RRGGBB-RRGGBB-RRGGBB-RRGGBB-RRGGBB-RRGGBB
+Order: paper, ink, sun, far, middle, near. Excludes Artist Series.
 
 Docs: https://readme.commit.press/docs
 `;

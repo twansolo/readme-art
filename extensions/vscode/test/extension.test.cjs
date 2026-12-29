@@ -84,3 +84,16 @@ test('widget snippet validates and previews and widget types complete',()=>{
  assert.deepEqual(diagnostics(snippet),[]);assert.match(compile(snippet).svg,/TECH STACK/);
  assert.ok(completions('  - type: sta',0,13).some(x=>x.label==='stack'));
 });
+
+test('custom repository snippet, completions, color key and invalid input',()=>{
+ const source=require('../snippets/art.json')['ART repository palette'].body.join('\n').replace(/\$\{\d+:([^}]+)\}/g,'$1');
+ assert.deepEqual(diagnostics(source),[]);
+ const html=previewHtml(source);
+ for(const hex of ['fef7e7','0a233b','fa6926','e8ab76','b85b39','763e37'])assert.ok(html.includes('#'+hex));
+ const prefix=source.split('palette:')[0]+'palette: ';
+ const options=s=>completions(s,s.split('\n').length-1,100).map(o=>o.insert);
+ assert.ok(options(prefix).includes('oxide'));
+ assert.ok(options(prefix).some(v=>v.startsWith('custom-')));
+ assert.ok(!options(prefix.replace('repository: twansolo/sitehowl','github: twansolo')).some(v=>v.startsWith('custom-')));
+ assert.ok(diagnostics(source.replace('fa6926','bad')).length);
+});

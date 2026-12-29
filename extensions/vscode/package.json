@@ -3,7 +3,7 @@
   "displayName": "README.art",
   "description": "Edit, validate, preview and compile ART developer and repository identity documents.",
   "publisher": "commitpress",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "icon": "icon.png",
   "license": "MIT",
   "engines": {
